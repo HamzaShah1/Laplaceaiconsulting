@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio — Laplace AI Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1c23;
+  --ink-mid:#454857;
+  --ink-light:#808494;
+  --ink-faint:#b0b3bf;
+  --surface:#f0eeeb;
+  --surface2:#e8e5e1;
+  --white:#faf9f7;
+  --rule:#d8d5d0;
+  --navy:#1f3a5c;
+  --navy-deep:#0f1e30;
+  --navy-mid:#2d5280;
+  --navy-pale:#e8eef5;
+  --navy-pale2:#cddaed;
+  --teal:#0e7c6e;
+  --teal-pale:#e0f4f1;
+  --teal-mid:#1a9e8d;
+  --amber:#c47d1a;
+  --amber-pale:#fef3e2;
+  --ff-s:'Cormorant Garamond',Georgia,serif;
+  --ff-b:'Instrument Sans',sans-serif;
+  --max:1100px;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--ff-b);color:var(--ink);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.eyebrow{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--navy);display:block;margin-bottom:1rem}
+.accent-bar{width:32px;height:2px;background:var(--navy);display:block;margin-bottom:1.5rem}
+
+/* ======== NAV ======== */
+nav{position:fixed;top:0;left:0;right:0;z-index:400;height:68px;display:flex;align-items:center;background:rgba(250,249,247,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transition:box-shadow 0.3s}
+nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 5vw;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--ff-s);font-size:1.45rem;font-weight:400;color:var(--ink);display:flex;align-items:center;text-decoration:none;flex-shrink:0;gap:10px}
+.logo-name{letter-spacing:0.01em}
+.logo-sep{width:1px;height:13px;background:var(--rule);margin:0 11px;align-self:center;transition:background 0.3s}
+.logo-sub{font-family:var(--ff-b);font-size:0.59rem;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-light);transition:color 0.3s}
+.logo:hover .logo-sep{background:var(--navy)}
+.logo:hover .logo-sub{color:var(--navy)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.8rem;color:var(--ink-mid);text-decoration:none;transition:color 0.2s;position:relative;padding-bottom:2px;white-space:nowrap}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--navy);transition:width 0.25s var(--ease)}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--navy)}
+.nav-cta{font-size:0.73rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--navy);border:1.5px solid var(--navy);padding:0.44rem 1.3rem;text-decoration:none;transition:background 0.22s,color 0.22s,transform 0.15s;white-space:nowrap;flex-shrink:0}
+.nav-cta:hover{background:var(--navy);color:var(--white);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0}
+.hamburger span{width:22px;height:1.5px;background:var(--ink);transition:all 0.25s;display:block}
+@media(max-width:720px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .hamburger{display:flex}
+}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--rule);padding:1.25rem 5vw 1.75rem;z-index:399;flex-direction:column;gap:0;box-shadow:0 8px 32px rgba(15,30,48,0.08)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:0.92rem;color:var(--ink-mid);text-decoration:none;padding:0.85rem 0;border-bottom:1px solid var(--rule);transition:color 0.2s}
+.mobile-menu a:last-of-type{border-bottom:none}
+.mobile-menu a:hover{color:var(--navy)}
+.mobile-cta{margin-top:1.25rem;background:var(--navy);color:var(--white) !important;text-align:center;padding:0.9rem !important;font-weight:500;letter-spacing:0.06em;font-size:0.8rem !important;border-bottom:none !important}
+
+/* ======== HERO ======== */
+.portfolio-hero{padding:136px 5vw 80px;border-bottom:1px solid var(--rule);position:relative;overflow:hidden;background:var(--white)}
+.portfolio-hero-bg{position:absolute;top:0;right:0;width:50%;height:100%;opacity:0.035;background-image:linear-gradient(var(--navy) 1px,transparent 1px),linear-gradient(90deg,var(--navy) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.portfolio-hero-inner{max-width:var(--max);margin:0 auto;position:relative}
+.portfolio-hero-inner h1{font-family:var(--ff-s);font-size:clamp(2.6rem,4.8vw,4.4rem);font-weight:300;line-height:1.08;letter-spacing:-0.01em;color:var(--ink);margin-bottom:1.25rem;opacity:0;transform:translateY(24px);animation:fadeUp 0.65s var(--ease) 0.1s forwards}
+.portfolio-hero-inner h1 em{font-style:italic;color:var(--navy)}
+.portfolio-hero-sub{font-size:0.95rem;color:var(--ink-mid);font-weight:300;line-height:1.85;max-width:560px;opacity:0;transform:translateY(24px);animation:fadeUp 0.65s var(--ease) 0.22s forwards}
+@media(max-width:820px){.portfolio-hero{padding:104px 5vw 60px}.portfolio-hero-inner h1{font-size:clamp(2.4rem,7vw,3.2rem)}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* ======== STAT STRIP ======== */
+.stat-strip{background:var(--navy-deep);border-top:1px solid rgba(255,255,255,0.06)}
+.stat-strip-inner{max-width:var(--max);margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:repeat(3,1fr)}
+.stat-item{padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,0.07)}
+.stat-item:last-child{border-right:none}
+.stat-val{font-family:var(--ff-s);font-size:2rem;font-weight:300;color:white;line-height:1;margin-bottom:0.3rem}
+.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.38);font-weight:300}
+@media(max-width:640px){.stat-strip-inner{grid-template-columns:1fr}.stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.07);padding:1.5rem 1rem}.stat-item:last-child{border-bottom:none}}
+
+/* ======== PROJECTS GRID ======== */
+.projects{padding:88px 5vw}
+.projects-inner{max-width:var(--max);margin:0 auto}
+.projects-head{margin-bottom:3.5rem}
+.projects-head h2{font-family:var(--ff-s);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:300;color:var(--ink);line-height:1.2;letter-spacing:-0.01em;margin-bottom:0.75rem}
+.projects-head p{font-size:0.88rem;color:var(--ink-mid);font-weight:300;max-width:520px;line-height:1.75}
+
+.project-card{background:var(--white);border:1.5px solid var(--rule);overflow:hidden;transition:border-color 0.25s,box-shadow 0.25s,transform 0.25s;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:2rem}
+.project-card:hover{border-color:var(--navy-pale2);box-shadow:0 8px 40px rgba(31,58,92,0.1);transform:translateY(-3px)}
+.project-visual{background:var(--navy-deep);position:relative;overflow:hidden;min-height:320px;display:flex;align-items:center;justify-content:center;padding:2.5rem}
+.project-visual-bg{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:40px 40px}
+.project-visual svg{position:relative;z-index:1;width:100%;max-width:360px}
+.project-info{padding:3rem 3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.project-meta{display:flex;flex-direction:column;gap:1.5rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.project-tag{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy);background:var(--navy-pale);padding:3px 10px;border:1px solid var(--navy-pale2)}
+.project-tag.teal{color:var(--teal);background:var(--teal-pale);border-color:rgba(14,124,110,0.2)}
+.project-tag.amber{color:var(--amber);background:var(--amber-pale);border-color:rgba(196,125,26,0.2)}
+.project-title{font-family:var(--ff-s);font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:300;color:var(--ink);line-height:1.15;letter-spacing:-0.01em}
+.project-title em{font-style:italic;color:var(--navy)}
+.project-desc{font-size:0.88rem;color:var(--ink-mid);font-weight:300;line-height:1.85}
+.project-highlights{display:flex;flex-direction:column;gap:0.5rem;margin-top:0.25rem}
+.project-highlight{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.6}
+.highlight-dot{width:5px;height:5px;border-radius:50%;background:var(--navy);flex-shrink:0;margin-top:0.52rem}
+.project-actions{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.76rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--white);background:var(--navy);padding:0.88rem 2rem;text-decoration:none;transition:background 0.22s,transform 0.15s,box-shadow 0.22s;border:none;cursor:pointer;font-family:var(--ff-b)}
+.btn-primary:hover{background:var(--navy-mid);transform:translateY(-2px);box-shadow:0 6px 20px rgba(31,58,92,0.28)}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.76rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--navy);border:1.5px solid var(--navy);padding:0.84rem 1.6rem;text-decoration:none;transition:background 0.22s,color 0.22s,transform 0.15s}
+.btn-ghost:hover{background:var(--navy);color:var(--white);transform:translateY(-1px)}
+.btn-ghost svg,.btn-primary svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(max-width:860px){
+  .project-card{grid-template-columns:1fr}
+  .project-visual{min-height:220px}
+  .project-info{padding:2rem 1.75rem 2rem}
+}
+@media(max-width:540px){
+  .project-info{padding:1.5rem 1.25rem 1.5rem}
+}
+
+/* ======== CTA BAND ======== */
+.cta-band{background:var(--navy);padding:88px 5vw;position:relative;overflow:hidden}
+.cta-band-grid{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:60px 60px}
+.cta-band-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;position:relative}
+.cta-band-left .eyebrow{color:rgba(255,255,255,0.4)}
+.cta-band-left h2{font-family:var(--ff-s);font-size:clamp(1.9rem,3vw,2.6rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em}
+.cta-band-left h2 em{font-style:italic;color:rgba(255,255,255,0.6)}
+.btn-primary-light{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.76rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--navy);background:var(--white);padding:0.88rem 2rem;text-decoration:none;transition:background 0.22s,transform 0.15s,box-shadow 0.22s;border:none;cursor:pointer;font-family:var(--ff-b);flex-shrink:0}
+.btn-primary-light:hover{background:var(--navy-pale);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.25)}
+.btn-primary-light svg{width:13px;height:13px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ======== FOOTER ======== */
+footer{background:var(--navy-deep);padding:2.5rem 5vw;border-top:1px solid rgba(255,255,255,0.06)}
+.foot-inner{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-logo{font-family:var(--ff-s);font-size:1.3rem;font-weight:300;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:0}
+.foot-logo-sep{width:1px;height:11px;background:rgba(255,255,255,0.15);margin:0 9px;align-self:center}
+.foot-logo-sub{font-family:var(--ff-b);font-size:0.56rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.28)}
+footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
+
+/* ======== SCROLL REVEAL ======== */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s var(--ease),transform 0.6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}
+</style>
+</head>
+<body>
+
+<!-- ======== NAV ======== -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <svg width="36" height="36" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><defs><linearGradient id="nbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f1e30"/><stop offset="100%" stop-color="#08121e"/></linearGradient></defs><rect width="200" height="200" rx="38" fill="url(#nbg)"/><rect x="1.5" y="1.5" width="197" height="197" rx="37" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/><path d="M10,100 C22,100 34,45 55,45 C76,45 88,100 100,100 C112,100 118,145 130,145 C142,145 148,100 160,100 C172,100 178,50 190,50" fill="none" stroke="#1f3a5c" stroke-width="3.2" stroke-linecap="round" stroke-opacity="1.0"/>
+<path d="M10,100 C22,100 34,52 55,52 C76,52 88,100 100,100 C112,100 118,138 130,138 C142,138 148,100 160,100 C172,100 178,57 190,57" fill="none" stroke="#1b475f" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.82"/>
+<path d="M10,100 C22,100 34,59 55,59 C76,59 88,100 100,100 C112,100 118,131 130,131 C142,131 148,100 160,100 C172,100 178,64 190,64" fill="none" stroke="#185463" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.65"/>
+<path d="M10,100 C22,100 34,66 55,66 C76,66 88,100 100,100 C112,100 118,125 130,125 C142,125 148,100 160,100 C172,100 178,70 190,70" fill="none" stroke="#146166" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.48"/>
+<path d="M10,100 C22,100 34,73 55,73 C76,73 88,100 100,100 C112,100 118,119 130,119 C142,119 148,100 160,100 C172,100 178,76 190,76" fill="none" stroke="#116e6a" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.33"/>
+<path d="M10,100 C22,100 34,80 55,80 C76,80 88,100 100,100 C112,100 118,113 130,113 C142,113 148,100 160,100 C172,100 178,82 190,82" fill="none" stroke="#0e7c6e" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.2"/>
+<line x1="10" y1="100" x2="190" y2="100" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/></svg>
+      <span class="logo-name">Laplace</span><span class="logo-sep"></span><span class="logo-sub">AI Consulting</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#finder-section">Discovery</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="index.html#enquiry">Enquire</a></li>
+    </ul>
+    <a href="index.html#enquiry" class="nav-cta">Get in touch</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#services" onclick="closeMenu()">Services</a>
+  <a href="index.html#finder-section" onclick="closeMenu()">Service discovery</a>
+  <a href="portfolio.html" onclick="closeMenu()">Portfolio</a>
+  <a href="index.html#enquiry" onclick="closeMenu()" class="mobile-cta">Get in touch</a>
+</div>
+
+<!-- ======== HERO ======== -->
+<section class="portfolio-hero">
+  <div class="portfolio-hero-bg"></div>
+  <div class="portfolio-hero-inner">
+    <span class="eyebrow">Our work</span>
+    <h1>Delivering <em>real AI</em><br>in the real world</h1>
+    <p class="portfolio-hero-sub">We build systems that work in production, not just in demos. Here is a selection of the work we have done for clients and in our own applied research.</p>
+  </div>
+</section>
+
+<!-- ======== STAT STRIP ======== -->
+<div class="stat-strip">
+  <div class="stat-strip-inner">
+    <div class="stat-item">
+      <div class="stat-val">Computer Vision</div>
+      <div class="stat-label">Real-time object detection & tracking at scale</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">End to end</div>
+      <div class="stat-label">From hardware integration to deployed software</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">Production ready</div>
+      <div class="stat-label">Fully documented, maintainable, handed over</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== PROJECTS ======== -->
+<section class="projects">
+  <div class="projects-inner">
+
+    <div class="projects-head reveal">
+      <span class="eyebrow">Featured projects</span>
+      <h2>Selected work</h2>
+      <p>Each project below represents a production build, delivered with full handover. Click through to explore the technical detail on GitHub.</p>
+    </div>
+
+    <!-- PROJECT: CV Logistics Robot -->
+    <div class="project-card reveal">
+      <div class="project-visual">
+        <div class="project-visual-bg"></div>
+        <svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg" font-family="Instrument Sans, sans-serif">
+          <!-- Robot body -->
+          <rect x="130" y="140" width="100" height="80" rx="10" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <rect x="145" y="155" width="70" height="45" rx="6" fill="rgba(31,58,92,0.6)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <!-- Robot wheels -->
+          <circle cx="150" cy="224" r="10" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          <circle cx="210" cy="224" r="10" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          <!-- Robot head/camera mount -->
+          <rect x="155" y="118" width="50" height="28" rx="5" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <!-- Camera lens -->
+          <circle cx="180" cy="132" r="9" fill="none" stroke="rgba(14,124,110,0.8)" stroke-width="1.5"/>
+          <circle cx="180" cy="132" r="5" fill="rgba(14,124,110,0.3)" stroke="rgba(14,124,110,0.6)" stroke-width="1"/>
+          <circle cx="180" cy="132" r="2" fill="rgba(14,124,110,0.9)"/>
+          <!-- Scanning beam -->
+          <line x1="180" y1="123" x2="80" y2="80" stroke="rgba(14,124,110,0.4)" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="180" y1="123" x2="90" y2="60" stroke="rgba(14,124,110,0.25)" stroke-width="0.8" stroke-dasharray="4 3"/>
+          <line x1="180" y1="123" x2="100" y2="95" stroke="rgba(14,124,110,0.2)" stroke-width="0.8" stroke-dasharray="4 3"/>
+          <!-- Shelf items -->
+          <rect x="40" y="60" width="58" height="90" rx="4" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <!-- Shelf lines -->
+          <line x1="40" y1="90" x2="98" y2="90" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <line x1="40" y1="120" x2="98" y2="120" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <!-- Products on shelf -->
+          <rect x="47" y="65" width="14" height="22" rx="2" fill="rgba(31,58,92,0.5)" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+          <rect x="65" y="65" width="14" height="22" rx="2" fill="rgba(14,124,110,0.4)" stroke="rgba(14,124,110,0.3)" stroke-width="0.8"/>
+          <rect x="47" y="95" width="14" height="22" rx="2" fill="rgba(196,125,26,0.4)" stroke="rgba(196,125,26,0.3)" stroke-width="0.8"/>
+          <rect x="65" y="95" width="14" height="22" rx="2" fill="rgba(31,58,92,0.5)" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+          <!-- Detection bounding box -->
+          <rect x="60" y="62" width="21" height="27" rx="2" fill="none" stroke="rgba(14,124,110,0.9)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="60" y="60" width="40" height="12" rx="3" fill="rgba(14,124,110,0.85)"/>
+          <text x="62" y="69" font-size="7" fill="white" font-weight="500">Apple ×3 — 94%</text>
+          <!-- Data panel -->
+          <rect x="244" y="88" width="100" height="104" rx="6" fill="rgba(15,30,48,0.7)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <text x="254" y="104" font-size="7" fill="rgba(255,255,255,0.4)" letter-spacing="0.1em">INVENTORY</text>
+          <text x="254" y="119" font-size="8.5" fill="rgba(255,255,255,0.85)">Apples</text>
+          <text x="320" y="119" font-size="8.5" fill="rgba(14,124,110,0.9)" text-anchor="end">3 units</text>
+          <text x="254" y="134" font-size="8.5" fill="rgba(255,255,255,0.85)">Bread</text>
+          <text x="320" y="134" font-size="8.5" fill="rgba(14,124,110,0.9)" text-anchor="end">2 units</text>
+          <text x="254" y="149" font-size="8.5" fill="rgba(255,255,255,0.85)">Milk</text>
+          <text x="320" y="149" font-size="8.5" fill="rgba(196,125,26,0.9)" text-anchor="end">LOW</text>
+          <text x="254" y="164" font-size="8.5" fill="rgba(255,255,255,0.85)">Eggs</text>
+          <text x="320" y="164" font-size="8.5" fill="rgba(14,124,110,0.9)" text-anchor="end">12 units</text>
+          <line x1="254" y1="172" x2="334" y2="172" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+          <text x="254" y="183" font-size="7" fill="rgba(255,255,255,0.3)">Last scan: 0.3s ago</text>
+          <!-- Path line on floor -->
+          <path d="M180 234 Q220 240 260 230 Q290 222 294 192" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="5 4"/>
+        </svg>
+      </div>
+      <div class="project-info">
+        <div class="project-meta">
+          <div class="project-tags">
+            <span class="project-tag">Computer Vision</span>
+            <span class="project-tag teal">Robotics</span>
+            <span class="project-tag amber">Logistics</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag teal">OpenCV</span>
+          </div>
+          <div>
+            <h2 class="project-title">Grocery Logistics<br><em>Computer Vision Robot</em></h2>
+          </div>
+          <p class="project-desc">An autonomous grocery logistics robot that uses real-time computer vision to detect, classify, and track inventory on supermarket shelves. The system identifies products by category, monitors stock levels, and navigates warehouse environments without human intervention.</p>
+          <div class="project-highlights">
+            <div class="project-highlight"><span class="highlight-dot"></span><span>Real-time object detection using trained vision models on live camera feed</span></div>
+            <div class="project-highlight"><span class="highlight-dot"></span><span>Autonomous navigation with obstacle avoidance in dynamic warehouse environments</span></div>
+            <div class="project-highlight"><span class="highlight-dot"></span><span>Automated inventory tracking with low-stock alerting and logging</span></div>
+            <div class="project-highlight"><span class="highlight-dot"></span><span>End-to-end pipeline from camera input to actionable logistics data</span></div>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/HamzaShah1/Logistics-Robot-with-Computer-Vision" target="_blank" rel="noopener" class="btn-primary">
+            View on GitHub
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a href="index.html#enquiry" class="btn-ghost">
+            Build something similar
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- More projects coming soon -->
+    <div class="reveal reveal-d1" style="margin-top:1rem;padding:3rem;border:1.5px dashed var(--rule);text-align:center">
+      <span class="eyebrow" style="margin-bottom:0.5rem">More work</span>
+      <p style="font-size:0.88rem;color:var(--ink-faint);font-weight:300">Additional projects will be added here. Get in touch to discuss your requirements.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======== CTA BAND ======== -->
+<div class="cta-band reveal">
+  <div class="cta-band-grid"></div>
+  <div class="cta-band-inner">
+    <div class="cta-band-left">
+      <span class="eyebrow">Work with us</span>
+      <h2>Have a project<br><em>in mind?</em></h2>
+    </div>
+    <a href="index.html#enquiry" class="btn-primary-light">
+      Start a conversation
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-logo" style="display:flex;align-items:center;gap:10px">
+      <svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;opacity:0.85"><defs><linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f1e30"/><stop offset="100%" stop-color="#08121e"/></linearGradient></defs><rect width="200" height="200" rx="38" fill="url(#fbg)"/><rect x="1.5" y="1.5" width="197" height="197" rx="37" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/><path d="M10,100 C22,100 34,45 55,45 C76,45 88,100 100,100 C112,100 118,145 130,145 C142,145 148,100 160,100 C172,100 178,50 190,50" fill="none" stroke="#1f3a5c" stroke-width="3.2" stroke-linecap="round" stroke-opacity="1.0"/>
+<path d="M10,100 C22,100 34,52 55,52 C76,52 88,100 100,100 C112,100 118,138 130,138 C142,138 148,100 160,100 C172,100 178,57 190,57" fill="none" stroke="#1b475f" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.82"/>
+<path d="M10,100 C22,100 34,59 55,59 C76,59 88,100 100,100 C112,100 118,131 130,131 C142,131 148,100 160,100 C172,100 178,64 190,64" fill="none" stroke="#185463" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.65"/>
+<path d="M10,100 C22,100 34,66 55,66 C76,66 88,100 100,100 C112,100 118,125 130,125 C142,125 148,100 160,100 C172,100 178,70 190,70" fill="none" stroke="#146166" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.48"/>
+<path d="M10,100 C22,100 34,73 55,73 C76,73 88,100 100,100 C112,100 118,119 130,119 C142,119 148,100 160,100 C172,100 178,76 190,76" fill="none" stroke="#116e6a" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.33"/>
+<path d="M10,100 C22,100 34,80 55,80 C76,80 88,100 100,100 C112,100 118,113 130,113 C142,113 148,100 160,100 C172,100 178,82 190,82" fill="none" stroke="#0e7c6e" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.2"/>
+<line x1="10" y1="100" x2="190" y2="100" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/></svg>
+      Laplace<span class="foot-logo-sep"></span><span class="foot-logo-sub">AI Consulting</span>
+    </div>
+    <p>© 2025 Laplace AI Consulting. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:0.07,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
