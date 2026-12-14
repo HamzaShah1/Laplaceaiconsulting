@@ -58,11 +58,7 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 .nav-cta:hover{background:var(--navy);color:var(--white);transform:translateY(-1px)}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0}
 .hamburger span{width:22px;height:1.5px;background:var(--ink);transition:all 0.25s;display:block}
-@media(max-width:720px){
-  .nav-links{display:none}
-  .nav-cta{display:none}
-  .hamburger{display:flex}
-}
+@media(max-width:720px){.nav-links{display:none}.nav-cta{display:none}.hamburger{display:flex}}
 .mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--rule);padding:1.25rem 5vw 1.75rem;z-index:399;flex-direction:column;gap:0;box-shadow:0 8px 32px rgba(15,30,48,0.08)}
 .mobile-menu.open{display:flex}
 .mobile-menu a{font-size:0.92rem;color:var(--ink-mid);text-decoration:none;padding:0.85rem 0;border-bottom:1px solid var(--rule);transition:color 0.2s}
@@ -71,71 +67,170 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 .mobile-cta{margin-top:1.25rem;background:var(--navy);color:var(--white) !important;text-align:center;padding:0.9rem !important;font-weight:500;letter-spacing:0.06em;font-size:0.8rem !important;border-bottom:none !important}
 
 /* ======== HERO ======== */
-.portfolio-hero{padding:136px 5vw 80px;border-bottom:1px solid var(--rule);position:relative;overflow:hidden;background:var(--white)}
-.portfolio-hero-bg{position:absolute;top:0;right:0;width:50%;height:100%;opacity:0.035;background-image:linear-gradient(var(--navy) 1px,transparent 1px),linear-gradient(90deg,var(--navy) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
-.portfolio-hero-inner{max-width:var(--max);margin:0 auto;position:relative}
-.portfolio-hero-inner h1{font-family:var(--ff-s);font-size:clamp(2.6rem,4.8vw,4.4rem);font-weight:300;line-height:1.08;letter-spacing:-0.01em;color:var(--ink);margin-bottom:1.25rem;opacity:0;transform:translateY(24px);animation:fadeUp 0.65s var(--ease) 0.1s forwards}
+.portfolio-hero{padding:136px 5vw 88px;border-bottom:1px solid var(--rule);position:relative;overflow:hidden;background:var(--white)}
+.hero-bg-grid{position:absolute;top:0;right:0;width:50%;height:100%;opacity:0.035;background-image:linear-gradient(var(--navy) 1px,transparent 1px),linear-gradient(90deg,var(--navy) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.portfolio-hero-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative}
+.hero-left{opacity:0;transform:translateY(24px);animation:fadeUp 0.65s var(--ease) 0.1s forwards}
+.portfolio-hero-inner h1{font-family:var(--ff-s);font-size:clamp(2.6rem,4.8vw,4.4rem);font-weight:300;line-height:1.08;letter-spacing:-0.01em;color:var(--ink);margin-bottom:1.25rem}
 .portfolio-hero-inner h1 em{font-style:italic;color:var(--navy)}
-.portfolio-hero-sub{font-size:0.95rem;color:var(--ink-mid);font-weight:300;line-height:1.85;max-width:560px;opacity:0;transform:translateY(24px);animation:fadeUp 0.65s var(--ease) 0.22s forwards}
-@media(max-width:820px){.portfolio-hero{padding:104px 5vw 60px}.portfolio-hero-inner h1{font-size:clamp(2.4rem,7vw,3.2rem)}}
+.hero-sub{font-size:0.95rem;color:var(--ink-mid);font-weight:300;line-height:1.85;max-width:460px;margin-bottom:2rem}
+.hero-right{opacity:0;transform:translateY(24px);animation:fadeUp 0.65s var(--ease) 0.22s forwards}
+.hero-stats{display:flex;flex-direction:column;gap:0}
+.hero-stat{padding:1.1rem 0 1.1rem 1.25rem;border-left:2px solid var(--rule);transition:border-color 0.25s}
+.hero-stat:hover{border-left-color:var(--navy)}
+.hero-stat-val{font-family:var(--ff-s);font-size:1.6rem;font-weight:300;color:var(--navy);line-height:1;margin-bottom:0.1rem}
+.hero-stat-label{font-size:0.78rem;color:var(--ink-light);font-weight:300}
+@media(max-width:820px){.portfolio-hero{padding:104px 5vw 64px}.portfolio-hero-inner{grid-template-columns:1fr;gap:2.5rem}.portfolio-hero-inner h1{font-size:clamp(2.4rem,7vw,3.2rem)}}
 @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
 
-/* ======== STAT STRIP ======== */
-.stat-strip{background:var(--navy-deep);border-top:1px solid rgba(255,255,255,0.06)}
-.stat-strip-inner{max-width:var(--max);margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:repeat(3,1fr)}
-.stat-item{padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,0.07)}
-.stat-item:last-child{border-right:none}
-.stat-val{font-family:var(--ff-s);font-size:2rem;font-weight:300;color:white;line-height:1;margin-bottom:0.3rem}
-.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.38);font-weight:300}
-@media(max-width:640px){.stat-strip-inner{grid-template-columns:1fr}.stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.07);padding:1.5rem 1rem}.stat-item:last-child{border-bottom:none}}
+/* ======== DARK STRIP ======== */
+.dark-strip{background:var(--navy-deep);padding:0;overflow:hidden;border-top:1px solid rgba(255,255,255,0.06)}
+.dark-strip-inner{max-width:var(--max);margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:repeat(4,1fr)}
+.strip-item{display:flex;flex-direction:column;padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,0.07);transition:background 0.25s}
+.strip-item:last-child{border-right:none}
+.strip-item:hover{background:rgba(255,255,255,0.04)}
+.strip-val{font-family:var(--ff-s);font-size:1.9rem;font-weight:300;color:white;line-height:1;margin-bottom:0.3rem}
+.strip-val em{font-style:normal;color:var(--teal-mid)}
+.strip-label{font-size:0.72rem;color:rgba(255,255,255,0.35);font-weight:300;line-height:1.5}
+@media(max-width:720px){.dark-strip-inner{grid-template-columns:repeat(2,1fr)}.strip-item:nth-child(2){border-right:none}.strip-item:nth-child(3){border-right:none;border-top:1px solid rgba(255,255,255,0.07)}.strip-item:nth-child(4){border-top:1px solid rgba(255,255,255,0.07)}}
+@media(max-width:440px){.dark-strip-inner{grid-template-columns:1fr}.strip-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.07)}.strip-item:last-child{border-bottom:none}}
 
-/* ======== PROJECTS GRID ======== */
-.projects{padding:88px 5vw}
-.projects-inner{max-width:var(--max);margin:0 auto}
-.projects-head{margin-bottom:3.5rem}
-.projects-head h2{font-family:var(--ff-s);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:300;color:var(--ink);line-height:1.2;letter-spacing:-0.01em;margin-bottom:0.75rem}
-.projects-head p{font-size:0.88rem;color:var(--ink-mid);font-weight:300;max-width:520px;line-height:1.75}
+/* ======== SECTION SHARED ======== */
+.section{padding:88px 5vw}
+.section-inner{max-width:var(--max);margin:0 auto}
+.section-bg{background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.sec-label{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--navy);display:block;margin-bottom:0.75rem}
+.sec-h2{font-family:var(--ff-s);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:300;color:var(--ink);line-height:1.2;letter-spacing:-0.01em;margin-bottom:1rem}
+.sec-h2 em{font-style:italic;color:var(--navy)}
+.sec-lead{font-size:0.92rem;color:var(--ink-mid);font-weight:300;line-height:1.85;max-width:620px}
 
-.project-card{background:var(--white);border:1.5px solid var(--rule);overflow:hidden;transition:border-color 0.25s,box-shadow 0.25s,transform 0.25s;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:2rem}
-.project-card:hover{border-color:var(--navy-pale2);box-shadow:0 8px 40px rgba(31,58,92,0.1);transform:translateY(-3px)}
-.project-visual{background:var(--navy-deep);position:relative;overflow:hidden;min-height:320px;display:flex;align-items:center;justify-content:center;padding:2.5rem}
-.project-visual-bg{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:40px 40px}
-.project-visual svg{position:relative;z-index:1;width:100%;max-width:360px}
-.project-info{padding:3rem 3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
-.project-meta{display:flex;flex-direction:column;gap:1.5rem}
-.project-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
-.project-tag{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy);background:var(--navy-pale);padding:3px 10px;border:1px solid var(--navy-pale2)}
-.project-tag.teal{color:var(--teal);background:var(--teal-pale);border-color:rgba(14,124,110,0.2)}
-.project-tag.amber{color:var(--amber);background:var(--amber-pale);border-color:rgba(196,125,26,0.2)}
-.project-title{font-family:var(--ff-s);font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:300;color:var(--ink);line-height:1.15;letter-spacing:-0.01em}
+/* ======== PROJECT HEADER ======== */
+.project-header{padding:88px 5vw 0;background:var(--white)}
+.project-header-inner{max-width:var(--max);margin:0 auto}
+.project-header-top{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:flex-start;margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--rule)}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem}
+.tag{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:3px 10px;border:1px solid;display:inline-block}
+.tag-navy{color:var(--navy);background:var(--navy-pale);border-color:var(--navy-pale2)}
+.tag-teal{color:var(--teal);background:var(--teal-pale);border-color:rgba(14,124,110,0.2)}
+.tag-amber{color:var(--amber);background:var(--amber-pale);border-color:rgba(196,125,26,0.2)}
+.project-title{font-family:var(--ff-s);font-size:clamp(2rem,3.6vw,3.2rem);font-weight:300;color:var(--ink);line-height:1.1;letter-spacing:-0.01em;margin-bottom:1rem}
 .project-title em{font-style:italic;color:var(--navy)}
-.project-desc{font-size:0.88rem;color:var(--ink-mid);font-weight:300;line-height:1.85}
-.project-highlights{display:flex;flex-direction:column;gap:0.5rem;margin-top:0.25rem}
-.project-highlight{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.6}
-.highlight-dot{width:5px;height:5px;border-radius:50%;background:var(--navy);flex-shrink:0;margin-top:0.52rem}
-.project-actions{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.project-tagline{font-size:0.95rem;color:var(--ink-mid);font-weight:300;line-height:1.85;max-width:580px}
+.project-meta-aside{display:flex;flex-direction:column;gap:1.2rem;min-width:200px}
+.meta-item{display:flex;flex-direction:column;gap:0.15rem}
+.meta-key{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+.meta-val{font-size:0.85rem;color:var(--ink-mid);font-weight:300}
+@media(max-width:720px){.project-header-top{grid-template-columns:1fr}.project-meta-aside{flex-direction:row;flex-wrap:wrap}}
+
+/* ======== VISUAL SHOWCASE ======== */
+.visual-showcase{background:var(--navy-deep);position:relative;overflow:hidden;padding:3.5rem 5vw}
+.visual-showcase-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.showcase-bg{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:48px 48px}
+.showcase-diagram{position:relative;z-index:1}
+.showcase-diagram svg{width:100%;height:auto;display:block}
+.showcase-desc{position:relative;z-index:1}
+.showcase-desc .eyebrow-light{font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.75rem}
+.showcase-desc h3{font-family:var(--ff-s);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:300;color:white;line-height:1.2;letter-spacing:-0.01em;margin-bottom:1rem}
+.showcase-desc h3 em{font-style:italic;color:rgba(255,255,255,0.55)}
+.showcase-desc p{font-size:0.86rem;color:rgba(255,255,255,0.52);font-weight:300;line-height:1.85;margin-bottom:1.5rem}
+.node-list{display:flex;flex-direction:column;gap:0.5rem}
+.node-item{display:flex;align-items:flex-start;gap:0.75rem;padding:0.8rem 1rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);transition:background 0.2s}
+.node-item:hover{background:rgba(255,255,255,0.09)}
+.node-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:0.42rem}
+.node-dot-teal{background:var(--teal-mid)}
+.node-dot-navy{background:rgba(255,255,255,0.4)}
+.node-dot-amber{background:var(--amber)}
+.node-name{font-size:0.75rem;font-weight:500;color:rgba(255,255,255,0.75);display:block;margin-bottom:0.1rem;font-family:monospace;letter-spacing:0.02em}
+.node-desc{font-size:0.75rem;color:rgba(255,255,255,0.35);font-weight:300;line-height:1.5}
+@media(max-width:820px){.visual-showcase-inner{grid-template-columns:1fr}.visual-showcase{padding:2.5rem 5vw}}
+
+/* ======== METRICS GRID ======== */
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-bottom:0}
+.metric-card{background:var(--white);padding:2.25rem 2rem;transition:background 0.2s}
+.metric-card:hover{background:var(--navy-pale)}
+.metric-top{display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem}
+.metric-icon{width:32px;height:32px;border-radius:7px;background:var(--navy-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.metric-icon svg{width:15px;height:15px;stroke:var(--navy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.metric-label{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-faint)}
+.metric-val{font-family:var(--ff-s);font-size:2.4rem;font-weight:300;color:var(--navy);line-height:1;margin-bottom:0.3rem}
+.metric-desc{font-size:0.78rem;color:var(--ink-light);font-weight:300;line-height:1.6}
+@media(max-width:720px){.metrics-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.metrics-grid{grid-template-columns:1fr}}
+
+/* ======== PER-CLASS TABLE ======== */
+.perf-table{width:100%;border-collapse:collapse;margin-top:0}
+.perf-table th{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;padding:0.85rem 1.25rem;text-align:left;border-bottom:1.5px solid var(--rule);background:var(--surface)}
+.perf-table td{padding:1rem 1.25rem;border-bottom:1px solid var(--rule);font-size:0.86rem;color:var(--ink-mid);font-weight:300;vertical-align:middle}
+.perf-table tr:last-child td{border-bottom:none}
+.perf-table tr:hover td{background:var(--navy-pale)}
+.perf-class{font-weight:500;color:var(--ink)}
+.bar-wrap{display:flex;align-items:center;gap:0.75rem}
+.bar-bg{flex:1;height:5px;background:var(--rule);border-radius:3px;overflow:hidden;min-width:60px}
+.bar-fill{height:100%;border-radius:3px;transition:width 0.6s var(--ease)}
+.bar-teal{background:var(--teal)}
+.bar-amber{background:var(--amber)}
+.bar-navy{background:var(--navy)}
+.bar-faint{background:var(--ink-faint)}
+.pct-label{font-size:0.8rem;color:var(--ink-mid);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.badge-pass{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;background:var(--teal-pale);color:var(--teal);border:1px solid rgba(14,124,110,0.2)}
+.badge-partial{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;background:var(--amber-pale);color:var(--amber);border:1px solid rgba(196,125,26,0.2)}
+.badge-fail{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;background:#fef1f1;color:#c0392b;border:1px solid rgba(192,57,43,0.2)}
+.table-note{font-size:0.75rem;color:var(--ink-faint);font-weight:300;padding:0.75rem 1.25rem;background:var(--surface);border-top:1px solid var(--rule)}
+
+/* ======== TWO COL CONTENT ======== */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.two-col-narrow{display:grid;grid-template-columns:380px 1fr;gap:4rem;align-items:start}
+@media(max-width:820px){.two-col,.two-col-narrow{grid-template-columns:1fr;gap:2.5rem}}
+.content-block h3{font-family:var(--ff-s);font-size:1.5rem;font-weight:400;color:var(--ink);margin-bottom:0.75rem}
+.content-block h3 em{font-style:italic;color:var(--navy)}
+.content-block p{font-size:0.88rem;color:var(--ink-mid);font-weight:300;line-height:1.85;margin-bottom:1rem}
+.content-block p:last-child{margin-bottom:0}
+
+/* ======== BULLET LIST ======== */
+.bullet-list{display:flex;flex-direction:column;gap:0.6rem;margin-top:0.5rem}
+.bullet-item{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.86rem;color:var(--ink-mid);font-weight:300;line-height:1.65}
+.bullet-dot{width:5px;height:5px;border-radius:50%;background:var(--navy);flex-shrink:0;margin-top:0.52rem}
+
+/* ======== TECH STACK ======== */
+.tech-stack{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem}
+.tech-pill{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.72rem;font-weight:500;color:var(--ink-mid);background:var(--surface2);border:1px solid var(--rule);padding:0.3rem 0.85rem;letter-spacing:0.02em}
+.tech-pill-code{font-family:monospace;font-size:0.72rem;font-weight:400;color:var(--navy);background:var(--navy-pale);border:1px solid var(--navy-pale2);padding:0.3rem 0.85rem}
+
+/* ======== IMPACT CARDS ======== */
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.impact-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:1.75rem 1.5rem;transition:background 0.25s,border-color 0.25s;display:flex;flex-direction:column;gap:0.6rem}
+.impact-card:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2)}
+.impact-icon{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:0.3rem}
+.impact-icon svg{width:17px;height:17px;stroke:rgba(255,255,255,0.65);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.impact-val{font-family:var(--ff-s);font-size:2rem;font-weight:300;color:white;line-height:1}
+.impact-label{font-size:0.75rem;font-weight:500;color:rgba(255,255,255,0.65);line-height:1.4}
+.impact-desc{font-size:0.78rem;color:rgba(255,255,255,0.35);font-weight:300;line-height:1.6}
+@media(max-width:720px){.impact-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.impact-grid{grid-template-columns:1fr}}
+
+/* ======== PROCESS STEPS ======== */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--rule)}
+.step:last-child{border-bottom:none}
+.step-num{font-family:var(--ff-s);font-size:2.4rem;font-weight:300;color:var(--navy-pale2);line-height:1;flex-shrink:0;width:48px;padding-top:0.1rem}
+.step-content h4{font-family:var(--ff-s);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:0.3rem}
+.step-content p{font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.75}
+
+/* ======== BUTTONS ======== */
 .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.76rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--white);background:var(--navy);padding:0.88rem 2rem;text-decoration:none;transition:background 0.22s,transform 0.15s,box-shadow 0.22s;border:none;cursor:pointer;font-family:var(--ff-b)}
 .btn-primary:hover{background:var(--navy-mid);transform:translateY(-2px);box-shadow:0 6px 20px rgba(31,58,92,0.28)}
 .btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.76rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--navy);border:1.5px solid var(--navy);padding:0.84rem 1.6rem;text-decoration:none;transition:background 0.22s,color 0.22s,transform 0.15s}
 .btn-ghost:hover{background:var(--navy);color:var(--white);transform:translateY(-1px)}
-.btn-ghost svg,.btn-primary svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-@media(max-width:860px){
-  .project-card{grid-template-columns:1fr}
-  .project-visual{min-height:220px}
-  .project-info{padding:2rem 1.75rem 2rem}
-}
-@media(max-width:540px){
-  .project-info{padding:1.5rem 1.25rem 1.5rem}
-}
+.btn-primary svg,.btn-ghost svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.actions-row{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;padding-top:2rem;margin-top:1rem;border-top:1px solid var(--rule)}
 
 /* ======== CTA BAND ======== */
 .cta-band{background:var(--navy);padding:88px 5vw;position:relative;overflow:hidden}
 .cta-band-grid{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:60px 60px}
 .cta-band-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;position:relative}
-.cta-band-left .eyebrow{color:rgba(255,255,255,0.4)}
+.cta-band-left .eyebrow-light{font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.75rem}
 .cta-band-left h2{font-family:var(--ff-s);font-size:clamp(1.9rem,3vw,2.6rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em}
-.cta-band-left h2 em{font-style:italic;color:rgba(255,255,255,0.6)}
+.cta-band-left h2 em{font-style:italic;color:rgba(255,255,255,0.55)}
 .btn-primary-light{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.76rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--navy);background:var(--white);padding:0.88rem 2rem;text-decoration:none;transition:background 0.22s,transform 0.15s,box-shadow 0.22s;border:none;cursor:pointer;font-family:var(--ff-b);flex-shrink:0}
 .btn-primary-light:hover{background:var(--navy-pale);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.25)}
 .btn-primary-light svg{width:13px;height:13px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -151,7 +246,10 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 /* ======== SCROLL REVEAL ======== */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s var(--ease),transform 0.6s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}
+.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}.reveal-d3{transition-delay:0.3s}
+
+/* ======== DIVIDER ======== */
+.rule-full{width:100%;height:1px;background:var(--rule)}
 </style>
 </head>
 <body>
@@ -190,115 +288,486 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 
 <!-- ======== HERO ======== -->
 <section class="portfolio-hero">
-  <div class="portfolio-hero-bg"></div>
+  <div class="hero-bg-grid"></div>
   <div class="portfolio-hero-inner">
-    <span class="eyebrow">Our work</span>
-    <h1>Delivering <em>real AI</em><br>in the real world</h1>
-    <p class="portfolio-hero-sub">We build systems that work in production, not just in demos. Here is a selection of the work we have done for clients and in our own applied research.</p>
+    <div class="hero-left">
+      <span class="eyebrow">Our work</span>
+      <h1>AI built and<br>deployed in the<br><em>real world</em></h1>
+      <p class="hero-sub">We build systems that work in production, not just in demos. Every project below was delivered end-to-end — from problem definition and model design through to live deployment and full client handover.</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val">21,566</div>
+          <div class="hero-stat-label">Training images in bespoke CV dataset</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">93.3%</div>
+          <div class="hero-stat-label">True positive rate on live supermarket footage</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">70 ms</div>
+          <div class="hero-stat-label">Mean CPU inference time, no GPU required</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">£153k</div>
+          <div class="hero-stat-label">Projected annual labour saving per store</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ======== STAT STRIP ======== -->
-<div class="stat-strip">
-  <div class="stat-strip-inner">
-    <div class="stat-item">
-      <div class="stat-val">Computer Vision</div>
-      <div class="stat-label">Real-time object detection & tracking at scale</div>
+<!-- ======== DARK STAT STRIP ======== -->
+<div class="dark-strip">
+  <div class="dark-strip-inner">
+    <div class="strip-item">
+      <div class="strip-val"><em>0.836</em></div>
+      <div class="strip-label">mAP@50 on held-out test split — industry standard detection benchmark</div>
     </div>
-    <div class="stat-item">
-      <div class="stat-val">End to end</div>
-      <div class="stat-label">From hardware integration to deployed software</div>
+    <div class="strip-item">
+      <div class="strip-val">0.84</div>
+      <div class="strip-label">Overall F1 score at optimised confidence threshold of 0.482</div>
     </div>
-    <div class="stat-item">
-      <div class="stat-val">Production ready</div>
-      <div class="stat-label">Fully documented, maintainable, handed over</div>
+    <div class="strip-item">
+      <div class="strip-val">3-node</div>
+      <div class="strip-label">ROS 2 Jazzy pipeline — modular, replaceable, production ready</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-val">5</div>
+      <div class="strip-label">Iterative dataset development stages driven by real-world failure analysis</div>
     </div>
   </div>
 </div>
 
-<!-- ======== PROJECTS ======== -->
-<section class="projects">
-  <div class="projects-inner">
+<!-- ======== PROJECT HEADER ======== -->
+<div class="project-header">
+  <div class="project-header-inner reveal">
+    <div class="project-header-top">
+      <div>
+        <div class="project-tags">
+          <span class="tag tag-navy">Computer Vision</span>
+          <span class="tag tag-teal">Robotics</span>
+          <span class="tag tag-amber">Retail Logistics</span>
+          <span class="tag tag-navy">ROS 2</span>
+          <span class="tag tag-teal">YOLO</span>
+          <span class="tag tag-navy">Edge AI</span>
+          <span class="tag tag-amber">Raspberry Pi</span>
+        </div>
+        <h1 class="project-title">Computer Vision<br><em>Grocery Logistics Robot</em></h1>
+        <p class="project-tagline">An autonomous grocery picking robot built on a custom-trained computer vision model and a three-node ROS 2 middleware pipeline. Designed to identify, locate, and retrieve items directly from standard retail shelving — without purpose-built infrastructure.</p>
+      </div>
+      <div class="project-meta-aside">
+        <div class="meta-item">
+          <span class="meta-key">Type</span>
+          <span class="meta-val">End-to-end build</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Sector</span>
+          <span class="meta-val">Grocery retail</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Deployment</span>
+          <span class="meta-val">Edge (Raspberry Pi 4)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Stack</span>
+          <span class="meta-val">YOLO · ROS 2 · Python</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Source</span>
+          <span class="meta-val"><a href="https://github.com/HamzaShah1/Logistics-Robot-with-Computer-Vision" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy-pale2)">GitHub ↗</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-    <div class="projects-head reveal">
-      <span class="eyebrow">Featured projects</span>
-      <h2>Selected work</h2>
-      <p>Each project below represents a production build, delivered with full handover. Click through to explore the technical detail on GitHub.</p>
+<!-- ======== SYSTEM ARCHITECTURE VISUAL ======== -->
+<div class="visual-showcase">
+  <div class="showcase-bg"></div>
+  <div class="visual-showcase-inner">
+
+    <!-- Architecture diagram -->
+    <div class="showcase-diagram reveal">
+      <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" font-family="Instrument Sans, sans-serif">
+        <!-- Background panel -->
+        <rect width="480" height="400" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+        <!-- Title -->
+        <text x="24" y="28" font-size="8" fill="rgba(255,255,255,0.3)" font-weight="500" letter-spacing="0.14em">ROS 2 PIPELINE ARCHITECTURE</text>
+
+        <!-- Camera -->
+        <rect x="24" y="52" width="88" height="52" rx="7" fill="rgba(14,124,110,0.15)" stroke="rgba(14,124,110,0.5)" stroke-width="1.2"/>
+        <text x="68" y="72" text-anchor="middle" font-size="8.5" fill="rgba(14,124,110,0.9)" font-weight="500">USB CAMERA</text>
+        <text x="68" y="87" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.35)">/camera/image_raw</text>
+        <!-- Camera icon -->
+        <rect x="34" y="58" width="16" height="12" rx="2" fill="none" stroke="rgba(14,124,110,0.6)" stroke-width="1"/>
+        <circle cx="42" cy="64" r="3" fill="rgba(14,124,110,0.4)" stroke="rgba(14,124,110,0.6)" stroke-width="0.8"/>
+
+        <!-- Arrow 1 -->
+        <line x1="112" y1="78" x2="148" y2="78" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <polygon points="148,74 156,78 148,82" fill="rgba(255,255,255,0.2)"/>
+
+        <!-- Node 1: YOLO Detector -->
+        <rect x="156" y="44" width="128" height="68" rx="7" fill="rgba(31,58,92,0.5)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>
+        <text x="220" y="64" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.4)" letter-spacing="0.1em">NODE 01</text>
+        <text x="220" y="78" text-anchor="middle" font-size="9" fill="white" font-weight="500">yolo_detector_node</text>
+        <text x="220" y="93" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.35)">YOLO26 inference · 70ms/frame</text>
+        <text x="220" y="105" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.3)">conf threshold 0.482</text>
+
+        <!-- Two output arrows from Node 1 -->
+        <!-- Arrow to annotated image -->
+        <line x1="220" y1="112" x2="220" y2="142" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="3 3"/>
+        <polygon points="216,142 220,150 224,142" fill="rgba(255,255,255,0.15)"/>
+
+        <!-- Arrow to pixel coords -->
+        <line x1="284" y1="78" x2="316" y2="78" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <polygon points="316,74 324,78 316,82" fill="rgba(255,255,255,0.2)"/>
+
+        <!-- Output: annotated image -->
+        <rect x="156" y="150" width="128" height="36" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <text x="220" y="163" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.3)">/camera/image_annotated</text>
+        <text x="220" y="176" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.22)">FoxgloveStudio monitor feed</text>
+
+        <!-- Node 2: Visual Servo -->
+        <rect x="324" y="44" width="132" height="68" rx="7" fill="rgba(31,58,92,0.5)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>
+        <text x="390" y="64" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.4)" letter-spacing="0.1em">NODE 02</text>
+        <text x="390" y="78" text-anchor="middle" font-size="9" fill="white" font-weight="500">visual_servo_node</text>
+        <text x="390" y="93" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.35)">IBVS · pixel → joint angle</text>
+        <text x="390" y="105" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.3)">/detected_object_pixel</text>
+
+        <!-- Arrow to Node 3 -->
+        <line x1="390" y1="112" x2="390" y2="152" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <polygon points="386,152 390,160 394,152" fill="rgba(255,255,255,0.2)"/>
+
+        <!-- Node 3: Trajectory Executor -->
+        <rect x="324" y="160" width="132" height="68" rx="7" fill="rgba(14,124,110,0.2)" stroke="rgba(14,124,110,0.45)" stroke-width="1.2"/>
+        <text x="390" y="180" text-anchor="middle" font-size="8" fill="rgba(14,124,110,0.7)" letter-spacing="0.1em">NODE 03</text>
+        <text x="390" y="194" text-anchor="middle" font-size="9" fill="white" font-weight="500">trajectory_executor</text>
+        <text x="390" y="209" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.35)">/arm_controller/joint_trajectory</text>
+        <text x="390" y="221" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.3)">RViz · continuous tracking</text>
+
+        <!-- Topic labels -->
+        <rect x="130" y="68" width="28" height="20" rx="3" fill="rgba(255,255,255,0.05)"/>
+        <text x="144" y="81" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.3)">topic</text>
+
+        <!-- Divider line -->
+        <line x1="24" y1="260" x2="456" y2="260" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+        <!-- Bottom: Performance metrics strip -->
+        <text x="24" y="280" font-size="8" fill="rgba(255,255,255,0.3)" font-weight="500" letter-spacing="0.12em">LIVE PERFORMANCE</text>
+
+        <!-- Metric boxes -->
+        <rect x="24" y="292" width="96" height="52" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="72" y="312" text-anchor="middle" font-size="18" fill="white" font-family="Cormorant Garamond, Georgia, serif" font-weight="300">93.3%</text>
+        <text x="72" y="330" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.3)">Apple TP rate</text>
+        <text x="72" y="340" text-anchor="middle" font-size="7" fill="rgba(14,124,110,0.7)">0% false positives</text>
+
+        <rect x="132" y="292" width="96" height="52" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="180" y="312" text-anchor="middle" font-size="18" fill="white" font-family="Cormorant Garamond, Georgia, serif" font-weight="300">70 ms</text>
+        <text x="180" y="330" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.3)">CPU inference time</text>
+        <text x="180" y="340" text-anchor="middle" font-size="7" fill="rgba(14,124,110,0.7)">~14 fps · no GPU</text>
+
+        <rect x="240" y="292" width="96" height="52" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="288" y="312" text-anchor="middle" font-size="18" fill="white" font-family="Cormorant Garamond, Georgia, serif" font-weight="300">0.836</text>
+        <text x="288" y="330" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.3)">mAP@50 overall</text>
+        <text x="288" y="340" text-anchor="middle" font-size="7" fill="rgba(14,124,110,0.7)">F1 score 0.84</text>
+
+        <rect x="348" y="292" width="108" height="52" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="402" y="312" text-anchor="middle" font-size="18" fill="white" font-family="Cormorant Garamond, Georgia, serif" font-weight="300">21,566</text>
+        <text x="402" y="330" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.3)">training images</text>
+        <text x="402" y="340" text-anchor="middle" font-size="7" fill="rgba(14,124,110,0.7)">5-stage bespoke dataset</text>
+
+        <!-- Foxglove note -->
+        <rect x="24" y="358" width="432" height="28" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="240" y="376" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.22)">Full pipeline monitored live via FoxgloveStudio dashboard · arm tracked in RViz 3D view</text>
+      </svg>
     </div>
 
-    <!-- PROJECT: CV Logistics Robot -->
-    <div class="project-card reveal">
-      <div class="project-visual">
-        <div class="project-visual-bg"></div>
-        <svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg" font-family="Instrument Sans, sans-serif">
-          <!-- Robot body -->
-          <rect x="130" y="140" width="100" height="80" rx="10" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-          <rect x="145" y="155" width="70" height="45" rx="6" fill="rgba(31,58,92,0.6)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          <!-- Robot wheels -->
-          <circle cx="150" cy="224" r="10" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-          <circle cx="210" cy="224" r="10" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-          <!-- Robot head/camera mount -->
-          <rect x="155" y="118" width="50" height="28" rx="5" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-          <!-- Camera lens -->
-          <circle cx="180" cy="132" r="9" fill="none" stroke="rgba(14,124,110,0.8)" stroke-width="1.5"/>
-          <circle cx="180" cy="132" r="5" fill="rgba(14,124,110,0.3)" stroke="rgba(14,124,110,0.6)" stroke-width="1"/>
-          <circle cx="180" cy="132" r="2" fill="rgba(14,124,110,0.9)"/>
-          <!-- Scanning beam -->
-          <line x1="180" y1="123" x2="80" y2="80" stroke="rgba(14,124,110,0.4)" stroke-width="1" stroke-dasharray="4 3"/>
-          <line x1="180" y1="123" x2="90" y2="60" stroke="rgba(14,124,110,0.25)" stroke-width="0.8" stroke-dasharray="4 3"/>
-          <line x1="180" y1="123" x2="100" y2="95" stroke="rgba(14,124,110,0.2)" stroke-width="0.8" stroke-dasharray="4 3"/>
-          <!-- Shelf items -->
-          <rect x="40" y="60" width="58" height="90" rx="4" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          <!-- Shelf lines -->
-          <line x1="40" y1="90" x2="98" y2="90" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
-          <line x1="40" y1="120" x2="98" y2="120" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
-          <!-- Products on shelf -->
-          <rect x="47" y="65" width="14" height="22" rx="2" fill="rgba(31,58,92,0.5)" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
-          <rect x="65" y="65" width="14" height="22" rx="2" fill="rgba(14,124,110,0.4)" stroke="rgba(14,124,110,0.3)" stroke-width="0.8"/>
-          <rect x="47" y="95" width="14" height="22" rx="2" fill="rgba(196,125,26,0.4)" stroke="rgba(196,125,26,0.3)" stroke-width="0.8"/>
-          <rect x="65" y="95" width="14" height="22" rx="2" fill="rgba(31,58,92,0.5)" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
-          <!-- Detection bounding box -->
-          <rect x="60" y="62" width="21" height="27" rx="2" fill="none" stroke="rgba(14,124,110,0.9)" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <rect x="60" y="60" width="40" height="12" rx="3" fill="rgba(14,124,110,0.85)"/>
-          <text x="62" y="69" font-size="7" fill="white" font-weight="500">Apple ×3 — 94%</text>
-          <!-- Data panel -->
-          <rect x="244" y="88" width="100" height="104" rx="6" fill="rgba(15,30,48,0.7)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          <text x="254" y="104" font-size="7" fill="rgba(255,255,255,0.4)" letter-spacing="0.1em">INVENTORY</text>
-          <text x="254" y="119" font-size="8.5" fill="rgba(255,255,255,0.85)">Apples</text>
-          <text x="320" y="119" font-size="8.5" fill="rgba(14,124,110,0.9)" text-anchor="end">3 units</text>
-          <text x="254" y="134" font-size="8.5" fill="rgba(255,255,255,0.85)">Bread</text>
-          <text x="320" y="134" font-size="8.5" fill="rgba(14,124,110,0.9)" text-anchor="end">2 units</text>
-          <text x="254" y="149" font-size="8.5" fill="rgba(255,255,255,0.85)">Milk</text>
-          <text x="320" y="149" font-size="8.5" fill="rgba(196,125,26,0.9)" text-anchor="end">LOW</text>
-          <text x="254" y="164" font-size="8.5" fill="rgba(255,255,255,0.85)">Eggs</text>
-          <text x="320" y="164" font-size="8.5" fill="rgba(14,124,110,0.9)" text-anchor="end">12 units</text>
-          <line x1="254" y1="172" x2="334" y2="172" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
-          <text x="254" y="183" font-size="7" fill="rgba(255,255,255,0.3)">Last scan: 0.3s ago</text>
-          <!-- Path line on floor -->
-          <path d="M180 234 Q220 240 260 230 Q290 222 294 192" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="5 4"/>
-        </svg>
-      </div>
-      <div class="project-info">
-        <div class="project-meta">
-          <div class="project-tags">
-            <span class="project-tag">Computer Vision</span>
-            <span class="project-tag teal">Robotics</span>
-            <span class="project-tag amber">Logistics</span>
-            <span class="project-tag">Python</span>
-            <span class="project-tag teal">OpenCV</span>
-          </div>
+    <!-- Architecture description -->
+    <div class="showcase-desc reveal reveal-d1">
+      <span class="eyebrow-light">System architecture</span>
+      <h3>A three-node pipeline from<br><em>camera to arm movement</em></h3>
+      <p>The entire detection-to-control chain launches from a single command. Each node is independently replaceable — a design decision that proved its value when a middleware incompatibility arose mid-build, allowing the control layer to be swapped without touching the detection pipeline.</p>
+      <div class="node-list">
+        <div class="node-item">
+          <span class="node-dot node-dot-teal"></span>
           <div>
-            <h2 class="project-title">Grocery Logistics<br><em>Computer Vision Robot</em></h2>
-          </div>
-          <p class="project-desc">An autonomous grocery logistics robot that uses real-time computer vision to detect, classify, and track inventory on supermarket shelves. The system identifies products by category, monitors stock levels, and navigates warehouse environments without human intervention.</p>
-          <div class="project-highlights">
-            <div class="project-highlight"><span class="highlight-dot"></span><span>Real-time object detection using trained vision models on live camera feed</span></div>
-            <div class="project-highlight"><span class="highlight-dot"></span><span>Autonomous navigation with obstacle avoidance in dynamic warehouse environments</span></div>
-            <div class="project-highlight"><span class="highlight-dot"></span><span>Automated inventory tracking with low-stock alerting and logging</span></div>
-            <div class="project-highlight"><span class="highlight-dot"></span><span>End-to-end pipeline from camera input to actionable logistics data</span></div>
+            <span class="node-name">yolo_detector_node.py</span>
+            <span class="node-desc">Subscribes to live camera feed, runs YOLO26 inference at 70ms/frame, publishes annotated image and pixel-space object coordinates.</span>
           </div>
         </div>
-        <div class="project-actions">
+        <div class="node-item">
+          <span class="node-dot node-dot-navy"></span>
+          <div>
+            <span class="node-name">visual_servo_node.py</span>
+            <span class="node-desc">Applies image-based visual servoing (IBVS) — maps detected pixel coordinates to continuous joint angle commands without 3D reconstruction.</span>
+          </div>
+        </div>
+        <div class="node-item">
+          <span class="node-dot node-dot-amber"></span>
+          <div>
+            <span class="node-name">trajectory_executor.py</span>
+            <span class="node-desc">Publishes valid joint trajectory commands to /arm_controller/joint_trajectory. Any downstream arm controller receives commands without modification.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== PERFORMANCE METRICS ======== -->
+<section class="section reveal">
+  <div class="section-inner">
+    <div style="margin-bottom:2.5rem">
+      <span class="sec-label">Model performance</span>
+      <h2 class="sec-h2">Evaluated against <em>real supermarket footage</em></h2>
+      <p class="sec-lead">Most object detection projects report mAP on a curated test split. We went further: every model was tested against uncontrolled real supermarket footage using a frame-level methodology, the same rigorous standard used in published robotics research.</p>
+    </div>
+
+    <!-- Metric summary cards -->
+    <div class="metrics-grid reveal">
+      <div class="metric-card">
+        <div class="metric-top">
+          <div class="metric-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span class="metric-label">Precision</span>
+        </div>
+        <div class="metric-val">0.98</div>
+        <div class="metric-desc">When the model fires, it is correct 98% of the time. Near-zero false positives for the primary target class in real-world conditions.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top">
+          <div class="metric-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <span class="metric-label">Inference time</span>
+        </div>
+        <div class="metric-val">70 ms</div>
+        <div class="metric-desc">Mean CPU inference on Raspberry Pi 4 with no GPU acceleration — approximately 14 fps theoretical throughput for real-time arm tracking.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top">
+          <div class="metric-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <span class="metric-label">Apple TP rate — live footage</span>
+        </div>
+        <div class="metric-val">93.3%</div>
+        <div class="metric-desc">True positive detection on uncontrolled supermarket video, with zero false positives. Exceeds the 85% deployment threshold set at project outset.</div>
+      </div>
+    </div>
+
+    <!-- Per-class breakdown -->
+    <div style="margin-top:3rem" class="reveal reveal-d1">
+      <h3 style="font-family:var(--ff-s);font-size:1.3rem;font-weight:400;color:var(--ink);margin-bottom:0.3rem">Per-class results — real supermarket footage</h3>
+      <p style="font-size:0.82rem;color:var(--ink-light);font-weight:300;margin-bottom:0">Evaluated using per-frame true positive and false positive rates across multiple video sequences, adapted from Naddaf-Sh et al. (2018).</p>
+      <div style="border:1.5px solid var(--rule);overflow:hidden;margin-top:1.25rem">
+        <table class="perf-table">
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>TP rate — real footage</th>
+              <th>FP rate</th>
+              <th>Controlled mAP@50</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="perf-class">Apple</span></td>
+              <td>
+                <div class="bar-wrap">
+                  <div class="bar-bg"><div class="bar-fill bar-teal" style="width:93.3%"></div></div>
+                  <span class="pct-label">93.3%</span>
+                </div>
+              </td>
+              <td><span style="color:var(--teal);font-weight:500">0.0%</span></td>
+              <td>0.894</td>
+              <td><span class="badge-pass">Exceeds target</span></td>
+            </tr>
+            <tr>
+              <td><span class="perf-class">Banana</span></td>
+              <td>
+                <div class="bar-wrap">
+                  <div class="bar-bg"><div class="bar-fill bar-amber" style="width:10.5%"></div></div>
+                  <span class="pct-label">10.5%</span>
+                </div>
+              </td>
+              <td>0.0%</td>
+              <td>0.880</td>
+              <td><span class="badge-fail">Domain gap</span></td>
+            </tr>
+            <tr>
+              <td><span class="perf-class">Orange</span></td>
+              <td>
+                <div class="bar-wrap">
+                  <div class="bar-bg"><div class="bar-fill bar-faint" style="width:0%"></div></div>
+                  <span class="pct-label">0.0%</span>
+                </div>
+              </td>
+              <td>19.5%</td>
+              <td>0.922</td>
+              <td><span class="badge-fail">Domain gap</span></td>
+            </tr>
+            <tr>
+              <td><span class="perf-class">Lemon</span></td>
+              <td>
+                <div class="bar-wrap">
+                  <div class="bar-bg"><div class="bar-fill bar-faint" style="width:1.8%"></div></div>
+                  <span class="pct-label">1.8%</span>
+                </div>
+              </td>
+              <td>0.4%</td>
+              <td>0.650</td>
+              <td><span class="badge-fail">Training gap</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">The Apple class exceeds the 85% TP deployment threshold. Lemon and Orange failures are attributed to insufficient photometric diversity in training data — not architecture — a known domain gap consistent with published literature (Torralba &amp; Efros, 2011). Expanding training data for these classes is the primary next step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== WHAT WE BUILT ======== -->
+<section class="section section-bg reveal">
+  <div class="section-inner">
+    <div class="two-col">
+      <div>
+        <span class="sec-label">What we built</span>
+        <h2 class="sec-h2">A production-ready AI picking system, <em>from scratch</em></h2>
+        <p class="sec-lead" style="margin-bottom:2rem">The brief was clear: build a computer vision subsystem capable of detecting grocery items on retail shelving in real time, and pipe those detections to a robotic arm in a form it can act on. No purpose-built infrastructure, no cloud dependency — edge inference on commodity hardware.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div class="step-content">
+              <h4>Bespoke dataset design</h4>
+              <p>We built and annotated a custom dataset of 21,566 augmented images across four fruit classes — not off-the-shelf. Five iterative stages, each driven by observed failure modes rather than arbitrary expansion. Augmentations were engineered to simulate real supermarket conditions: exposure variation for inconsistent overhead lighting, rotation to address silhouette sensitivity, Gaussian blur to approximate low-cost robot camera optics.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div class="step-content">
+              <h4>Model selection and threshold engineering</h4>
+              <p>We selected YOLO26 — a YOLOv8-based architecture — over the higher-benchmarking YOLOv11 because deployment speed is a first-class design constraint on a Raspberry Pi 4. The 70ms vs 170ms difference translates to a 2.5× speed advantage with no meaningful accuracy penalty on this dataset. The confidence threshold of 0.482 was derived analytically from the F1-confidence curve peak, not guessed.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div class="step-content">
+              <h4>ROS 2 integration and visual servoing</h4>
+              <p>A three-node ROS 2 Jazzy pipeline handles the full detection-to-control chain. Image-based visual servoing (IBVS) maps pixel-space detections to continuous joint trajectory commands, republishing updated arm commands at every detection frame. When a Gazebo/MoveIt2 compatibility issue arose mid-build, the modular architecture allowed the control layer to be replaced entirely without modifying the upstream detection pipeline.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <div class="step-content">
+              <h4>Real-world validation, not just benchmark metrics</h4>
+              <p>Every model was evaluated against uncontrolled live supermarket footage — variable lighting, shelf backgrounds, partial occlusion, motion blur. Per-frame TP and FP rates measured across full video sequences, not static images. The Apple class achieving 93.3% TP with 0% false positives in these conditions is a deployment-grade result.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="position:sticky;top:88px;display:flex;flex-direction:column;gap:1.5rem">
+          <!-- Tech stack card -->
+          <div style="border:1.5px solid var(--rule);padding:2rem;background:var(--white)">
+            <h4 style="font-family:var(--ff-s);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:1.25rem">Technical stack</h4>
+            <div style="display:flex;flex-direction:column;gap:1.1rem">
+              <div>
+                <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:0.4rem">Vision &amp; ML</span>
+                <div class="tech-stack" style="margin-top:0">
+                  <span class="tech-pill-code">YOLO26</span>
+                  <span class="tech-pill-code">YOLOv8</span>
+                  <span class="tech-pill-code">Roboflow</span>
+                  <span class="tech-pill">Google Colab</span>
+                  <span class="tech-pill">NVIDIA T4</span>
+                </div>
+              </div>
+              <div>
+                <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:0.4rem">Robotics middleware</span>
+                <div class="tech-stack" style="margin-top:0">
+                  <span class="tech-pill-code">ROS 2 Jazzy</span>
+                  <span class="tech-pill-code">MoveIt2</span>
+                  <span class="tech-pill">RViz</span>
+                  <span class="tech-pill">FoxgloveStudio</span>
+                </div>
+              </div>
+              <div>
+                <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:0.4rem">Language &amp; deployment</span>
+                <div class="tech-stack" style="margin-top:0">
+                  <span class="tech-pill-code">Python</span>
+                  <span class="tech-pill">Raspberry Pi 4</span>
+                  <span class="tech-pill">Edge inference</span>
+                </div>
+              </div>
+              <div>
+                <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:0.4rem">Control strategy</span>
+                <div class="tech-stack" style="margin-top:0">
+                  <span class="tech-pill">IBVS</span>
+                  <span class="tech-pill">Visual Servoing</span>
+                  <span class="tech-pill">Joint Trajectory</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Key design decisions card -->
+          <div style="border:1.5px solid var(--rule);padding:2rem;background:var(--white)">
+            <h4 style="font-family:var(--ff-s);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:1rem">Key design decisions</h4>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="bullet-dot"></span><span>Merged red and green apple classes to fix a 600:2,500 class imbalance causing systematic misclassification — a data-driven decision more effective than simply adding more images</span></div>
+              <div class="bullet-item"><span class="bullet-dot"></span><span>Chose IBVS over PBVS to avoid 3D camera calibration overhead on CPU-constrained edge hardware</span></div>
+              <div class="bullet-item"><span class="bullet-dot"></span><span>Confidence threshold derived analytically from F1-confidence curve peak (0.482), not set by trial and error</span></div>
+              <div class="bullet-item"><span class="bullet-dot"></span><span>Deployed V3 over the higher-benchmark V5 based on real-world video results, not test split metrics alone</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== BUSINESS IMPACT ======== -->
+<section class="section" style="background:var(--navy);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:60px 60px"></div>
+  <div class="section-inner" style="position:relative">
+    <div style="margin-bottom:3rem" class="reveal">
+      <span style="font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.4);display:block;margin-bottom:0.75rem">Business case</span>
+      <h2 style="font-family:var(--ff-s);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:300;color:white;line-height:1.2;letter-spacing:-0.01em;margin-bottom:1rem">The commercial problem<br><em>this solves</em></h2>
+      <p style="font-size:0.92rem;color:rgba(255,255,255,0.52);font-weight:300;line-height:1.85;max-width:620px">Click-and-collect fulfilment currently relies entirely on staff manually walking shop floors, locating each item by hand. It is slow, error-prone, and labour-intensive. This system addresses the gap between purpose-built warehouse robots (Ocado, Amazon Robotics) and what can be deployed in a standard retail environment.</p>
+    </div>
+    <div class="impact-grid reveal reveal-d1">
+      <div class="impact-card">
+        <div class="impact-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="impact-val">£153,300</div>
+        <div class="impact-label">Annual labour saving per store</div>
+        <div class="impact-desc">Labour cost reduced from £262,800 to £109,500 per year by shifting staff from 3-hour manual picking routes to 1-hour robot supervision roles.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="impact-val">Zero</div>
+        <div class="impact-label">Jobs eliminated</div>
+        <div class="impact-desc">The same 20 workers are redistributed — not removed — to shelf replenishment, customer assistance, and robot supervision. AI as upskilling, not replacement.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="impact-val">16–54%</div>
+        <div class="impact-label">Reduction in supply chain emissions</div>
+        <div class="impact-desc">Automated in-store fulfilment reduces grocery supply chain greenhouse gas emissions compared to conventional manual picking (Kemp &amp; Keoleian, 2022).</div>
+      </div>
+    </div>
+    <div style="margin-top:2rem;padding:1.5rem 2rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)" class="reveal reveal-d2">
+      <p style="font-size:0.84rem;color:rgba(255,255,255,0.45);font-weight:300;line-height:1.75">Additionally, approximately 70% of order pickers report frequent musculoskeletal complaints. Removing the repetitive physical picking task reduces injury risk and associated absenteeism costs — a benefit that does not appear in a simple labour cost calculation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== ACTIONS ======== -->
+<section class="section reveal">
+  <div class="section-inner">
+    <div class="two-col-narrow">
+      <div>
+        <span class="sec-label">Explore the work</span>
+        <h2 class="sec-h2">Full source code<br>and documentation</h2>
+        <p style="font-size:0.88rem;color:var(--ink-mid);font-weight:300;line-height:1.85;margin-bottom:1.5rem">The complete codebase — detection nodes, visual servoing implementation, training configuration, and evaluation notebooks — is available on GitHub. The repository includes dataset version history, model selection rationale, and the full Colab evaluation environment.</p>
+        <div class="actions-row" style="border-top:none;padding-top:0;margin-top:0">
           <a href="https://github.com/HamzaShah1/Logistics-Robot-with-Computer-Vision" target="_blank" rel="noopener" class="btn-primary">
             View on GitHub
             <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
@@ -309,23 +778,39 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
           </a>
         </div>
       </div>
+      <div style="border:1.5px solid var(--rule);padding:2rem;background:var(--surface)">
+        <h4 style="font-family:var(--ff-s);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:1.25rem">What this engagement covered</h4>
+        <div class="bullet-list">
+          <div class="bullet-item"><span class="bullet-dot"></span><span>Problem definition and system scoping for retail logistics context</span></div>
+          <div class="bullet-item"><span class="bullet-dot"></span><span>Custom dataset construction, annotation, and five-stage iterative development</span></div>
+          <div class="bullet-item"><span class="bullet-dot"></span><span>Model architecture selection, training, and threshold engineering</span></div>
+          <div class="bullet-item"><span class="bullet-dot"></span><span>ROS 2 Jazzy three-node pipeline design and implementation</span></div>
+          <div class="bullet-item"><span class="bullet-dot"></span><span>Visual servoing integration for real-time arm control</span></div>
+          <div class="bullet-item"><span class="bullet-dot"></span><span>Dual-mode evaluation: controlled test split and real supermarket footage</span></div>
+          <div class="bullet-item"><span class="bullet-dot"></span><span>FoxgloveStudio monitoring dashboard configuration</span></div>
+          <div class="bullet-item"><span class="bullet-dot"></span><span>Full documentation, source code handover, and deployment checklist</span></div>
+        </div>
+      </div>
     </div>
-
-    <!-- More projects coming soon -->
-    <div class="reveal reveal-d1" style="margin-top:1rem;padding:3rem;border:1.5px dashed var(--rule);text-align:center">
-      <span class="eyebrow" style="margin-bottom:0.5rem">More work</span>
-      <p style="font-size:0.88rem;color:var(--ink-faint);font-weight:300">Additional projects will be added here. Get in touch to discuss your requirements.</p>
-    </div>
-
   </div>
 </section>
+
+<!-- ======== MORE WORK PLACEHOLDER ======== -->
+<div style="padding:0 5vw 88px;background:var(--white)">
+  <div style="max-width:var(--max);margin:0 auto">
+    <div style="border:1.5px dashed var(--rule);padding:3rem 2rem;text-align:center" class="reveal">
+      <span class="eyebrow" style="margin-bottom:0.5rem">More projects</span>
+      <p style="font-size:0.88rem;color:var(--ink-faint);font-weight:300;max-width:420px;margin:0 auto">Additional case studies will be added here as work is released. Get in touch to discuss your requirements.</p>
+    </div>
+  </div>
+</div>
 
 <!-- ======== CTA BAND ======== -->
 <div class="cta-band reveal">
   <div class="cta-band-grid"></div>
   <div class="cta-band-inner">
     <div class="cta-band-left">
-      <span class="eyebrow">Work with us</span>
+      <span class="eyebrow-light">Work with us</span>
       <h2>Have a project<br><em>in mind?</em></h2>
     </div>
     <a href="index.html#enquiry" class="btn-primary-light">
