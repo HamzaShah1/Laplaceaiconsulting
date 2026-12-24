@@ -47,25 +47,44 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 .mobile-cta{margin-top:1.25rem;background:var(--navy);color:var(--white)!important;text-align:center;padding:0.9rem!important;font-weight:500;letter-spacing:0.06em;font-size:0.8rem!important;border-bottom:none!important}
 
 /* HERO */
-.hero{padding:128px 5vw 72px;background:var(--white);border-bottom:1px solid var(--rule)}
-.hero-inner{max-width:var(--max);margin:0 auto}
-.hero-label{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--navy);display:block;margin-bottom:1rem;opacity:0;animation:fadeUp 0.5s var(--ease) 0.05s forwards}
-.hero h1{font-family:var(--ff-s);font-size:clamp(2.8rem,5vw,4.6rem);font-weight:300;line-height:1.05;letter-spacing:-0.02em;color:var(--ink);margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.6s var(--ease) 0.1s forwards}
-.hero h1 em{font-style:italic;color:var(--navy)}
-.hero-sub{font-size:0.92rem;color:var(--ink-light);font-weight:300;line-height:1.85;max-width:480px;opacity:0;animation:fadeUp 0.6s var(--ease) 0.18s forwards}
+.hero{padding:128px 5vw 88px;background:var(--navy-deep);border-bottom:1px solid rgba(255,255,255,0.07);position:relative;overflow:hidden}
+.hero-bg-grid{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.hero-bg-glow{position:absolute;top:-30%;right:-10%;width:60%;height:130%;background:radial-gradient(ellipse at center,rgba(14,124,110,0.14) 0%,transparent 65%);pointer-events:none}
+.hero-inner{max-width:var(--max);margin:0 auto;position:relative}
+.hero-label{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.5s var(--ease) 0.05s forwards}
+.hero h1{font-family:var(--ff-s);font-size:clamp(2.8rem,5.2vw,4.8rem);font-weight:300;line-height:1.05;letter-spacing:-0.02em;color:white;margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.6s var(--ease) 0.1s forwards}
+.hero h1 em{font-style:italic;color:var(--teal-mid)}
+.hero-sub{font-size:0.93rem;color:rgba(255,255,255,0.45);font-weight:300;line-height:1.9;max-width:530px;margin-bottom:2.75rem;opacity:0;animation:fadeUp 0.6s var(--ease) 0.18s forwards}
+.hero-cta-row{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;opacity:0;animation:fadeUp 0.6s var(--ease) 0.26s forwards}
+.hero-btn-p{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.74rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--navy-deep);background:white;padding:0.9rem 2rem;text-decoration:none;transition:background 0.2s,transform 0.15s,box-shadow 0.2s;font-family:var(--ff-b);flex-shrink:0}
+.hero-btn-p svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-btn-p:hover{background:var(--teal-pale);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.3)}
+.hero-btn-g{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.74rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:rgba(255,255,255,0.6);border:1.5px solid rgba(255,255,255,0.18);padding:0.86rem 1.75rem;text-decoration:none;transition:border-color 0.2s,color 0.2s,transform 0.15s;font-family:var(--ff-b);flex-shrink:0}
+.hero-btn-g:hover{border-color:rgba(255,255,255,0.5);color:white;transform:translateY(-1px)}
 @keyframes fadeUp{to{opacity:1;transform:none}from{opacity:0;transform:translateY(18px)}}
-@media(max-width:640px){.hero{padding:100px 5vw 56px}}
+@media(max-width:640px){.hero{padding:100px 5vw 64px}}
+
+/* STATS STRIP */
+.stats-strip{background:var(--navy-deep);border-bottom:1px solid rgba(255,255,255,0.08)}
+.stats-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-cell{padding:2rem 2.25rem;border-right:1px solid rgba(255,255,255,0.06)}
+.stat-cell:last-child{border-right:none}
+.stat-num{font-family:var(--ff-s);font-size:clamp(2rem,2.6vw,2.6rem);font-weight:300;color:white;line-height:1;margin-bottom:0.35rem}
+.stat-num em{font-style:normal;color:var(--teal-mid)}
+.stat-label{font-size:0.69rem;color:rgba(255,255,255,0.3);font-weight:300;line-height:1.5;letter-spacing:0.02em}
+@media(max-width:760px){.stats-inner{grid-template-columns:1fr 1fr}.stat-cell{border-right:none;border-bottom:1px solid rgba(255,255,255,0.06)}.stat-cell:last-child{border-bottom:none}}
+@media(max-width:420px){.stats-inner{grid-template-columns:1fr}}
 
 /* PROJECT TILE */
-.projects-wrap{padding:0 5vw 96px;background:var(--white)}
+.projects-wrap{padding:0 5vw 96px;background:var(--surface)}
 .projects-inner{max-width:var(--max);margin:0 auto;padding-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 
-.project-tile{display:flex;flex-direction:column;border:1.5px solid var(--rule);overflow:hidden;cursor:pointer;transition:border-color 0.28s,box-shadow 0.28s,transform 0.28s;background:var(--white);text-align:left;width:100%;font-family:var(--ff-b)}
-.project-tile:hover{border-color:var(--navy-pale2);box-shadow:0 16px 56px rgba(31,58,92,0.13);transform:translateY(-4px)}
+.project-tile{display:flex;flex-direction:column;border:1.5px solid var(--rule);overflow:hidden;cursor:pointer;transition:border-color 0.28s,box-shadow 0.28s,transform 0.28s;background:var(--white);text-align:left;width:100%;font-family:var(--ff-b);box-shadow:0 2px 12px rgba(15,30,48,0.07)}
+.project-tile:hover{border-color:var(--navy-pale2);box-shadow:0 20px 64px rgba(31,58,92,0.16);transform:translateY(-6px)}
 .project-tile:focus{outline:2px solid var(--navy);outline-offset:4px}
 
 /* Tile visual side */
-.tile-visual{position:relative;overflow:hidden;background:var(--navy-deep);height:300px;flex-shrink:0}
+.tile-visual{position:relative;overflow:hidden;background:var(--navy-deep);height:340px;flex-shrink:0}
 .tile-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0.85;transition:transform 0.6s var(--ease),opacity 0.4s}
 .tile-img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,30,48,0.55) 0%,rgba(15,30,48,0.15) 100%)}
 .project-tile:hover .tile-img{transform:scale(1.04);opacity:0.75}
@@ -109,11 +128,16 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
   .tile-wins{margin:0 -1.25rem}
 }
 
-/* More coming placeholder */
-.more-wrap{padding:0 5vw 88px}
-.more-inner{max-width:var(--max);margin:0 auto;border:1.5px dashed var(--rule);padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-.more-text p{font-size:0.82rem;color:var(--ink-faint);font-weight:300;margin-top:0.25rem}
-.more-label{font-size:0.65rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-faint);display:block}
+/* PAGE CTA */
+.page-cta{background:var(--navy-deep);padding:96px 5vw;position:relative;overflow:hidden}
+.page-cta-grid{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.page-cta-glow{position:absolute;bottom:-20%;left:5%;width:50%;height:120%;background:radial-gradient(ellipse at center,rgba(14,124,110,0.1) 0%,transparent 65%);pointer-events:none}
+.page-cta-inner{max-width:var(--max);margin:0 auto;position:relative;text-align:center}
+.page-cta-label{font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1rem}
+.page-cta h2{font-family:var(--ff-s);font-size:clamp(2.4rem,3.8vw,3.6rem);font-weight:300;color:white;line-height:1.1;letter-spacing:-0.015em;margin-bottom:1rem}
+.page-cta h2 em{font-style:italic;color:var(--teal-mid)}
+.page-cta-sub{font-size:0.9rem;color:rgba(255,255,255,0.4);font-weight:300;line-height:1.85;max-width:500px;margin:0 auto 2.75rem}
+@media(max-width:640px){.page-cta{padding:72px 5vw}}
 
 /* FOOTER */
 footer{background:var(--navy-deep);padding:2.5rem 5vw;border-top:1px solid rgba(255,255,255,0.06)}
@@ -290,15 +314,43 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
   <div class="hero-inner">
     <span class="hero-label">Our work</span>
     <h1>AI built and deployed<br>in the <em>real world</em></h1>
-    <p class="hero-sub">Every project below was delivered end-to-end — from problem definition through to production deployment and full client handover.</p>
+    <p class="hero-sub">Every project below was delivered end-to-end — from problem definition through to production deployment and full client handover. No prototypes. No slide decks. Real products.</p>
+    <div class="hero-cta-row">
+      <a href="index.html#enquiry" class="hero-btn-p">Start a project <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="#work" class="hero-btn-g">See our work</a>
+    </div>
   </div>
 </section>
 
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-cell">
+      <div class="stat-num"><em>4</em></div>
+      <div class="stat-label">AI products shipped end-to-end</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Active users across live products</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num"><em>£153k</em></div>
+      <div class="stat-label">Annual saving per deployment</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Platform integrations built</div>
+    </div>
+  </div>
+</div>
+
 <!-- PROJECT TILES -->
-<div class="projects-wrap">
+<div class="projects-wrap" id="work">
   <div class="projects-inner">
 
     <!-- TILE: CV Robot -->
@@ -575,6 +627,20 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 
   </div>
 </div>
+
+<!-- PAGE CTA -->
+<section class="page-cta">
+  <div class="page-cta-grid"></div>
+  <div class="page-cta-glow"></div>
+  <div class="page-cta-inner">
+    <span class="page-cta-label">Work with us</span>
+    <h2>Have a project<br><em>in mind?</em></h2>
+    <p class="page-cta-sub">Tell us what you need. We build, deploy, and hand it over — production-ready and generating real results from day one.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a href="index.html#enquiry" class="btn-p btn-p-light">Start a conversation <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <footer>
