@@ -58,49 +58,49 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 
 /* PROJECT TILE */
 .projects-wrap{padding:0 5vw 96px;background:var(--white)}
-.projects-inner{max-width:var(--max);margin:0 auto;padding-top:56px}
+.projects-inner{max-width:var(--max);margin:0 auto;padding-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 
-.project-tile{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--rule);overflow:hidden;cursor:pointer;transition:border-color 0.28s,box-shadow 0.28s,transform 0.28s;background:var(--white);text-align:left;width:100%;font-family:var(--ff-b)}
+.project-tile{display:flex;flex-direction:column;border:1.5px solid var(--rule);overflow:hidden;cursor:pointer;transition:border-color 0.28s,box-shadow 0.28s,transform 0.28s;background:var(--white);text-align:left;width:100%;font-family:var(--ff-b)}
 .project-tile:hover{border-color:var(--navy-pale2);box-shadow:0 16px 56px rgba(31,58,92,0.13);transform:translateY(-4px)}
 .project-tile:focus{outline:2px solid var(--navy);outline-offset:4px}
 
 /* Tile visual side */
-.tile-visual{position:relative;overflow:hidden;background:var(--navy-deep);min-height:420px}
+.tile-visual{position:relative;overflow:hidden;background:var(--navy-deep);min-height:300px;flex-shrink:0}
 .tile-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0.85;transition:transform 0.6s var(--ease),opacity 0.4s}
 .tile-img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,30,48,0.55) 0%,rgba(15,30,48,0.15) 100%)}
 .project-tile:hover .tile-img{transform:scale(1.04);opacity:0.75}
 .tile-badge{position:absolute;top:1.25rem;left:1.25rem;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:white;background:rgba(14,124,110,0.9);padding:4px 12px;backdrop-filter:blur(8px)}
 
 /* Tile info side */
-.tile-info{padding:3rem 3rem 2.75rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.tile-info{padding:2.25rem 2.25rem 2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.75rem;flex:1}
 .tile-top{}
-.tile-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem}
+.tile-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem}
 .tag{font-size:0.59rem;letter-spacing:0.11em;text-transform:uppercase;padding:3px 9px;border:1px solid;display:inline-block}
 .tag-n{color:var(--navy);background:var(--navy-pale);border-color:var(--navy-pale2)}
 .tag-t{color:var(--teal);background:var(--teal-pale);border-color:rgba(14,124,110,0.2)}
 .tag-a{color:var(--amber);background:var(--amber-pale);border-color:rgba(196,125,26,0.2)}
-.tile-title{font-family:var(--ff-s);font-size:clamp(1.8rem,2.6vw,2.4rem);font-weight:300;line-height:1.1;color:var(--ink);letter-spacing:-0.01em;margin-bottom:1rem}
+.tile-title{font-family:var(--ff-s);font-size:clamp(1.5rem,2.1vw,2rem);font-weight:300;line-height:1.1;color:var(--ink);letter-spacing:-0.01em;margin-bottom:0.9rem}
 .tile-title em{font-style:italic;color:var(--navy)}
-.tile-desc{font-size:0.86rem;color:var(--ink-mid);font-weight:300;line-height:1.8;margin-bottom:0}
+.tile-desc{font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82;margin-bottom:0}
 
 /* Commercial wins on tile */
-.tile-wins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);margin:0 -3rem}
-.tile-win{background:var(--white);padding:1.1rem 1.25rem;transition:background 0.2s}
+.tile-wins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);margin:0 -2.25rem}
+.tile-win{background:var(--white);padding:1rem 1.1rem;transition:background 0.2s}
 .project-tile:hover .tile-win{background:var(--navy-pale)}
-.tile-win-val{font-family:var(--ff-s);font-size:1.55rem;font-weight:300;color:var(--navy);line-height:1;margin-bottom:0.15rem}
-.tile-win-label{font-size:0.67rem;color:var(--ink-faint);font-weight:300;line-height:1.4}
+.tile-win-val{font-family:var(--ff-s);font-size:1.45rem;font-weight:300;color:var(--navy);line-height:1;margin-bottom:0.15rem}
+.tile-win-label{font-size:0.65rem;color:var(--ink-faint);font-weight:300;line-height:1.4}
 
 /* Tile footer */
-.tile-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem}
+.tile-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.25rem}
 .tile-cta{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.76rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy);transition:gap 0.2s}
 .tile-cta svg{width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 0.2s}
 .project-tile:hover .tile-cta svg{transform:translateX(4px)}
 .tile-year{font-size:0.72rem;color:var(--ink-faint);font-weight:300}
 
-@media(max-width:860px){
-  .project-tile{grid-template-columns:1fr}
-  .tile-visual{min-height:260px}
-  .tile-info{padding:2rem 1.75rem 2rem}
+@media(max-width:900px){
+  .projects-inner{grid-template-columns:1fr;gap:1.25rem}
+  .tile-visual{min-height:240px}
+  .tile-info{padding:1.75rem 1.75rem 1.5rem}
   .tile-wins{margin:0 -1.75rem}
 }
 @media(max-width:540px){
@@ -124,8 +124,8 @@ footer{background:var(--navy-deep);padding:2.5rem 5vw;border-top:1px solid rgba(
 footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 
 /* ===== CASE STUDY OVERLAY ===== */
-#case-overlay{display:none;position:fixed;inset:0;z-index:500;background:var(--white);overflow-y:auto;-webkit-overflow-scrolling:touch}
-#case-overlay.open{display:block}
+#case-overlay,#piptax-overlay,#aws-overlay,#doc-overlay{display:none;position:fixed;inset:0;z-index:500;background:var(--white);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#case-overlay.open,#piptax-overlay.open,#aws-overlay.open,#doc-overlay.open{display:block}
 
 /* Overlay nav */
 .ov-nav{position:sticky;top:0;background:rgba(250,249,247,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding:0 5vw;height:64px;display:flex;align-items:center;justify-content:space-between;z-index:10}
@@ -346,8 +346,8 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
       </div>
     </button>
 
-    <!-- TILE: PipTax -->
-    <button class="project-tile" onclick="openPipTax()" aria-label="View AI Trading Tax Software case study" style="margin-top:2rem">
+    <!-- TILE: AI Tax Software -->
+    <button class="project-tile" onclick="openPipTax()" aria-label="View AI Trading Tax Software case study">
       <div class="tile-visual" style="background:#080F1A">
         <!-- PipTax dashboard SVG illustration -->
         <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, monospace" style="width:100%;height:100%;position:absolute;inset:0">
@@ -471,20 +471,203 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
       </div>
     </button>
 
-  </div>
-</div>
+    <!-- TILE: Enterprise Cloud Platform -->
+    <button class="project-tile" onclick="openAws()" aria-label="View Enterprise Cloud Platform case study">
+      <div class="tile-visual" style="background:#060D1A">
+        <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0">
+          <rect width="520" height="300" fill="#060D1A"/>
+          <line x1="0" y1="75" x2="520" y2="75" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="150" x2="520" y2="150" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="225" x2="520" y2="225" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="130" y1="0" x2="130" y2="300" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="260" y1="0" x2="260" y2="300" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="390" y1="0" x2="390" y2="300" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <!-- GitHub Actions strip -->
+          <rect x="20" y="22" width="480" height="44" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <circle cx="40" cy="44" r="9" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.4)" stroke-width="1"/>
+          <text x="40" y="48.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="10" fill="#10B981">↻</text>
+          <text x="58" y="39" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.4)" letter-spacing="0.1em">GITHUB ACTIONS CI/CD</text>
+          <text x="58" y="52" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.2)">push → build → test → deploy → live</text>
+          <rect x="420" y="30" width="68" height="24" rx="4" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.25)" stroke-width="0.8"/>
+          <text x="454" y="45.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="#10B981" font-weight="500">✓ Deployed</text>
+          <!-- Deploy arrow -->
+          <line x1="130" y1="66" x2="130" y2="88" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <polygon points="126,86 130,94 134,86" fill="rgba(255,255,255,0.14)"/>
+          <!-- Lambda box -->
+          <rect x="20" y="96" width="140" height="88" rx="7" fill="#0C1A2E" stroke="rgba(255,165,0,0.22)" stroke-width="1"/>
+          <rect x="20" y="96" width="140" height="26" rx="7" fill="rgba(255,165,0,0.07)"/>
+          <rect x="20" y="110" width="140" height="12" fill="#0C1A2E"/>
+          <text x="90" y="114" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="#FFA500" font-weight="500" letter-spacing="0.06em">λ LAMBDA</text>
+          <text x="90" y="138" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)">Function compute</text>
+          <text x="90" y="151" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)">Node.js runtime</text>
+          <text x="90" y="170" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7" fill="rgba(16,185,129,0.55)">∞ auto-scale</text>
+          <!-- Arrow Lambda → API GW -->
+          <line x1="162" y1="140" x2="183" y2="140" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <polygon points="181,136 189,140 181,144" fill="rgba(255,255,255,0.18)"/>
+          <!-- API Gateway box -->
+          <rect x="192" y="96" width="136" height="88" rx="7" fill="#0C1A2E" stroke="rgba(255,165,0,0.22)" stroke-width="1"/>
+          <rect x="192" y="96" width="136" height="26" rx="7" fill="rgba(255,165,0,0.07)"/>
+          <rect x="192" y="110" width="136" height="12" fill="#0C1A2E"/>
+          <text x="260" y="114" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="#FFA500" font-weight="500" letter-spacing="0.06em">API GATEWAY</text>
+          <text x="260" y="138" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)">REST endpoints</text>
+          <text x="260" y="151" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)">Rate limiting</text>
+          <text x="260" y="170" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7" fill="rgba(14,165,233,0.55)">&lt; 50ms latency</text>
+          <!-- Arrow API GW → DynamoDB -->
+          <line x1="330" y1="140" x2="351" y2="140" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <polygon points="349,136 357,140 349,144" fill="rgba(255,255,255,0.18)"/>
+          <!-- DynamoDB box -->
+          <rect x="360" y="96" width="140" height="88" rx="7" fill="#0C1A2E" stroke="rgba(255,165,0,0.22)" stroke-width="1"/>
+          <rect x="360" y="96" width="140" height="26" rx="7" fill="rgba(255,165,0,0.07)"/>
+          <rect x="360" y="110" width="140" height="12" fill="#0C1A2E"/>
+          <text x="430" y="114" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="#FFA500" font-weight="500" letter-spacing="0.06em">DYNAMODB</text>
+          <text x="430" y="138" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)">NoSQL storage</text>
+          <text x="430" y="151" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)">Single-digit ms reads</text>
+          <text x="430" y="170" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7" fill="rgba(14,165,233,0.55)">managed + replicated</text>
+          <!-- IaC annotation -->
+          <rect x="20" y="204" width="480" height="48" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
+          <text x="40" y="224" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,165,0,0.45)" letter-spacing="0.1em">INFRASTRUCTURE AS CODE</text>
+          <text x="40" y="239" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.18)">Terraform · version-controlled · reproducible · zero manual steps</text>
+        </svg>
+        <span class="tile-badge" style="background:rgba(255,165,0,0.75)">Case study</span>
+      </div>
+      <div class="tile-info">
+        <div class="tile-top">
+          <div class="tile-tags">
+            <span class="tag tag-n">Cloud Architecture</span>
+            <span class="tag tag-t">Serverless</span>
+            <span class="tag tag-a">IaC</span>
+            <span class="tag tag-n">AWS</span>
+            <span class="tag tag-n">CI/CD</span>
+          </div>
+          <h2 class="tile-title">Enterprise Cloud<br><em>Automation Platform</em></h2>
+          <p class="tile-desc">Production-grade serverless infrastructure on AWS — built entirely with Infrastructure as Code and zero-touch CI/CD via GitHub Actions. The architecture pattern we deploy behind every AI automation product we ship.</p>
+        </div>
+        <div class="tile-wins">
+          <div class="tile-win">
+            <div class="tile-win-val">∞</div>
+            <div class="tile-win-label">Auto-scales to any load</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">Zero</div>
+            <div class="tile-win-label">Downtime deployments</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">&lt; 50ms</div>
+            <div class="tile-win-label">API response time</div>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-cta">View case study<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          <span class="tile-year">2025</span>
+        </div>
+      </div>
+    </button>
 
-<!-- MORE COMING -->
-<div class="more-wrap">
-  <div class="more-inner">
-    <div class="more-text">
-      <span class="more-label">More projects</span>
-      <p>Additional case studies will be added as work is released for publication.</p>
-    </div>
-    <a href="index.html#enquiry" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.76rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy);text-decoration:none;transition:opacity 0.2s" onmouseover="this.style.opacity='0.65'" onmouseout="this.style.opacity='1'">
-      Start a project
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+    <!-- TILE: Document AI Platform -->
+    <button class="project-tile" onclick="openDoc()" aria-label="View AI Document Generation Platform case study">
+      <div class="tile-visual" style="background:#070B14">
+        <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0">
+          <rect width="520" height="300" fill="#070B14"/>
+          <line x1="0" y1="75" x2="520" y2="75" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="150" x2="520" y2="150" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="225" x2="520" y2="225" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="173" y1="0" x2="173" y2="300" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="346" y1="0" x2="346" y2="300" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <!-- Left: input brief card -->
+          <rect x="20" y="24" width="148" height="252" rx="8" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="40" y="48" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.12em">REQUIREMENT BRIEF</text>
+          <line x1="30" y1="58" x2="158" y2="58" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <rect x="30" y="66" width="118" height="18" rx="3" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="39" y="78.5" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.3)">Subject matter</text>
+          <rect x="30" y="90" width="118" height="18" rx="3" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="39" y="102.5" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.3)">Word count / structure</text>
+          <rect x="30" y="114" width="118" height="48" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+          <text x="39" y="128" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.18)">Source material or</text>
+          <text x="39" y="140" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.18)">existing content...</text>
+          <text x="40" y="182" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.28)" letter-spacing="0.1em">SELECT MODEL</text>
+          <rect x="30" y="188" width="118" height="24" rx="4" fill="rgba(14,165,233,0.1)" stroke="rgba(14,165,233,0.25)" stroke-width="0.8"/>
+          <text x="89" y="203.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="#38BDF8" font-weight="500">Claude · GPT-4 · +10</text>
+          <rect x="30" y="220" width="118" height="24" rx="4" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.28)" stroke-width="0.8"/>
+          <text x="89" y="235.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="#10B981" font-weight="500">→ Generate</text>
+          <!-- Center: processing -->
+          <rect x="186" y="80" width="148" height="140" rx="8" fill="#0C1A2E" stroke="rgba(196,125,26,0.18)" stroke-width="1"/>
+          <text x="260" y="106" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.28)" letter-spacing="0.12em">AI PROCESSING</text>
+          <rect x="202" y="114" width="52" height="18" rx="4" fill="rgba(14,165,233,0.1)" stroke="rgba(14,165,233,0.2)" stroke-width="0.8"/>
+          <text x="228" y="126.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="#38BDF8">Claude</text>
+          <rect x="260" y="114" width="58" height="18" rx="4" fill="rgba(14,165,233,0.1)" stroke="rgba(14,165,233,0.2)" stroke-width="0.8"/>
+          <text x="289" y="126.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="#38BDF8">GPT-4o</text>
+          <rect x="202" y="138" width="56" height="18" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="230" y="150.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.38)">Gemini</text>
+          <rect x="264" y="138" width="56" height="18" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="292" y="150.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.38)">DeepSeek</text>
+          <rect x="202" y="162" width="40" height="18" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="222" y="174.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)">Grok</text>
+          <rect x="248" y="162" width="50" height="18" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="273" y="174.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)">Mistral</text>
+          <rect x="304" y="162" width="24" height="18" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+          <text x="316" y="174.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.2)">+6</text>
+          <text x="260" y="210" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(196,125,26,0.5)">streaming · &lt; 60 seconds</text>
+          <!-- Arrows -->
+          <line x1="168" y1="150" x2="183" y2="150" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <polygon points="181,146 189,150 181,154" fill="rgba(255,255,255,0.18)"/>
+          <line x1="334" y1="150" x2="349" y2="150" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <polygon points="347,146 355,150 347,154" fill="rgba(255,255,255,0.18)"/>
+          <!-- Right: document output -->
+          <rect x="354" y="24" width="146" height="252" rx="8" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="374" y="48" font-family="Instrument Sans, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.12em">GENERATED DOCUMENT</text>
+          <line x1="364" y1="58" x2="490" y2="58" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <rect x="364" y="66" width="88" height="7" rx="2" fill="rgba(255,255,255,0.14)"/>
+          <rect x="364" y="80" width="118" height="4" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="364" y="89" width="108" height="4" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="364" y="98" width="114" height="4" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="364" y="107" width="88" height="4" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="364" y="120" width="72" height="6" rx="2" fill="rgba(255,255,255,0.11)"/>
+          <rect x="364" y="132" width="118" height="4" rx="2" fill="rgba(255,255,255,0.055)"/>
+          <rect x="364" y="141" width="104" height="4" rx="2" fill="rgba(255,255,255,0.055)"/>
+          <rect x="364" y="150" width="118" height="4" rx="2" fill="rgba(255,255,255,0.055)"/>
+          <rect x="364" y="159" width="96" height="4" rx="2" fill="rgba(255,255,255,0.055)"/>
+          <rect x="364" y="172" width="68" height="6" rx="2" fill="rgba(255,255,255,0.09)"/>
+          <rect x="364" y="184" width="118" height="4" rx="2" fill="rgba(255,255,255,0.045)"/>
+          <rect x="364" y="193" width="108" height="4" rx="2" fill="rgba(255,255,255,0.045)"/>
+          <rect x="364" y="202" width="118" height="4" rx="2" fill="rgba(255,255,255,0.045)"/>
+          <line x1="364" y1="218" x2="490" y2="218" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <rect x="364" y="228" width="118" height="24" rx="4" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.25)" stroke-width="0.8"/>
+          <text x="423" y="243.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="#10B981">↓ Export document</text>
+        </svg>
+        <span class="tile-badge" style="background:rgba(196,125,26,0.85)">Case study</span>
+      </div>
+      <div class="tile-info">
+        <div class="tile-top">
+          <div class="tile-tags">
+            <span class="tag tag-n">SaaS</span>
+            <span class="tag tag-t">Multi-model AI</span>
+            <span class="tag tag-a">Document AI</span>
+            <span class="tag tag-n">LLM</span>
+          </div>
+          <h2 class="tile-title">AI Document<br><em>Automation Platform</em></h2>
+          <p class="tile-desc">Full-stack AI SaaS that generates structured professional documents from requirement briefs — connecting 12 AI models with freemium billing, real-time streaming output, and one-click export.</p>
+        </div>
+        <div class="tile-wins">
+          <div class="tile-win">
+            <div class="tile-win-val">12</div>
+            <div class="tile-win-label">AI models connected</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">&lt; 60s</div>
+            <div class="tile-win-label">Full document generation</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">£150/mo</div>
+            <div class="tile-win-label">Pro plan revenue</div>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-cta">View case study<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          <span class="tile-year">2025</span>
+        </div>
+      </div>
+    </button>
+
   </div>
 </div>
 
@@ -1059,6 +1242,404 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 
 </div><!-- /piptax-overlay -->
 
+<!-- ========================================================
+     AWS CLOUD PLATFORM OVERLAY
+     ======================================================== -->
+<div id="aws-overlay" role="dialog" aria-modal="true" aria-label="Case study: Enterprise Cloud Automation Platform">
+
+  <div class="ov-nav">
+    <div class="ov-nav-left">
+      <span class="ov-logo">Laplace</span>
+      <span class="ov-sep">/</span>
+      <span class="ov-title">Enterprise Cloud Platform</span>
+    </div>
+    <button class="ov-close" onclick="closeAws()">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+      Close
+    </button>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="ov-hero">
+    <div class="ov-hero-grid"></div>
+    <div class="ov-hero-inner">
+      <span class="ov-eyebrow">Commercial impact</span>
+      <h1 class="ov-h1">Infrastructure that<br><em>disappears into the background</em></h1>
+      <p class="ov-tagline">The best cloud infrastructure is invisible — it scales automatically, deploys without human intervention, and never goes down. We built that from scratch on AWS.</p>
+      <div class="impact-row">
+        <div class="impact-box">
+          <div class="impact-num"><em>∞</em></div>
+          <div class="impact-title">Automatic scaling</div>
+          <div class="impact-desc">Lambda scales from zero to thousands of concurrent executions in milliseconds. No capacity planning, no over-provisioning — pay only for what executes.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">Zero</div>
+          <div class="impact-title">Downtime on deployment</div>
+          <div class="impact-desc">Every code change triggers a full CI/CD pipeline — lint, test, deploy — without a single manual step. Infrastructure is defined in code and version-controlled.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">&lt; 50ms</div>
+          <div class="impact-title">API response time</div>
+          <div class="impact-desc">API Gateway routes to Lambda with cold-start optimised runtime configuration. DynamoDB single-digit millisecond reads ensure the application layer is never the bottleneck.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRIEF -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <div class="two-col">
+        <div>
+          <span class="ov-label">The challenge</span>
+          <h2 class="ov-h2">Build once, deploy<br><em>anywhere, automatically</em></h2>
+          <p class="ov-lead" style="margin-bottom:1rem">Most cloud projects start with manual configuration — clicking through the AWS console, copy-pasting credentials, writing deployment notes in a Notion doc. That approach breaks the moment a second person joins the team, or the moment something needs to scale.</p>
+          <p class="ov-lead">We built this platform to demonstrate — and use internally — the infrastructure pattern that underpins every AI automation product we ship: fully serverless, fully automated, zero manual operations from first commit to production.</p>
+        </div>
+        <div>
+          <span class="ov-label">What we delivered</span>
+          <div class="bullets" style="margin-top:0.5rem">
+            <div class="bullet"><span class="bd"></span><span>Complete serverless stack on AWS — Lambda, API Gateway, DynamoDB — with no servers to manage or patch</span></div>
+            <div class="bullet"><span class="bd"></span><span>All infrastructure defined as code with Terraform — reproducible, version-controlled, one command to spin up a new environment</span></div>
+            <div class="bullet"><span class="bd"></span><span>GitHub Actions pipeline that runs on every push: lint → unit tests → integration tests → deploy to production — fully automated</span></div>
+            <div class="bullet"><span class="bd"></span><span>REST API layer with rate limiting, CORS configuration, and structured error responses — production-grade from day one</span></div>
+            <div class="bullet"><span class="bd"></span><span>Environment parity between local dev and production — no "works on my machine" class of problem</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov-rule"></div>
+
+  <!-- ARCHITECTURE VISUAL -->
+  <div class="ov-sec ov-sec-alt">
+    <div class="ov-sec-inner">
+      <span class="ov-label">The architecture</span>
+      <h2 class="ov-h2">Every layer<br><em>managed and automated</em></h2>
+      <p class="ov-lead" style="max-width:580px;margin-bottom:2.5rem">From GitHub push to live endpoint in under two minutes — the entire pipeline runs without human involvement. Each service is independently scalable and billed only on actual usage.</p>
+      <div class="dashboard-shot" style="border:none;padding:0;overflow:hidden;background:#060D1A">
+        <svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+          <rect width="920" height="420" fill="#060D1A"/>
+          <line x1="0" y1="105" x2="920" y2="105" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="210" x2="920" y2="210" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="315" x2="920" y2="315" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="230" y1="0" x2="230" y2="420" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="460" y1="0" x2="460" y2="420" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="690" y1="0" x2="690" y2="420" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <!-- CI/CD Pipeline row -->
+          <rect x="40" y="30" width="840" height="58" rx="8" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="70" y="52" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)" letter-spacing="0.13em">GITHUB ACTIONS PIPELINE</text>
+          <!-- Pipeline steps -->
+          <rect x="68" y="60" width="78" height="20" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="107" y="73.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.45)">git push</text>
+          <line x1="148" y1="70" x2="162" y2="70" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <polygon points="160,67 166,70 160,73" fill="rgba(255,255,255,0.2)"/>
+          <rect x="166" y="60" width="78" height="20" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="205" y="73.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.45)">lint + test</text>
+          <line x1="246" y1="70" x2="260" y2="70" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <polygon points="258,67 264,70 258,73" fill="rgba(255,255,255,0.2)"/>
+          <rect x="264" y="60" width="88" height="20" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="308" y="73.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.45)">tf plan + apply</text>
+          <line x1="354" y1="70" x2="368" y2="70" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <polygon points="366,67 372,70 366,73" fill="rgba(255,255,255,0.2)"/>
+          <rect x="372" y="60" width="88" height="20" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="416" y="73.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.45)">Lambda deploy</text>
+          <line x1="462" y1="70" x2="476" y2="70" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <polygon points="474,67 480,70 474,73" fill="rgba(255,255,255,0.2)"/>
+          <rect x="480" y="60" width="78" height="20" rx="4" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.3)" stroke-width="0.8"/>
+          <text x="519" y="73.5" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="#10B981" font-weight="500">✓ Live</text>
+          <text x="800" y="52" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,165,0,0.45)" letter-spacing="0.08em">zero manual steps</text>
+          <!-- Deploy arrows down -->
+          <line x1="230" y1="88" x2="230" y2="118" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="226,116 230,124 234,116" fill="rgba(255,255,255,0.12)"/>
+          <!-- Three service boxes -->
+          <!-- Lambda -->
+          <rect x="40" y="126" width="246" height="108" rx="8" fill="#0C1A2E" stroke="rgba(255,165,0,0.22)" stroke-width="1"/>
+          <rect x="40" y="126" width="246" height="30" rx="8" fill="rgba(255,165,0,0.07)"/>
+          <rect x="40" y="142" width="246" height="14" fill="#0C1A2E"/>
+          <text x="163" y="147" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="9" fill="#FFA500" font-weight="500" letter-spacing="0.08em">λ  AWS LAMBDA</text>
+          <text x="163" y="175" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="rgba(255,255,255,0.3)">Function compute · Node.js runtime</text>
+          <text x="163" y="191" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="rgba(255,255,255,0.3)">0–15 min execution window</text>
+          <text x="163" y="218" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(16,185,129,0.6)">∞ concurrent executions · pay-per-invocation</text>
+          <!-- Arrow Lambda → API GW -->
+          <line x1="288" y1="180" x2="318" y2="180" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <polygon points="316,175 326,180 316,185" fill="rgba(255,255,255,0.2)"/>
+          <!-- API Gateway -->
+          <rect x="328" y="126" width="264" height="108" rx="8" fill="#0C1A2E" stroke="rgba(255,165,0,0.22)" stroke-width="1"/>
+          <rect x="328" y="126" width="264" height="30" rx="8" fill="rgba(255,165,0,0.07)"/>
+          <rect x="328" y="142" width="264" height="14" fill="#0C1A2E"/>
+          <text x="460" y="147" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="9" fill="#FFA500" font-weight="500" letter-spacing="0.08em">API GATEWAY</text>
+          <text x="460" y="175" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="rgba(255,255,255,0.3)">REST endpoints · rate limiting · CORS</text>
+          <text x="460" y="191" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="rgba(255,255,255,0.3)">Custom domain · TLS termination</text>
+          <text x="460" y="218" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(14,165,233,0.6)">&lt; 50ms response · structured error handling</text>
+          <!-- Arrow API GW → DynamoDB -->
+          <line x1="594" y1="180" x2="624" y2="180" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+          <polygon points="622,175 632,180 622,185" fill="rgba(255,255,255,0.2)"/>
+          <!-- DynamoDB -->
+          <rect x="634" y="126" width="246" height="108" rx="8" fill="#0C1A2E" stroke="rgba(255,165,0,0.22)" stroke-width="1"/>
+          <rect x="634" y="126" width="246" height="30" rx="8" fill="rgba(255,165,0,0.07)"/>
+          <rect x="634" y="142" width="246" height="14" fill="#0C1A2E"/>
+          <text x="757" y="147" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="9" fill="#FFA500" font-weight="500" letter-spacing="0.08em">DYNAMODB</text>
+          <text x="757" y="175" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="rgba(255,255,255,0.3)">NoSQL · key-value + document store</text>
+          <text x="757" y="191" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="rgba(255,255,255,0.3)">On-demand capacity · auto-replication</text>
+          <text x="757" y="218" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(14,165,233,0.6)">single-digit ms reads · no downtime scaling</text>
+          <!-- IaC annotation -->
+          <rect x="40" y="258" width="840" height="60" rx="8" fill="rgba(255,165,0,0.04)" stroke="rgba(255,165,0,0.1)" stroke-width="1"/>
+          <text x="70" y="280" font-family="Instrument Sans, sans-serif" font-size="8.5" fill="rgba(255,165,0,0.5)" letter-spacing="0.12em">TERRAFORM — INFRASTRUCTURE AS CODE</text>
+          <text x="70" y="298" font-family="Instrument Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.22)">Every resource above is defined in .tf files and version-controlled in Git. One command creates the entire stack. One PR review changes it safely.</text>
+        </svg>
+      </div>
+      <p class="dashboard-caption">The full serverless stack — Lambda, API Gateway, and DynamoDB — all defined in Terraform and deployed automatically via GitHub Actions on every push to main.</p>
+    </div>
+  </div>
+
+  <!-- HOW WE BUILT IT -->
+  <div class="ov-sec ov-sec-dark">
+    <div class="ov-sec-dark-grid"></div>
+    <div class="ov-sec-inner" style="position:relative">
+      <span class="ov-label-light">How we built it</span>
+      <h2 class="ov-h2-light">From empty repo to <em style="color:rgba(255,255,255,0.4)">production infrastructure</em></h2>
+      <div class="steps" style="margin-top:2.5rem">
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">01</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Infrastructure as Code — everything in Terraform</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Every AWS resource — Lambda functions, API Gateway routes, DynamoDB tables, IAM roles, CloudWatch log groups — is defined in Terraform. No resource exists that is not in code. This means any environment (dev, staging, production) can be spun up in a single command and torn down just as easily.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">02</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">GitHub Actions CI/CD — zero manual deployment steps</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The pipeline runs on every push to main: install dependencies → lint → unit tests → Terraform plan → Terraform apply → Lambda package and deploy. If any step fails, the deployment stops and the existing production environment is untouched. The only way to change production is through a reviewed pull request.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">03</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Serverless application layer — Lambda + API Gateway</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The application logic runs in Lambda with a Node.js runtime. API Gateway provides the HTTP layer — route definitions, request validation, rate limiting, and CORS headers. Because both services are fully managed, there are no servers to patch, no load balancers to configure, and no capacity decisions to make.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08);border-bottom:none;padding-bottom:0">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">04</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">DynamoDB — data layer designed for scale from day one</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">DynamoDB with on-demand capacity mode — no provisioned throughput, no capacity alarms, single-digit millisecond read latency at any scale. Access patterns are designed around the query model (not the data model) — a common mistake with DynamoDB that this architecture avoids from the start.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08)">
+        <span style="font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.25rem">Technical stack</span>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="chip-dark">AWS Lambda</span>
+          <span class="chip-dark">API Gateway</span>
+          <span class="chip-dark">DynamoDB</span>
+          <span class="chip-dark">Terraform</span>
+          <span class="chip-dark">GitHub Actions</span>
+          <span class="chip-dark">Node.js</span>
+          <span class="chip-dark">CloudWatch</span>
+          <span class="chip-dark">IAM</span>
+          <span class="chip-dark">Route 53</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="ov-cta">
+    <div class="ov-cta-grid"></div>
+    <div class="ov-cta-inner">
+      <div>
+        <span style="font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.6rem">Build with us</span>
+        <p style="font-family:var(--ff-s);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em">Need production cloud infrastructure<br>built for your AI product?</p>
+      </div>
+      <div class="btn-row">
+        <a href="index.html#enquiry" class="btn-p btn-p-light">Start a conversation<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /aws-overlay -->
+
+<!-- ========================================================
+     DOCUMENT AI OVERLAY
+     ======================================================== -->
+<div id="doc-overlay" role="dialog" aria-modal="true" aria-label="Case study: AI Document Automation Platform">
+
+  <div class="ov-nav">
+    <div class="ov-nav-left">
+      <span class="ov-logo">Laplace</span>
+      <span class="ov-sep">/</span>
+      <span class="ov-title">AI Document Automation Platform</span>
+    </div>
+    <button class="ov-close" onclick="closeDoc()">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+      Close
+    </button>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="ov-hero">
+    <div class="ov-hero-grid"></div>
+    <div class="ov-hero-inner">
+      <span class="ov-eyebrow">Commercial impact</span>
+      <h1 class="ov-h1">Structured documents<br><em>on demand, at any scale</em></h1>
+      <p class="ov-tagline">Any business that produces standardised documents at volume — compliance reports, technical briefs, proposal packs, research summaries — can automate that work with AI. We built the platform that proves it.</p>
+      <div class="impact-row">
+        <div class="impact-box">
+          <div class="impact-num"><em>12</em></div>
+          <div class="impact-title">AI models integrated</div>
+          <div class="impact-desc">Claude, GPT-4o, Gemini, DeepSeek, Grok, Mistral and six more — the best model for every document type, selectable by the user or routed automatically by the platform.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">&lt; 60s</div>
+          <div class="impact-title">Full document generation time</div>
+          <div class="impact-desc">From requirement brief to complete structured document in under a minute. Streamed in real time so the user sees progress immediately — no waiting for a batch job.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">£150<em>/mo</em></div>
+          <div class="impact-title">Pro plan subscription</div>
+          <div class="impact-desc">Freemium SaaS with a hard token gate on the free tier — generating immediate upgrade pressure. Pro subscribers get unlimited generation and a full history dashboard.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRIEF -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <div class="two-col">
+        <div>
+          <span class="ov-label">The problem we solved</span>
+          <h2 class="ov-h2">Document production<br><em>is still manual work</em></h2>
+          <p class="ov-lead" style="margin-bottom:1rem">Every organisation produces structured documents repeatedly — compliance reports, technical briefs, research summaries, RFP responses, proposal packs. The format is known, the structure is fixed, the content changes. That is exactly the class of work AI is built for.</p>
+          <p class="ov-lead">We were brought in to build a production platform that takes a structured requirement brief, selects or routes to the appropriate AI model, generates a complete document with streaming output, and delivers it in a one-click exportable format.</p>
+        </div>
+        <div>
+          <span class="ov-label">What we delivered</span>
+          <div class="bullets" style="margin-top:0.5rem">
+            <div class="bullet"><span class="bd"></span><span>Multi-step intake form that captures subject, structure requirements, word limits, source material, and existing content — all fed into a structured prompt</span></div>
+            <div class="bullet"><span class="bd"></span><span>12-model AI selection layer using Vercel AI SDK for streaming responses — Claude, GPT-4o, Gemini, DeepSeek, Grok, Mistral and six others</span></div>
+            <div class="bullet"><span class="bd"></span><span>Freemium SaaS model: free tier with ~1,200 token output, Pro at £150/mo for unlimited generation and document history dashboard</span></div>
+            <div class="bullet"><span class="bd"></span><span>Clerk authentication, Supabase storage for user profiles and generated documents, Stripe for subscription checkout and webhook management</span></div>
+            <div class="bullet"><span class="bd"></span><span>Public samples gallery — 12 disciplines with downloadable example outputs — to reduce the sales barrier for new users</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov-rule"></div>
+
+  <!-- PRODUCT VISUAL -->
+  <div class="ov-sec ov-sec-alt">
+    <div class="ov-sec-inner">
+      <span class="ov-label">The product flow</span>
+      <h2 class="ov-h2">Brief in, document out<br><em>in under 60 seconds</em></h2>
+      <p class="ov-lead" style="max-width:580px;margin-bottom:2.5rem">The platform walks users through a structured intake form, then streams the generated document in real time. Pro subscribers access a full dashboard with document history and one-click re-generation.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1.5px solid var(--rule)">
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);font-weight:500;display:block;margin-bottom:0.5rem">Step 01</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">Complete the brief</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">Subject matter, structure requirements, word limits, source material, and any existing content — all captured in a multi-step form and fed into a structured prompt.</p>
+        </div>
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);font-weight:500;display:block;margin-bottom:0.5rem">Step 02</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">Select your AI model</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">Choose from Claude, GPT-4o, Gemini, DeepSeek, Grok, Mistral and six others. The platform routes the prompt and streams the response back in real time.</p>
+        </div>
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:40px;height:40px;border:1.5px solid rgba(14,124,110,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:0.5rem">Step 03</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">Export and use</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">Complete structured document ready for one-click export. Pro subscribers keep a full history dashboard — every document saved, searchable, and re-generatable in one click.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW WE BUILT IT -->
+  <div class="ov-sec ov-sec-dark">
+    <div class="ov-sec-dark-grid"></div>
+    <div class="ov-sec-inner" style="position:relative">
+      <span class="ov-label-light">Technical build</span>
+      <h2 class="ov-h2-light">Production SaaS, <em style="color:rgba(255,255,255,0.4)">shipping day one</em></h2>
+      <div class="steps" style="margin-top:2.5rem">
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">01</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Multi-model AI layer with Vercel AI SDK</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The AI SDK abstracts provider differences — the same streaming interface works across Claude, OpenAI, Google, and every other provider. Adding a new model is a one-line config change. Streaming is first-class: the user sees tokens arriving in real time rather than waiting for a complete response.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">02</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Freemium billing architecture — Stripe + Supabase</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Free users hit a hard paywall overlay after approximately 1,200 tokens — deliberately placed mid-document to maximise conversion pressure. Stripe powers the checkout flow. Supabase stores billing status, which is checked on every generation request via a Supabase RLS policy, not just on page load.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">03</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Auth, storage, and document history — Clerk + Supabase</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Clerk handles authentication with minimal configuration — email, Google, and social login out of the box. Every generated document is stored in Supabase with the user's ID. Pro subscribers see a full dashboard: sorted document history, preview, and one-click re-generation with the same brief.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08);border-bottom:none;padding-bottom:0">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">04</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Samples gallery — the best sales tool in the product</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">An unauthenticated public page showcasing downloadable sample documents across 12 disciplines — each one demonstrating output quality in a different domain. No login required to download. The gallery is the product's most effective conversion tool: prospects evaluate quality before they create an account.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08)">
+        <span style="font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.25rem">Technical stack</span>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="chip-dark">Next.js 14</span>
+          <span class="chip-dark">TypeScript</span>
+          <span class="chip-dark">Vercel AI SDK</span>
+          <span class="chip-dark">Claude API</span>
+          <span class="chip-dark">OpenAI API</span>
+          <span class="chip-dark">Gemini API</span>
+          <span class="chip-dark">Clerk Auth</span>
+          <span class="chip-dark">Supabase</span>
+          <span class="chip-dark">Stripe</span>
+          <span class="chip-dark">Tailwind CSS</span>
+          <span class="chip-dark">shadcn/ui</span>
+          <span class="chip-dark">Vercel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="ov-cta">
+    <div class="ov-cta-grid"></div>
+    <div class="ov-cta-inner">
+      <div>
+        <span style="font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.6rem">Build with us</span>
+        <p style="font-family:var(--ff-s);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em">Need an AI automation product<br>built for your business?</p>
+      </div>
+      <div class="btn-row">
+        <a href="index.html#enquiry" class="btn-p btn-p-light">Start a conversation<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /doc-overlay -->
+
 <script>
 // Nav scroll
 window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40)},{passive:true});
@@ -1081,12 +1662,15 @@ function openCase(){openOverlay('case-overlay')}
 function closeCase(){closeOverlay('case-overlay')}
 function openPipTax(){openOverlay('piptax-overlay')}
 function closePipTax(){closeOverlay('piptax-overlay')}
+function openAws(){openOverlay('aws-overlay')}
+function closeAws(){closeOverlay('aws-overlay')}
+function openDoc(){openOverlay('doc-overlay')}
+function closeDoc(){closeOverlay('doc-overlay')}
 
 // Close on Escape
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
-    closeCase();
-    closePipTax();
+    closeCase();closePipTax();closeAws();closeDoc();
   }
 });
 </script>
