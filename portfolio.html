@@ -143,7 +143,7 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 .ov-hero-inner{max-width:var(--max);margin:0 auto;position:relative}
 .ov-eyebrow{font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.75rem}
 .ov-h1{font-family:var(--ff-s);font-size:clamp(2rem,4vw,3.4rem);font-weight:300;color:white;line-height:1.08;letter-spacing:-0.015em;margin-bottom:0.75rem}
-.ov-h1 em{font-style:italic;color:rgba(255,255,255,0.5)}
+.ov-h1 em{font-style:italic;color:var(--teal-mid)}
 .ov-tagline{font-size:0.9rem;color:rgba(255,255,255,0.45);font-weight:300;line-height:1.75;max-width:560px;margin-bottom:3rem}
 
 /* Impact numbers */
@@ -231,8 +231,9 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 
 /* Tech chips */
 .chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem}
-.chip{font-size:0.7rem;font-weight:400;color:var(--ink-mid);background:var(--surface);border:1px solid var(--rule);padding:0.28rem 0.8rem;letter-spacing:0.01em}
-.chip-code{font-family:monospace;font-size:0.7rem;color:var(--navy);background:var(--navy-pale);border:1px solid var(--navy-pale2);padding:0.28rem 0.8rem}
+.chip{font-family:var(--ff-b);font-size:0.69rem;font-weight:400;color:var(--ink-mid);background:var(--surface);border:1px solid var(--rule);padding:0.3rem 0.9rem;letter-spacing:0.03em}
+.chip-code{font-family:var(--ff-b);font-size:0.69rem;font-weight:500;letter-spacing:0.04em;color:var(--navy);background:var(--navy-pale);border:1px solid var(--navy-pale2);padding:0.3rem 0.9rem}
+.chip-dark{font-family:var(--ff-b);font-size:0.69rem;font-weight:400;letter-spacing:0.04em;color:rgba(255,255,255,0.58);background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:0.3rem 0.9rem}
 
 /* Bullets */
 .bullets{display:flex;flex-direction:column;gap:0.55rem;margin-top:0.75rem}
@@ -680,28 +681,28 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
       <h2 class="ov-h2-light">From brief to <em style="color:rgba(255,255,255,0.45)">deployed system</em></h2>
       <div class="steps" style="margin-top:2.5rem">
         <div class="step" style="border-color:rgba(255,255,255,0.08)">
-          <span class="step-n" style="color:rgba(255,255,255,0.15)">01</span>
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">01</span>
           <div>
             <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Bespoke dataset — 5 iterative stages</h4>
             <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">21,566 augmented images built from scratch — not off-the-shelf. Each stage was driven by observed failure modes. A 600:2,500 class imbalance causing green apples to be misclassified as lemons led to merging both apple varieties into a single class — a data decision that resolved the issue more effectively than adding more images. Augmentations engineered to simulate real conditions: exposure variation for overhead lighting, rotation to address silhouette sensitivity, Gaussian blur for low-cost camera optics.</p>
           </div>
         </div>
         <div class="step" style="border-color:rgba(255,255,255,0.08)">
-          <span class="step-n" style="color:rgba(255,255,255,0.15)">02</span>
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">02</span>
           <div>
             <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Model selection — speed over benchmark</h4>
             <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">We selected YOLO26 (YOLOv8-based) over the higher-benchmarking YOLOv11 because on a Raspberry Pi 4, inference speed is a first-class design constraint. The 70ms vs 170ms difference — 2.5× faster — with no meaningful accuracy penalty on this dataset. The confidence threshold of 0.482 was derived from the F1-confidence curve peak, not guessed. We also chose to deploy V3 over the higher-benchmark V5 based on real-world video results, not test split metrics.</p>
           </div>
         </div>
         <div class="step" style="border-color:rgba(255,255,255,0.08)">
-          <span class="step-n" style="color:rgba(255,255,255,0.15)">03</span>
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">03</span>
           <div>
             <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">ROS 2 pipeline — modular by design</h4>
             <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The three-node architecture — yolo_detector_node → visual_servo_node → trajectory_executor — was built so each component is independently replaceable. When a Gazebo/MoveIt2 compatibility issue blocked the original control layer mid-build, the visual servoing node replaced it entirely without touching the upstream detection pipeline. That modularity saved the project. The full pipeline launches from a single command: ros2 launch arm_vision_tracking test_system.launch.py</p>
           </div>
         </div>
         <div class="step" style="border-color:rgba(255,255,255,0.08);border-bottom:none;padding-bottom:0">
-          <span class="step-n" style="color:rgba(255,255,255,0.15)">04</span>
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">04</span>
           <div>
             <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Validated on real footage, not just test sets</h4>
             <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Every model version was evaluated against real, uncontrolled supermarket video — not just the held-out test split. Per-frame TP and FP rates were measured across full video sequences using the methodology of Naddaf-Sh et al. (2018). This is a more honest measure of deployment performance, and it is what separated V3 from V5: V3 outperformed on 5 of 6 real-world sequences despite V5 winning on benchmark metrics.</p>
@@ -713,16 +714,16 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
       <div style="margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08)">
         <span style="font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.25rem">Technical stack</span>
         <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">YOLO26</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">YOLOv8</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">ROS 2 Jazzy</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Python</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Roboflow</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">FoxgloveStudio</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Raspberry Pi 4</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">IBVS</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">RViz</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Google Colab / NVIDIA T4</span>
+          <span class="chip-dark">YOLO26</span>
+          <span class="chip-dark">YOLOv8</span>
+          <span class="chip-dark">ROS 2 Jazzy</span>
+          <span class="chip-dark">Python</span>
+          <span class="chip-dark">Roboflow</span>
+          <span class="chip-dark">FoxgloveStudio</span>
+          <span class="chip-dark">Raspberry Pi 4</span>
+          <span class="chip-dark">IBVS</span>
+          <span class="chip-dark">RViz</span>
+          <span class="chip-dark">Google Colab / NVIDIA T4</span>
         </div>
       </div>
     </div>
@@ -825,6 +826,98 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
       <h2 class="ov-h2">From connected to clarity<br><em>in under 60 seconds</em></h2>
       <p class="ov-lead" style="max-width:580px;margin-bottom:2.5rem">Connect your account once. The platform pulls your complete trade history, separates trading P&amp;L from deposits and withdrawals, calculates your exact tax position, and keeps everything updated daily. No spreadsheets, no guesswork.</p>
 
+      <!-- Dashboard SVG visual -->
+      <div class="dashboard-shot" style="border:none;padding:0;overflow:hidden;background:#060D1A">
+        <svg viewBox="0 0 920 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+          <defs>
+            <linearGradient id="dash-spark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Background -->
+          <rect width="920" height="460" fill="#060D1A"/>
+          <!-- Subtle grid -->
+          <line x1="0" y1="92" x2="920" y2="92" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="230" x2="920" y2="230" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="368" x2="920" y2="368" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="230" y1="0" x2="230" y2="460" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="460" y1="0" x2="460" y2="460" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="690" y1="0" x2="690" y2="460" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+
+          <!-- Left panel: core numbers -->
+          <rect x="40" y="30" width="390" height="400" rx="10" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="64" y="62" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)" letter-spacing="0.14em">YOUR POSITION · 2024–25</text>
+          <circle cx="406" cy="58" r="4" fill="#10B981"/>
+          <line x1="64" y1="76" x2="410" y2="76" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+          <!-- Metric 1: Profit -->
+          <text x="64" y="104" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.14em">TOTAL PROFIT</text>
+          <text x="62" y="152" font-family="Cormorant Garamond, Georgia, serif" font-size="52" font-weight="300" fill="#10B981" letter-spacing="-0.02em">+£29,818</text>
+          <line x1="64" y1="166" x2="410" y2="166" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+          <!-- Metric 2: Tax -->
+          <text x="64" y="192" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.14em">TAX EXPOSURE</text>
+          <text x="62" y="236" font-family="Cormorant Garamond, Georgia, serif" font-size="42" font-weight="300" fill="#F59E0B" letter-spacing="-0.02em">£3,689</text>
+          <line x1="64" y1="250" x2="410" y2="250" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+          <!-- Metric 3: Take-home -->
+          <text x="64" y="276" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.14em">REAL TAKE-HOME</text>
+          <text x="62" y="320" font-family="Cormorant Garamond, Georgia, serif" font-size="42" font-weight="300" fill="rgba(255,255,255,0.88)" letter-spacing="-0.02em">£26,129</text>
+
+          <!-- Sparkline -->
+          <line x1="64" y1="340" x2="410" y2="340" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <path d="M64,390 L104,383 L144,372 L184,378 L224,362 L264,352 L304,342 L344,335 L384,328 L410,320" stroke="#10B981" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+          <path d="M64,390 L104,383 L144,372 L184,378 L224,362 L264,352 L304,342 L344,335 L384,328 L410,320 L410,406 L64,406 Z" fill="url(#dash-spark)"/>
+          <text x="64" y="420" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.18)">247 trades synced · updated just now</text>
+
+          <!-- Right top: connected platforms -->
+          <rect x="460" y="30" width="420" height="190" rx="10" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="484" y="62" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)" letter-spacing="0.14em">CONNECTED PLATFORMS</text>
+
+          <rect x="484" y="74" width="78" height="26" rx="5" fill="rgba(14,165,233,0.12)" stroke="rgba(14,165,233,0.3)" stroke-width="0.8"/>
+          <text x="523" y="90.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="#38BDF8" font-weight="500">MT4 / MT5</text>
+          <rect x="570" y="74" width="62" height="26" rx="5" fill="rgba(14,165,233,0.12)" stroke="rgba(14,165,233,0.3)" stroke-width="0.8"/>
+          <text x="601" y="90.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="#38BDF8" font-weight="500">cTrader</text>
+          <rect x="640" y="74" width="78" height="26" rx="5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="679" y="90.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">Pepperstone</text>
+          <rect x="726" y="74" width="62" height="26" rx="5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="757" y="90.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">IC Markets</text>
+
+          <rect x="484" y="108" width="48" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="508" y="124.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.35)">FTMO</text>
+          <rect x="540" y="108" width="48" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="564" y="124.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.35)">Apex</text>
+          <rect x="596" y="108" width="88" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="640" y="124.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.35)">TopstepTrader</text>
+          <rect x="692" y="108" width="96" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="740" y="124.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">+ 8 more</text>
+
+          <line x1="484" y1="152" x2="860" y2="152" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <text x="484" y="172" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(16,185,129,0.6)">✓  Read-only · AES-256 encrypted · cannot place or modify trades</text>
+          <text x="484" y="188" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(255,255,255,0.18)">Connections verified daily and re-authenticated automatically</text>
+
+          <!-- Right bottom: document outputs -->
+          <rect x="460" y="236" width="420" height="194" rx="10" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="484" y="268" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)" letter-spacing="0.14em">REPORTS — READY TO DOWNLOAD</text>
+
+          <rect x="484" y="280" width="372" height="34" rx="6" fill="rgba(16,185,129,0.07)" stroke="rgba(16,185,129,0.18)" stroke-width="1"/>
+          <text x="504" y="301" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="10" fill="rgba(255,255,255,0.78)">SA103F Self Assessment Pack</text>
+          <text x="844" y="301" text-anchor="end" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="#10B981">↓ PDF</text>
+
+          <rect x="484" y="322" width="372" height="34" rx="6" fill="rgba(14,165,233,0.05)" stroke="rgba(14,165,233,0.12)" stroke-width="1"/>
+          <text x="504" y="343" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="10" fill="rgba(255,255,255,0.78)">CGT Computation Schedule</text>
+          <text x="844" y="343" text-anchor="end" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="#38BDF8">↓ XLS</text>
+
+          <rect x="484" y="364" width="372" height="34" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="504" y="385" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="10" fill="rgba(255,255,255,0.4)">IRS Form 8949 + Schedule D</text>
+          <text x="844" y="385" text-anchor="end" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">↓ PDF</text>
+
+          <text x="484" y="418" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.15)">FX audit trail · Xero sync · accountant access link · export in one click</text>
+        </svg>
+      </div>
+      <p class="dashboard-caption">The core dashboard — profit, tax exposure, and real take-home updated automatically as trades sync. All numbers reflect the trader's optimal tax structure for their jurisdiction.</p>
+
       <!-- Three-step visual -->
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule)">
         <div style="background:var(--white);padding:2rem 1.75rem">
@@ -860,18 +953,34 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
     <div class="ov-sec-inner">
       <span class="ov-label">What we built</span>
       <h2 class="ov-h2">Every feature <em>traders actually need</em></h2>
-      <div class="two-col" style="margin-top:2.5rem;gap:3rem">
-        <div>
-          <h3 style="font-family:var(--ff-s);font-size:1.2rem;font-weight:400;color:var(--ink);margin-bottom:0.75rem">Multi-platform broker connections</h3>
-          <p style="font-size:0.86rem;color:var(--ink-mid);font-weight:300;line-height:1.8;margin-bottom:1.5rem">Direct read-only integrations across MT4, MT5, cTrader, Interactive Brokers, OANDA, Pepperstone, IC Markets, and all major prop firms — FTMO, Apex Trader Funding, TopstepTrader, The Funded Trader, E8, Instant Funding. CSV upload as a fallback for any other platform. AES-256 encrypted, cannot execute trades.</p>
-          <h3 style="font-family:var(--ff-s);font-size:1.2rem;font-weight:400;color:var(--ink);margin-bottom:0.75rem">UK &amp; US tax intelligence</h3>
-          <p style="font-size:0.86rem;color:var(--ink-mid);font-weight:300;line-height:1.8">UK: CGT, Income Tax, Corporation Tax — all three structures compared side by side so the trader can see which saves the most. US: IRS §988, §1256 Section 60/40 rule, Form 6781, Form 8949, Schedule D. Futures traders handled separately with mark-to-market accounting.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1.5px solid var(--rule);margin-top:2.5rem">
+        <div style="background:var(--white);padding:2.5rem 2.25rem">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3 style="font-family:var(--ff-s);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem">Multi-platform connections</h3>
+          <p style="font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82">MT4, MT5, cTrader, Interactive Brokers, OANDA, Pepperstone, IC Markets and 15+ prop firms — FTMO, Apex, TopstepTrader and more. AES-256 encrypted, read-only. No ability to place or modify trades by design.</p>
         </div>
-        <div>
-          <h3 style="font-family:var(--ff-s);font-size:1.2rem;font-weight:400;color:var(--ink);margin-bottom:0.75rem">Prop firm intelligence</h3>
-          <p style="font-size:0.86rem;color:var(--ink-mid);font-weight:300;line-height:1.8;margin-bottom:1.5rem">Payout classification (trading income vs capital gains), challenge fee deduction tracking, multi-account P&amp;L rollup across any number of funded accounts, combined tax picture in one number. Built for the complexity of funded trading that generic accounting software completely misses.</p>
-          <h3 style="font-family:var(--ff-s);font-size:1.2rem;font-weight:400;color:var(--ink);margin-bottom:0.75rem">Accountant-ready document generation</h3>
-          <p style="font-size:0.86rem;color:var(--ink-mid);font-weight:300;line-height:1.8">SA103F and SA108 box-mapped reports, CGT computation schedules, FX conversion audit trails, prop income schedules, Excel export on every table, Xero sync. An accountant opens the pack and starts work immediately — no data gathering, no back-and-forth.</p>
+        <div style="background:var(--white);padding:2.5rem 2.25rem">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/></svg>
+          </div>
+          <h3 style="font-family:var(--ff-s);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem">UK &amp; US tax intelligence</h3>
+          <p style="font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82">CGT, Income Tax, Corporation Tax — three structures compared side by side. US: IRS §988, §1256 60/40 rule, Form 8949, Schedule D. Futures handled with mark-to-market. All in a single calculation.</p>
+        </div>
+        <div style="background:var(--white);padding:2.5rem 2.25rem;border-top:1px solid var(--rule)">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 style="font-family:var(--ff-s);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem">Prop firm intelligence</h3>
+          <p style="font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82">Payout classification, challenge fee deduction tracking, multi-account P&amp;L rollup across funded accounts. Built for the complexity of prop trading that generic accounting software completely misses.</p>
+        </div>
+        <div style="background:var(--white);padding:2.5rem 2.25rem;border-top:1px solid var(--rule)">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          </div>
+          <h3 style="font-family:var(--ff-s);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem">Accountant-ready outputs</h3>
+          <p style="font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82">SA103F, SA108, CGT schedules, FX audit trails, Form 8949, Schedule D — one-click downloadable pack. Xero sync included. An accountant opens the pack and starts work immediately, no back-and-forth.</p>
         </div>
       </div>
     </div>
@@ -885,28 +994,28 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
       <h2 class="ov-h2-light">Full-stack, <em style="color:rgba(255,255,255,0.45)">production-ready</em></h2>
       <div class="steps" style="margin-top:2.5rem">
         <div class="step" style="border-color:rgba(255,255,255,0.08)">
-          <span class="step-n" style="color:rgba(255,255,255,0.15)">01</span>
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">01</span>
           <div>
             <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Next.js application with TypeScript throughout</h4>
             <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Full-stack Next.js 15 App Router application. TypeScript across every layer — pages, components, API routes, library functions. Tailwind CSS for styling with a custom dark design system. Deployed on Vercel.</p>
           </div>
         </div>
         <div class="step" style="border-color:rgba(255,255,255,0.08)">
-          <span class="step-n" style="color:rgba(255,255,255,0.15)">02</span>
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">02</span>
           <div>
             <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Broker API integrations with read-only security model</h4>
             <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Each broker integration uses the platform's investor/read-only credential system — credentials that have no ability to place or modify trades by design. Credentials are AES-256 encrypted at rest. MT4/MT5 connections use the MetaTrader Manager API. cTrader connects via OAuth. All connections are verified daily and re-authenticated automatically.</p>
           </div>
         </div>
         <div class="step" style="border-color:rgba(255,255,255,0.08)">
-          <span class="step-n" style="color:rgba(255,255,255,0.15)">03</span>
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">03</span>
           <div>
             <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Tax calculation engine — jurisdiction-aware</h4>
             <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The core engine separates deposits and withdrawals from trading activity, applies FIFO and Section 104 pooling for UK CGT, handles Section 1256 mark-to-market and 60/40 splitting for US futures, and runs all three UK tax structure calculations (Private Investor, Sole Trader, Ltd) in parallel so the trader can compare.</p>
           </div>
         </div>
         <div class="step" style="border-color:rgba(255,255,255,0.08);border-bottom:none;padding-bottom:0">
-          <span class="step-n" style="color:rgba(255,255,255,0.15)">04</span>
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">04</span>
           <div>
             <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">SaaS billing, referral system, and document export</h4>
             <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Four-tier subscription model with Stripe billing. 40% lifetime referral commission on the Pro plan — an intentional growth mechanic for a product used by traders who talk to other traders. PDF generation for accountant packs, Excel export on every data table, Xero API sync for accountant access.</p>
@@ -917,15 +1026,15 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
       <div style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08)">
         <span style="font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.25rem">Technical stack</span>
         <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Next.js 15</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">TypeScript</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Tailwind CSS</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">MT4/MT5 API</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">cTrader OAuth</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Stripe</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">AES-256</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Xero API</span>
-          <span style="font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:0.28rem 0.85rem">Vercel</span>
+          <span class="chip-dark">Next.js 15</span>
+          <span class="chip-dark">TypeScript</span>
+          <span class="chip-dark">Tailwind CSS</span>
+          <span class="chip-dark">MT4/MT5 API</span>
+          <span class="chip-dark">cTrader OAuth</span>
+          <span class="chip-dark">Stripe</span>
+          <span class="chip-dark">AES-256</span>
+          <span class="chip-dark">Xero API</span>
+          <span class="chip-dark">Vercel</span>
         </div>
       </div>
     </div>
