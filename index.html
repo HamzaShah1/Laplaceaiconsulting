@@ -148,6 +148,22 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 }
 @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
 
+/* ======== TICKER ======== */
+.ticker{background:var(--navy-deep);border-bottom:1px solid rgba(255,255,255,0.07);overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(to right,var(--navy-deep) 40%,transparent)}
+.ticker::after{right:0;background:linear-gradient(to left,var(--navy-deep) 40%,transparent)}
+.ticker-inner{display:flex;align-items:stretch}
+.ticker-label{font-size:0.6rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.28);white-space:nowrap;padding:1.1rem 2rem 1.1rem 5vw;flex-shrink:0;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,0.08);background:var(--navy-deep);position:relative;z-index:3}
+.ticker-scroll{overflow:hidden;flex:1;min-width:0}
+.ticker-track{display:flex;width:max-content;animation:ticker-anim 45s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-set{display:flex;align-items:center;flex-shrink:0}
+.ticker-co{display:flex;align-items:center;padding:1.1rem 2.25rem;border-right:1px solid rgba(255,255,255,0.05);gap:0.75rem;cursor:default}
+.ticker-co span{font-family:var(--ff-b);font-size:0.82rem;font-weight:400;color:rgba(255,255,255,0.28);letter-spacing:0.03em;white-space:nowrap;transition:color 0.3s}
+.ticker-co:hover span{color:rgba(255,255,255,0.65)}
+@keyframes ticker-anim{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
 /* ======== WORK PREVIEW STRIP ======== */
 .work-prev{background:var(--surface);padding:72px 5vw;border-bottom:1px solid var(--rule)}
 .work-prev-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap}
@@ -167,14 +183,14 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 /* ======== CAPABILITIES STRIP ======== */
 .cap-strip{background:var(--navy-deep);padding:0;overflow:hidden;border-top:1px solid rgba(255,255,255,0.06)}
 .cap-strip-inner{max-width:var(--max);margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:repeat(3,1fr)}
-.cap-item{display:flex;flex-direction:column;padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,0.07);transition:background 0.25s}
+.cap-item{display:flex;flex-direction:column;padding:2.75rem 2rem;border-right:1px solid rgba(255,255,255,0.07);transition:background 0.25s}
 .cap-item:last-child{border-right:none}
 .cap-item:hover{background:rgba(255,255,255,0.04)}
-.cap-icon{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;transition:background 0.25s}
-.cap-item:hover .cap-icon{background:rgba(255,255,255,0.13)}
-.cap-icon svg{width:17px;height:17px;stroke:rgba(255,255,255,0.7);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.cap-title{font-family:var(--ff-s);font-size:1.05rem;font-weight:400;color:rgba(255,255,255,0.88);margin-bottom:0.3rem}
-.cap-desc{font-size:0.78rem;color:rgba(255,255,255,0.38);font-weight:300;line-height:1.6}
+.cap-icon{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;transition:background 0.25s}
+.cap-item:hover .cap-icon{background:rgba(14,124,110,0.25)}
+.cap-icon svg{width:19px;height:19px;stroke:rgba(255,255,255,0.7);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cap-title{font-family:var(--ff-s);font-size:1.3rem;font-weight:400;color:rgba(255,255,255,0.9);margin-bottom:0.4rem}
+.cap-desc{font-size:0.8rem;color:rgba(255,255,255,0.4);font-weight:300;line-height:1.65}
 @media(max-width:640px){
   .cap-strip-inner{grid-template-columns:1fr}
   .cap-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.07);padding:1.5rem 1rem}
@@ -182,7 +198,7 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 }
 
 /* ======== SERVICES ======== */
-.services{padding:88px 5vw}
+.services{padding:88px 5vw;background:var(--surface)}
 .sec-head{max-width:var(--max);margin:0 auto 1rem}
 .sec-head h2{font-family:var(--ff-s);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:300;color:var(--ink);line-height:1.2;letter-spacing:-0.01em}
 .sec-subhead{max-width:var(--max);margin:0 auto 3rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
@@ -328,8 +344,8 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 .not-sure-link span{font-size:0.7rem;color:var(--ink-faint)}
 .form-footer{padding:1.6rem 2.25rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;background:var(--surface);border-top:1px solid var(--rule)}
 .form-note{font-size:0.74rem;color:var(--ink-faint);font-weight:300}
-.btn-sub{background:var(--navy);color:var(--white);border:none;padding:0.85rem 2.2rem;font-family:var(--ff-b);font-size:0.74rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.22s;display:inline-flex;align-items:center;gap:0.5rem}
-.btn-sub:hover{background:var(--navy-mid);transform:translateY(-1px);box-shadow:0 4px 16px rgba(31,58,92,0.3)}
+.btn-sub{background:var(--teal);color:var(--white);border:none;padding:0.9rem 2.5rem;font-family:var(--ff-b);font-size:0.74rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.22s;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-sub:hover{background:var(--teal-mid);transform:translateY(-2px);box-shadow:0 6px 20px rgba(14,124,110,0.35)}
 .btn-sub svg{width:13px;height:13px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round}
 .form-success{display:none;background:var(--white);padding:4.5rem 3rem;text-align:center}
 .suc-rule{width:32px;height:2px;background:var(--navy);margin:0 auto 2rem}
@@ -470,8 +486,8 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
   <div class="hero-bg-glow"></div>
   <div class="hero-inner">
     <div class="hero-left">
-      <h1>We implement AI<br>in your <em>business</em></h1>
-      <p class="hero-sub">We handle every technical aspect of bringing AI into your organisation. From identifying the right opportunities to building and deploying the systems that deliver them — all managed by AI experts, end to end.</p>
+      <h1>We turn your AI ideas<br>into production <em>products</em></h1>
+      <p class="hero-sub">We handle every technical aspect of bringing AI into your organisation — from identifying the right opportunities to building, deploying and handing over the systems that deliver them. No prototypes. No slide decks.</p>
       <div class="hero-actions">
         <a href="#enquiry" class="hero-btn-p">
           <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -527,6 +543,53 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
       <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
       <div class="cap-title">Enablement</div>
       <div class="cap-desc">Practical training so your team can operate and extend the work.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== TICKER ======== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-label">Our staff comes from</span>
+    <div class="ticker-scroll">
+      <div class="ticker-track">
+        <div class="ticker-set">
+          <div class="ticker-co"><span>Google</span></div>
+          <div class="ticker-co"><span>Meta</span></div>
+          <div class="ticker-co"><span>Amazon</span></div>
+          <div class="ticker-co"><span>Microsoft</span></div>
+          <div class="ticker-co"><span>Apple</span></div>
+          <div class="ticker-co"><span>Netflix</span></div>
+          <div class="ticker-co"><span>OpenAI</span></div>
+          <div class="ticker-co"><span>DeepMind</span></div>
+          <div class="ticker-co"><span>Stripe</span></div>
+          <div class="ticker-co"><span>Uber</span></div>
+          <div class="ticker-co"><span>Goldman Sachs</span></div>
+          <div class="ticker-co"><span>JPMorgan</span></div>
+          <div class="ticker-co"><span>McKinsey</span></div>
+          <div class="ticker-co"><span>Palantir</span></div>
+          <div class="ticker-co"><span>IBM</span></div>
+          <div class="ticker-co"><span>Anthropic</span></div>
+        </div>
+        <div class="ticker-set" aria-hidden="true">
+          <div class="ticker-co"><span>Google</span></div>
+          <div class="ticker-co"><span>Meta</span></div>
+          <div class="ticker-co"><span>Amazon</span></div>
+          <div class="ticker-co"><span>Microsoft</span></div>
+          <div class="ticker-co"><span>Apple</span></div>
+          <div class="ticker-co"><span>Netflix</span></div>
+          <div class="ticker-co"><span>OpenAI</span></div>
+          <div class="ticker-co"><span>DeepMind</span></div>
+          <div class="ticker-co"><span>Stripe</span></div>
+          <div class="ticker-co"><span>Uber</span></div>
+          <div class="ticker-co"><span>Goldman Sachs</span></div>
+          <div class="ticker-co"><span>JPMorgan</span></div>
+          <div class="ticker-co"><span>McKinsey</span></div>
+          <div class="ticker-co"><span>Palantir</span></div>
+          <div class="ticker-co"><span>IBM</span></div>
+          <div class="ticker-co"><span>Anthropic</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
