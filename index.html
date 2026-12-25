@@ -368,6 +368,212 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s var(--ease),transform 0.6s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 .reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}
+
+/* ======== OUR WORK: TILES ======== */
+/* PROJECT TILE */
+.projects-wrap{padding:0 5vw 96px;background:var(--surface)}
+.projects-inner{max-width:var(--max);margin:0 auto;padding-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+.project-tile{display:flex;flex-direction:column;border:1.5px solid var(--rule);overflow:hidden;cursor:pointer;transition:border-color 0.28s,box-shadow 0.28s,transform 0.28s;background:var(--white);text-align:left;width:100%;font-family:var(--ff-b);box-shadow:0 2px 12px rgba(15,30,48,0.07)}
+.project-tile:hover{border-color:var(--navy-pale2);box-shadow:0 20px 64px rgba(31,58,92,0.16);transform:translateY(-6px)}
+.project-tile:focus{outline:2px solid var(--navy);outline-offset:4px}
+
+/* Tile visual side */
+.tile-visual{position:relative;overflow:hidden;background:var(--navy-deep);height:340px;flex-shrink:0}
+.tile-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0.85;transition:transform 0.6s var(--ease),opacity 0.4s}
+.tile-img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,30,48,0.55) 0%,rgba(15,30,48,0.15) 100%)}
+.project-tile:hover .tile-img{transform:scale(1.04);opacity:0.75}
+.tile-badge{position:absolute;top:1.25rem;left:1.25rem;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:white;background:rgba(14,124,110,0.9);padding:4px 12px;backdrop-filter:blur(8px)}
+
+/* Tile info side */
+.tile-info{padding:2.25rem 2.25rem 2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.75rem;flex:1}
+.tile-top{}
+.tile-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem}
+.tag{font-size:0.59rem;letter-spacing:0.11em;text-transform:uppercase;padding:3px 9px;border:1px solid;display:inline-block}
+.tag-n{color:var(--navy);background:var(--navy-pale);border-color:var(--navy-pale2)}
+.tag-t{color:var(--teal);background:var(--teal-pale);border-color:rgba(14,124,110,0.2)}
+.tag-a{color:var(--amber);background:var(--amber-pale);border-color:rgba(196,125,26,0.2)}
+.tile-title{font-family:var(--ff-s);font-size:clamp(1.5rem,2.1vw,2rem);font-weight:300;line-height:1.1;color:var(--ink);letter-spacing:-0.01em;margin-bottom:0.9rem}
+.tile-title em{font-style:italic;color:var(--navy)}
+.tile-desc{font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82;margin-bottom:0}
+
+/* Commercial wins on tile */
+.tile-wins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);margin:0 -2.25rem}
+.tile-win{background:var(--white);padding:1rem 1.1rem;transition:background 0.2s}
+.project-tile:hover .tile-win{background:var(--navy-pale)}
+.tile-win-val{font-family:var(--ff-s);font-size:1.45rem;font-weight:300;color:var(--navy);line-height:1;margin-bottom:0.15rem}
+.tile-win-label{font-size:0.65rem;color:var(--ink-faint);font-weight:300;line-height:1.4}
+
+/* Tile footer */
+.tile-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.25rem}
+.tile-cta{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.76rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy);transition:gap 0.2s}
+.tile-cta svg{width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 0.2s}
+.project-tile:hover .tile-cta svg{transform:translateX(4px)}
+.tile-year{font-size:0.72rem;color:var(--ink-faint);font-weight:300}
+
+@media(max-width:900px){
+  .projects-inner{grid-template-columns:1fr;gap:1.25rem}
+  .tile-visual{height:240px}
+  .tile-info{padding:1.75rem 1.75rem 1.5rem}
+  .tile-wins{margin:0 -1.75rem}
+}
+@media(max-width:540px){
+  .tile-wins{grid-template-columns:1fr 1fr}
+  .tile-info{padding:1.5rem 1.25rem}
+  .tile-wins{margin:0 -1.25rem}
+}
+
+/* PAGE CTA */
+.page-cta{background:var(--navy-deep);padding:96px 5vw;position:relative;overflow:hidden}
+.page-cta-grid{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.page-cta-glow{position:absolute;bottom:-20%;left:5%;width:50%;height:120%;background:radial-gradient(ellipse at center,rgba(14,124,110,0.1) 0%,transparent 65%);pointer-events:none}
+.page-cta-inner{max-width:var(--max);margin:0 auto;position:relative;text-align:center}
+.page-cta-label{font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1rem}
+.page-cta h2{font-family:var(--ff-s);font-size:clamp(2.4rem,3.8vw,3.6rem);font-weight:300;color:white;line-height:1.1;letter-spacing:-0.015em;margin-bottom:1rem}
+.page-cta h2 em{font-style:italic;color:var(--teal-mid)}
+.page-cta-sub{font-size:0.9rem;color:rgba(255,255,255,0.4);font-weight:300;line-height:1.85;max-width:500px;margin:0 auto 2.75rem}
+@media(max-width:640px){.page-cta{padding:72px 5vw}}
+
+
+/* ======== CASE STUDY OVERLAYS ======== */
+/* ===== CASE STUDY OVERLAY ===== */
+#case-overlay,#piptax-overlay,#aws-overlay,#doc-overlay{display:none;position:fixed;inset:0;z-index:500;background:var(--white);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#case-overlay.open,#piptax-overlay.open,#aws-overlay.open,#doc-overlay.open{display:block}
+
+/* Overlay nav */
+.ov-nav{position:sticky;top:0;background:rgba(250,249,247,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding:0 5vw;height:64px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.ov-nav-left{display:flex;align-items:center;gap:1rem}
+.ov-logo{font-family:var(--ff-s);font-size:1.2rem;font-weight:300;color:var(--ink)}
+.ov-sep{font-size:0.8rem;color:var(--rule)}
+.ov-title{font-size:0.75rem;color:var(--ink-light);font-weight:300;letter-spacing:0.02em}
+.ov-close{display:flex;align-items:center;gap:0.5rem;font-size:0.76rem;color:var(--ink-mid);background:none;border:none;cursor:pointer;font-family:var(--ff-b);transition:color 0.2s;padding:0.4rem 0}
+.ov-close:hover{color:var(--ink)}
+.ov-close svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+
+/* Overlay hero — impact first */
+.ov-hero{background:var(--navy-deep);position:relative;overflow:hidden;padding:72px 5vw 64px}
+.ov-hero-grid{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:52px 52px}
+.ov-hero-inner{max-width:var(--max);margin:0 auto;position:relative}
+.ov-eyebrow{font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.75rem}
+.ov-h1{font-family:var(--ff-s);font-size:clamp(2rem,4vw,3.4rem);font-weight:300;color:white;line-height:1.08;letter-spacing:-0.015em;margin-bottom:0.75rem}
+.ov-h1 em{font-style:italic;color:var(--teal-mid)}
+.ov-tagline{font-size:0.9rem;color:rgba(255,255,255,0.45);font-weight:300;line-height:1.75;max-width:560px;margin-bottom:3rem}
+
+/* Impact numbers */
+.impact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08)}
+.impact-box{background:var(--navy-deep);padding:2rem 1.75rem;transition:background 0.2s}
+.impact-box:hover{background:rgba(255,255,255,0.04)}
+.impact-num{font-family:var(--ff-s);font-size:clamp(2.2rem,3.5vw,3rem);font-weight:300;color:white;line-height:1;margin-bottom:0.3rem}
+.impact-num em{font-style:normal;color:var(--teal-mid)}
+.impact-title{font-size:0.78rem;font-weight:500;color:rgba(255,255,255,0.65);margin-bottom:0.2rem}
+.impact-desc{font-size:0.75rem;color:rgba(255,255,255,0.3);font-weight:300;line-height:1.55}
+@media(max-width:640px){.impact-row{grid-template-columns:1fr 1fr}.ov-hero{padding:56px 5vw 48px}}
+@media(max-width:400px){.impact-row{grid-template-columns:1fr}}
+
+/* Overlay section wrapper */
+.ov-sec{padding:72px 5vw}
+.ov-sec-inner{max-width:var(--max);margin:0 auto}
+.ov-sec-alt{background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.ov-sec-dark{background:var(--navy);position:relative;overflow:hidden}
+.ov-sec-dark-grid{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:52px 52px}
+.ov-label{font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:var(--navy);display:block;margin-bottom:0.6rem}
+.ov-label-light{font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:0.6rem}
+.ov-h2{font-family:var(--ff-s);font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:300;color:var(--ink);line-height:1.15;letter-spacing:-0.01em;margin-bottom:0.75rem}
+.ov-h2 em{font-style:italic;color:var(--navy)}
+.ov-h2-light{font-family:var(--ff-s);font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em;margin-bottom:0.75rem}
+.ov-lead{font-size:0.9rem;color:var(--ink-mid);font-weight:300;line-height:1.85}
+.ov-lead-light{font-size:0.9rem;color:rgba(255,255,255,0.45);font-weight:300;line-height:1.85}
+
+/* Full dashboard screenshot */
+.dashboard-shot{width:100%;border:1px solid var(--rule);display:block;margin-top:2.5rem}
+.dashboard-caption{font-size:0.75rem;color:var(--ink-faint);font-weight:300;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--rule)}
+
+/* Detection grid */
+.detect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:2.5rem}
+.detect-cell{position:relative;overflow:hidden;background:var(--ink);aspect-ratio:4/3}
+.detect-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s var(--ease)}
+.detect-cell:hover img{transform:scale(1.06)}
+.detect-label{position:absolute;bottom:0;left:0;right:0;padding:0.5rem 0.75rem;background:linear-gradient(transparent,rgba(15,30,48,0.85));font-size:0.68rem;font-weight:500;color:white;letter-spacing:0.06em}
+@media(max-width:640px){.detect-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Shelf photos */
+.shelf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:2.5rem}
+.shelf-cell{overflow:hidden;aspect-ratio:3/4;position:relative}
+.shelf-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s var(--ease);filter:brightness(0.92)}
+.shelf-cell:hover img{transform:scale(1.04);filter:brightness(1)}
+@media(max-width:640px){.shelf-grid{grid-template-columns:1fr 1fr}}
+
+/* Two column */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:760px){.two-col{grid-template-columns:1fr;gap:2.5rem}}
+
+/* Performance metrics */
+.perf-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-top:2.5rem}
+.perf-card{background:var(--white);padding:1.75rem 1.5rem;transition:background 0.2s}
+.ov-sec-alt .perf-card{background:var(--surface)}
+.perf-card:hover{background:var(--navy-pale)}
+.perf-val{font-family:var(--ff-s);font-size:2.2rem;font-weight:300;color:var(--navy);line-height:1;margin-bottom:0.3rem}
+.perf-name{font-size:0.7rem;font-weight:500;color:var(--ink-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.3rem}
+.perf-desc{font-size:0.78rem;color:var(--ink-faint);font-weight:300;line-height:1.6}
+@media(max-width:600px){.perf-row{grid-template-columns:1fr 1fr}}
+
+/* Per-class table */
+.class-table{width:100%;border-collapse:collapse;margin-top:2rem}
+.class-table th{font-size:0.61rem;letter-spacing:0.11em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;padding:0.8rem 1rem;text-align:left;background:var(--surface);border-bottom:1.5px solid var(--rule)}
+.class-table td{padding:0.9rem 1rem;border-bottom:1px solid var(--rule);font-size:0.84rem;font-weight:300;color:var(--ink-mid);vertical-align:middle}
+.class-table tr:last-child td{border-bottom:none}
+.class-table tr:hover td{background:var(--navy-pale)}
+.cn{font-weight:500;color:var(--ink)}
+.bar-w{display:flex;align-items:center;gap:0.6rem}
+.bar-bg{flex:1;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar-f{height:100%;border-radius:2px}
+.f-teal{background:var(--teal)}.f-amber{background:var(--amber)}.f-faint{background:var(--ink-faint)}
+.pct{font-size:0.78rem;color:var(--ink-mid);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.bdg{font-size:0.58rem;letter-spacing:0.09em;text-transform:uppercase;padding:2px 7px;border:1px solid}
+.bdg-pass{color:var(--teal);background:var(--teal-pale);border-color:rgba(14,124,110,0.25)}
+.bdg-fail{color:#b93030;background:#fef1f1;border-color:rgba(185,48,48,0.2)}
+.tbl-note{font-size:0.74rem;color:var(--ink-faint);font-weight:300;padding:0.75rem 1rem;background:var(--surface);border-top:1px solid var(--rule)}
+
+/* Pipeline steps */
+.steps{margin-top:2rem}
+.step{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--rule)}
+.step:last-child{border-bottom:none;padding-bottom:0}
+.step-n{font-family:var(--ff-s);font-size:2rem;font-weight:300;color:var(--navy-pale2);flex-shrink:0;width:44px;padding-top:0.1rem;line-height:1}
+.step h4{font-family:var(--ff-s);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.25rem}
+.step p{font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.75}
+
+/* Tech chips */
+.chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem}
+.chip{font-family:var(--ff-b);font-size:0.69rem;font-weight:400;color:var(--ink-mid);background:var(--surface);border:1px solid var(--rule);padding:0.3rem 0.9rem;letter-spacing:0.03em}
+.chip-code{font-family:var(--ff-b);font-size:0.69rem;font-weight:500;letter-spacing:0.04em;color:var(--navy);background:var(--navy-pale);border:1px solid var(--navy-pale2);padding:0.3rem 0.9rem}
+.chip-dark{font-family:var(--ff-b);font-size:0.69rem;font-weight:400;letter-spacing:0.04em;color:rgba(255,255,255,0.58);background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:0.3rem 0.9rem}
+
+/* Bullets */
+.bullets{display:flex;flex-direction:column;gap:0.55rem;margin-top:0.75rem}
+.bullet{display:flex;align-items:flex-start;gap:0.65rem;font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.65}
+.bd{width:4px;height:4px;border-radius:50%;background:var(--navy);flex-shrink:0;margin-top:0.58rem}
+
+/* Overlay CTA band */
+.ov-cta{background:var(--navy);padding:64px 5vw;position:relative;overflow:hidden}
+.ov-cta-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;z-index:1}
+.ov-cta-grid{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:52px 52px}
+.btn-p{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.74rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--white);background:var(--navy);padding:0.85rem 1.9rem;text-decoration:none;transition:background 0.2s,transform 0.15s,box-shadow 0.2s;border:none;cursor:pointer;font-family:var(--ff-b)}
+.btn-p:hover{background:var(--navy-mid);transform:translateY(-2px);box-shadow:0 6px 20px rgba(31,58,92,0.28)}
+.btn-p-light{background:var(--white);color:var(--navy)}
+.btn-p-light:hover{background:var(--navy-pale)}
+.btn-g{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.74rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--navy);border:1.5px solid var(--navy);padding:0.82rem 1.6rem;text-decoration:none;transition:background 0.2s,color 0.2s,transform 0.15s}
+.btn-g:hover{background:var(--navy);color:var(--white);transform:translateY(-1px)}
+.btn-p svg,.btn-g svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-row{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center}
+
+/* Spacer rule */
+.ov-rule{height:1px;background:var(--rule);margin:0}
+
+/* Scroll reveal (overlay) */
+.ov-reveal{opacity:0;transform:translateY(16px);transition:opacity 0.55s var(--ease),transform 0.55s var(--ease)}
+.ov-reveal.in{opacity:1;transform:none}
+.ov-d1{transition-delay:0.08s}.ov-d2{transition-delay:0.16s}
+
 </style>
 </head>
 <body>
@@ -387,7 +593,7 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
-      <li><a href="portfolio.html">Our Work</a></li>
+      <li><a href="#work">Our Work</a></li>
       <li><a href="#about">About</a></li>
     </ul>
     <a href="#enquiry" class="nav-cta">Get in touch</a>
@@ -398,7 +604,7 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#services" onclick="closeMenu()">Services</a>
-  <a href="portfolio.html" onclick="closeMenu()">Our Work</a>
+  <a href="#work" onclick="closeMenu()">Our Work</a>
   <a href="#about" onclick="closeMenu()">About</a>
   <a href="#enquiry" onclick="closeMenu()" class="mobile-cta">Get in touch</a>
 </div>
@@ -560,6 +766,290 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
         <div class="work-prev-stat-label">Integrations built</div>
       </div>
     </div>
+  </div>
+</div>
+
+
+<!-- ======== OUR WORK ======== -->
+<div class="projects-wrap" id="work">
+  <div style="max-width:var(--max);margin:0 auto;padding:56px 5vw 0">
+    <span class="eyebrow" style="color:var(--teal)">Our track record</span>
+    <h2 style="font-family:var(--ff-s);font-size:clamp(1.9rem,3vw,2.8rem);font-weight:300;color:var(--ink);line-height:1.2;letter-spacing:-0.01em;margin-bottom:0">AI we've shipped to <em style="font-style:italic;color:var(--navy)">production</em></h2>
+  </div>
+  <div class="projects-inner">
+
+    <!-- TILE: CV Robot -->
+    <button class="project-tile" onclick="openCase()" aria-label="View AI Logistics Robot case study">
+      <div class="tile-visual">
+        <img src="images/shelf-bananas.png" alt="Supermarket produce shelves — context for AI-powered grocery logistics" class="tile-img"/>
+        <div class="tile-img-overlay"></div>
+        <span class="tile-badge">Case study</span>
+      </div>
+      <div class="tile-info">
+        <div class="tile-top">
+          <div class="tile-tags">
+            <span class="tag tag-n">Computer Vision</span>
+            <span class="tag tag-t">Robotics</span>
+            <span class="tag tag-a">Retail Logistics</span>
+            <span class="tag tag-n">ROS 2</span>
+            <span class="tag tag-n">Edge AI</span>
+          </div>
+          <h2 class="tile-title">AI-Powered<br><em>Logistics Robot</em></h2>
+          <p class="tile-desc">Autonomous grocery picking robot built on a bespoke YOLO model and three-node ROS 2 pipeline. Real-time fruit detection, visual servoing, and arm control — deployed on commodity edge hardware, no cloud required.</p>
+        </div>
+
+        <div class="tile-wins">
+          <div class="tile-win">
+            <div class="tile-win-val">£153k</div>
+            <div class="tile-win-label">Annual saving per store</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">93.3%</div>
+            <div class="tile-win-label">Detection on live footage</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">70 ms</div>
+            <div class="tile-win-label">Inference, no GPU</div>
+          </div>
+        </div>
+
+        <div class="tile-footer">
+          <span class="tile-cta">
+            View case study
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+          <span class="tile-year">2026</span>
+        </div>
+      </div>
+    </button>
+
+    <!-- TILE: AI Tax Software -->
+    <button class="project-tile" onclick="openPipTax()" aria-label="View AI Trading Tax Software case study">
+      <div class="tile-visual" style="background:#080F1A">
+        <!-- PipTax dashboard SVG illustration -->
+        <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, monospace" style="width:100%;height:100%;position:absolute;inset:0">
+          <!-- Background grid -->
+          <defs>
+            <linearGradient id="pt-blue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.18"/><stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/></linearGradient>
+            <linearGradient id="pt-green" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#10B981" stop-opacity="0.12"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></linearGradient>
+            <linearGradient id="spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="520" height="420" fill="#080F1A"/>
+          <!-- Grid lines -->
+          <path d="M0 0 L520 0 M0 60 L520 60 M0 120 L520 120 M0 180 L520 180 M0 240 L520 240 M0 300 L520 300 M0 360 L520 360 M0 420 L520 420 M0 0 L0 420 M60 0 L60 420 M120 0 L120 420 M180 0 L180 420 M240 0 L240 420 M300 0 L300 420 M360 0 L360 420 M420 0 L420 420 M480 0 L480 420" stroke="rgba(255,255,255,0.03)" stroke-width="1" fill="none"/>
+          <!-- Glow blobs -->
+          <ellipse cx="130" cy="200" rx="180" ry="140" fill="url(#pt-blue)"/>
+          <ellipse cx="420" cy="300" rx="140" ry="120" fill="url(#pt-green)"/>
+
+          <!-- Main card -->
+          <rect x="40" y="40" width="200" height="250" rx="14" fill="#0F172A" stroke="rgba(14,165,233,0.25)" stroke-width="1"/>
+          <!-- Card header -->
+          <rect x="40" y="40" width="200" height="42" rx="14" fill="#0EA5E9" fill-opacity="0.08"/>
+          <rect x="40" y="68" width="200" height="14" rx="0" fill="#0F172A"/>
+          <!-- Logo dot -->
+          <rect x="56" y="52" width="18" height="18" rx="5" fill="#0EA5E9"/>
+          <text x="65" y="64" text-anchor="middle" font-size="10" fill="white" font-weight="700">P</text>
+          <text x="82" y="64" font-size="11" fill="white" font-weight="700" font-family="ui-sans-serif, sans-serif">TaxAI</text>
+          <!-- Tax year badge -->
+          <rect x="193" y="53" width="38" height="16" rx="8" fill="rgba(14,165,233,0.15)" stroke="rgba(14,165,233,0.3)" stroke-width="0.8"/>
+          <text x="212" y="64" text-anchor="middle" font-size="8" fill="#0EA5E9" font-weight="600">2024–25</text>
+
+          <!-- P&L line -->
+          <text x="56" y="105" font-size="8" fill="rgba(255,255,255,0.3)" letter-spacing="0.1em">TOTAL PROFIT</text>
+          <text x="56" y="128" font-size="26" fill="#10B981" font-weight="700" font-family="ui-sans-serif, sans-serif" letter-spacing="-0.02em">+£29,818</text>
+          <!-- Rule -->
+          <line x1="56" y1="140" x2="224" y2="140" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+          <!-- Tax line -->
+          <text x="56" y="158" font-size="8" fill="rgba(255,255,255,0.3)" letter-spacing="0.1em">TAX EXPOSURE</text>
+          <text x="56" y="178" font-size="22" fill="#F59E0B" font-weight="700" font-family="ui-sans-serif, sans-serif" letter-spacing="-0.02em">£3,689</text>
+          <!-- Rule -->
+          <line x1="56" y1="190" x2="224" y2="190" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+          <!-- Take-home line -->
+          <text x="56" y="208" font-size="8" fill="rgba(255,255,255,0.3)" letter-spacing="0.1em">TAKE-HOME</text>
+          <text x="56" y="228" font-size="22" fill="white" font-weight="700" font-family="ui-sans-serif, sans-serif" letter-spacing="-0.02em">£26,129</text>
+          <!-- Sparkline -->
+          <path d="M56,268 C70,266 82,262 96,256 C110,250 118,260 130,250 C142,240 150,244 162,236 C174,228 184,232 196,224 L220,218" stroke="#10B981" stroke-width="1.5" fill="none"/>
+          <path d="M56,268 C70,266 82,262 96,256 C110,250 118,260 130,250 C142,240 150,244 162,236 C174,228 184,232 196,224 L220,218 L220,278 L56,278 Z" fill="url(#spark)"/>
+          <text x="56" y="292" font-size="9" fill="rgba(255,255,255,0.22)" font-family="ui-sans-serif, sans-serif">Last synced 2 min ago · 120 trades</text>
+
+          <!-- Right side: platform connections card -->
+          <rect x="264" y="40" width="216" height="118" rx="10" fill="#0F172A" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="280" y="62" font-size="8" fill="rgba(255,255,255,0.3)" letter-spacing="0.1em">CONNECTED PLATFORMS</text>
+          <!-- Platform items -->
+          <rect x="276" y="70" width="78" height="22" rx="5" fill="rgba(14,165,233,0.1)" stroke="rgba(14,165,233,0.2)" stroke-width="0.8"/>
+          <text x="315" y="84" text-anchor="middle" font-size="9" fill="#0EA5E9" font-weight="600">MT4 / MT5</text>
+          <rect x="362" y="70" width="52" height="22" rx="5" fill="rgba(14,165,233,0.1)" stroke="rgba(14,165,233,0.2)" stroke-width="0.8"/>
+          <text x="388" y="84" text-anchor="middle" font-size="9" fill="#0EA5E9" font-weight="600">cTrader</text>
+          <rect x="276" y="100" width="58" height="22" rx="5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="305" y="114" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.5)">FTMO</text>
+          <rect x="342" y="100" width="46" height="22" rx="5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="365" y="114" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.5)">Apex</text>
+          <rect x="396" y="100" width="68" height="22" rx="5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="430" y="114" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.5)">+ 10 more</text>
+          <rect x="276" y="130" width="90" height="18" rx="4" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.2)" stroke-width="0.8"/>
+          <text x="321" y="142" text-anchor="middle" font-size="8" fill="#10B981">✓ Read-only · AES-256</text>
+
+          <!-- Right side: tax report card -->
+          <rect x="264" y="174" width="216" height="116" rx="10" fill="#0F172A" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="280" y="196" font-size="8" fill="rgba(255,255,255,0.3)" letter-spacing="0.1em">ACCOUNTANT REPORTS</text>
+          <rect x="276" y="206" width="186" height="28" rx="6" fill="rgba(14,165,233,0.08)" stroke="rgba(14,165,233,0.15)" stroke-width="0.8" style="cursor:pointer"/>
+          <text x="294" y="224" font-size="10" fill="rgba(255,255,255,0.75)" font-weight="500">SA103F Self Assessment Pack</text>
+          <text x="446" y="224" text-anchor="end" font-size="9" fill="#0EA5E9">↓ PDF</text>
+          <rect x="276" y="240" width="186" height="28" rx="6" fill="rgba(16,185,129,0.06)" stroke="rgba(16,185,129,0.12)" stroke-width="0.8"/>
+          <text x="294" y="258" font-size="10" fill="rgba(255,255,255,0.75)" font-weight="500">CGT Computation Schedule</text>
+          <text x="446" y="258" text-anchor="end" font-size="9" fill="#10B981">↓ XLS</text>
+          <rect x="276" y="270" width="186" height="10" rx="3" fill="rgba(255,255,255,0.03)"/>
+          <text x="280" y="279" font-size="8" fill="rgba(255,255,255,0.18)">IRS Form 8949 · Schedule D · FX Audit Trail · Xero sync</text>
+
+          <!-- Bottom: trust bar -->
+          <rect x="264" y="306" width="216" height="52" rx="10" fill="#0F172A" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="280" y="328" font-size="9" fill="rgba(255,255,255,0.4)" font-family="ui-sans-serif, sans-serif">500+ traders</text>
+          <text x="280" y="346" font-size="8" fill="rgba(255,255,255,0.2)">HMRC &amp; IRS ready</text>
+          <text x="400" y="328" font-size="9" fill="rgba(255,255,255,0.4)" font-family="ui-sans-serif, sans-serif">Free → £39.99/mo</text>
+          <text x="400" y="346" font-size="8" fill="rgba(255,255,255,0.2)">Cancel anytime</text>
+        </svg>
+        <span class="tile-badge" style="background:rgba(14,165,233,0.85)">Case study</span>
+      </div>
+      <div class="tile-info">
+        <div class="tile-top">
+          <div class="tile-tags">
+            <span class="tag tag-n">SaaS</span>
+            <span class="tag tag-t">FinTech</span>
+            <span class="tag tag-a">Tax AI</span>
+            <span class="tag tag-n">Next.js</span>
+            <span class="tag tag-n">Broker APIs</span>
+          </div>
+          <h2 class="tile-title"><em>AI Trading<br>Tax Software</em></h2>
+          <p class="tile-desc">Full-stack AI accounting platform that connects directly to trading accounts across MT4/MT5, cTrader, and 15+ prop firms — calculating exact HMRC and IRS tax positions automatically, in real time.</p>
+        </div>
+
+        <div class="tile-wins">
+          <div class="tile-win">
+            <div class="tile-win-val">500+</div>
+            <div class="tile-win-label">Active traders</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">£600</div>
+            <div class="tile-win-label">Saved per year</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">15+</div>
+            <div class="tile-win-label">Platforms connected</div>
+          </div>
+        </div>
+
+        <div class="tile-footer">
+          <span class="tile-cta">
+            View case study
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+          <span class="tile-year">2025</span>
+        </div>
+      </div>
+    </button>
+
+    <!-- TILE: Enterprise Cloud Platform -->
+    <button class="project-tile" onclick="openAws()" aria-label="View Enterprise Cloud Platform case study">
+      <div class="tile-visual">
+        <img src="images/ecs-traffic.png" alt="AWS ECS traffic routing architecture diagram" class="tile-img" style="object-position:center top"/>
+        <div class="tile-img-overlay"></div>
+        <span class="tile-badge" style="background:rgba(255,165,0,0.8)">Case study</span>
+      </div>
+      <div class="tile-info">
+        <div class="tile-top">
+          <div class="tile-tags">
+            <span class="tag tag-n">Cloud Architecture</span>
+            <span class="tag tag-t">Serverless</span>
+            <span class="tag tag-a">IaC</span>
+            <span class="tag tag-n">AWS</span>
+            <span class="tag tag-n">CI/CD</span>
+          </div>
+          <h2 class="tile-title">Enterprise Cloud<br><em>Automation Platform</em></h2>
+          <p class="tile-desc">Production-grade serverless infrastructure on AWS — built entirely with Infrastructure as Code and zero-touch CI/CD via GitHub Actions. The architecture pattern we deploy behind every AI automation product we ship.</p>
+        </div>
+        <div class="tile-wins">
+          <div class="tile-win">
+            <div class="tile-win-val">∞</div>
+            <div class="tile-win-label">Auto-scales to any load</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">Zero</div>
+            <div class="tile-win-label">Downtime deployments</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">&lt; 50ms</div>
+            <div class="tile-win-label">API response time</div>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-cta">View case study<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          <span class="tile-year">2025</span>
+        </div>
+      </div>
+    </button>
+
+    <!-- TILE: Document AI Platform -->
+    <button class="project-tile" onclick="openDoc()" aria-label="View AI Document Generation Platform case study">
+      <div class="tile-visual" style="background:var(--navy-deep);display:flex;align-items:center;justify-content:center">
+        <div style="padding:2.5rem;width:100%;position:relative;z-index:1">
+          <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.75rem">AI Document Automation</span>
+          <div style="display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.08)">
+            <div style="background:var(--navy-deep);padding:1.1rem 1.4rem;display:flex;align-items:baseline;gap:1rem">
+              <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;font-weight:300;color:white;line-height:1;letter-spacing:-0.02em">12</span>
+              <span style="font-size:0.72rem;color:rgba(255,255,255,0.4);font-weight:300">AI models connected</span>
+            </div>
+            <div style="background:var(--navy-deep);padding:1.1rem 1.4rem;display:flex;align-items:baseline;gap:1rem">
+              <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;font-weight:300;color:rgba(255,255,255,0.75);line-height:1;letter-spacing:-0.02em">&lt;60s</span>
+              <span style="font-size:0.72rem;color:rgba(255,255,255,0.4);font-weight:300">Full document generation</span>
+            </div>
+            <div style="background:var(--navy-deep);padding:1.1rem 1.4rem;display:flex;align-items:baseline;gap:1rem">
+              <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;font-weight:300;color:rgba(255,255,255,0.5);line-height:1;letter-spacing:-0.02em">£150</span>
+              <span style="font-size:0.72rem;color:rgba(255,255,255,0.3);font-weight:300">Pro subscription / month</span>
+            </div>
+          </div>
+          <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+            <span style="font-size:0.6rem;letter-spacing:0.08em;color:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.1);padding:3px 9px">Claude</span>
+            <span style="font-size:0.6rem;letter-spacing:0.08em;color:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.1);padding:3px 9px">GPT-4o</span>
+            <span style="font-size:0.6rem;letter-spacing:0.08em;color:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.1);padding:3px 9px">Gemini</span>
+            <span style="font-size:0.6rem;letter-spacing:0.08em;color:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.1);padding:3px 9px">DeepSeek</span>
+            <span style="font-size:0.6rem;letter-spacing:0.08em;color:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.1);padding:3px 9px">Grok</span>
+            <span style="font-size:0.6rem;letter-spacing:0.08em;color:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.1);padding:3px 9px">+7 more</span>
+          </div>
+        </div>
+        <span class="tile-badge" style="background:rgba(196,125,26,0.85)">Case study</span>
+      </div>
+      <div class="tile-info">
+        <div class="tile-top">
+          <div class="tile-tags">
+            <span class="tag tag-n">SaaS</span>
+            <span class="tag tag-t">Multi-model AI</span>
+            <span class="tag tag-a">Document AI</span>
+            <span class="tag tag-n">LLM</span>
+          </div>
+          <h2 class="tile-title">AI Document<br><em>Automation Platform</em></h2>
+          <p class="tile-desc">Full-stack AI SaaS that generates structured professional documents from requirement briefs — connecting 12 AI models with freemium billing, real-time streaming output, and one-click export.</p>
+        </div>
+        <div class="tile-wins">
+          <div class="tile-win">
+            <div class="tile-win-val">12</div>
+            <div class="tile-win-label">AI models connected</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">&lt; 60s</div>
+            <div class="tile-win-label">Full document generation</div>
+          </div>
+          <div class="tile-win">
+            <div class="tile-win-val">£150/mo</div>
+            <div class="tile-win-label">Pro plan revenue</div>
+          </div>
+        </div>
+        <div class="tile-footer">
+          <span class="tile-cta">View case study<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          <span class="tile-year">2025</span>
+        </div>
+      </div>
+    </button>
+
   </div>
 </div>
 
@@ -1105,6 +1595,905 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
   </div>
 </footer>
 
+
+<!-- ======== CASE STUDY OVERLAYS ======== -->
+<!-- ========================================================
+     CASE STUDY OVERLAY
+     ======================================================== -->
+<div id="case-overlay" role="dialog" aria-modal="true" aria-label="Case study: AI Logistics Robot">
+
+  <!-- Sticky overlay nav -->
+  <div class="ov-nav">
+    <div class="ov-nav-left">
+      <span class="ov-logo">Laplace</span>
+      <span class="ov-sep">/</span>
+      <span class="ov-title">AI Logistics Robot</span>
+    </div>
+    <button class="ov-close" onclick="closeCase()">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+      Close
+    </button>
+  </div>
+
+  <!-- SECTION 1: Commercial impact first -->
+  <div class="ov-hero">
+    <div class="ov-hero-grid"></div>
+    <div class="ov-hero-inner">
+      <span class="ov-eyebrow">Commercial impact</span>
+      <h1 class="ov-h1">The numbers<br><em>that matter</em></h1>
+      <p class="ov-tagline">An autonomous grocery picking robot built for standard retail shelving — no purpose-built warehouse required. Here is what it delivers.</p>
+      <div class="impact-row">
+        <div class="impact-box">
+          <div class="impact-num"><em>£153,300</em></div>
+          <div class="impact-title">Annual labour saving per store</div>
+          <div class="impact-desc">Cost drops from £262,800 to £109,500/year. Staff shift from 3-hour manual picking routes to 1-hour supervision — at higher pay.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">Zero</div>
+          <div class="impact-title">Jobs eliminated</div>
+          <div class="impact-desc">The same workforce is redistributed to shelf replenishment, customer assistance, and robot supervision. AI as upskilling, not replacement.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">16–54%</div>
+          <div class="impact-title">Reduction in supply chain emissions</div>
+          <div class="impact-desc">Automated in-store fulfilment reduces greenhouse gas emissions versus conventional manual picking (Kemp &amp; Keoleian, 2022).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: What it is -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <div class="two-col">
+        <div>
+          <span class="ov-label">The brief</span>
+          <h2 class="ov-h2">Autonomous picking on<br><em>standard retail shelving</em></h2>
+          <p class="ov-lead" style="margin-bottom:1rem">Click-and-collect fulfilment currently relies on staff manually walking shop floors to locate and collect items by hand. Existing robotic solutions — Ocado, Amazon Robotics — require purpose-built, highly structured warehouse environments. That is not transferable to a typical supermarket.</p>
+          <p class="ov-lead">We were brought in to build the computer vision and control subsystem for an autonomous robot capable of detecting and retrieving grocery items directly from standard retail shelving in real time, deployed on edge hardware with no cloud dependency.</p>
+        </div>
+        <div>
+          <span class="ov-label">What we delivered</span>
+          <div class="bullets" style="margin-top:0.5rem">
+            <div class="bullet"><span class="bd"></span><span>Custom YOLO vision model trained on 21,566 bespoke images across four fruit classes — built from scratch, not fine-tuned from a generic dataset</span></div>
+            <div class="bullet"><span class="bd"></span><span>Three-node ROS 2 Jazzy pipeline: live detection → visual servoing → joint trajectory commands, all launched from a single command</span></div>
+            <div class="bullet"><span class="bd"></span><span>93.3% true positive detection on uncontrolled live supermarket footage, with zero false positives for the primary target class</span></div>
+            <div class="bullet"><span class="bd"></span><span>70ms mean CPU inference on Raspberry Pi 4 — no GPU, no cloud, fully edge-deployed</span></div>
+            <div class="bullet"><span class="bd"></span><span>FoxgloveStudio monitoring dashboard with live 3D arm view, annotated camera feed, and real-time coordinate plots</span></div>
+            <div class="bullet"><span class="bd"></span><span>Full handover: documented codebase, evaluation notebooks, deployment checklist, and GitHub repository</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov-rule"></div>
+
+  <!-- SECTION 3: Live system screenshot -->
+  <div class="ov-sec ov-sec-alt">
+    <div class="ov-sec-inner">
+      <span class="ov-label">The system, live</span>
+      <h2 class="ov-h2">Every component<br><em>running in real time</em></h2>
+      <p class="ov-lead" style="max-width:600px">The FoxgloveStudio dashboard shows the full pipeline operating simultaneously: 3D robot arm responding to detections (left), live annotated camera feed with bounding box and confidence score (centre), terminal log confirming detection-to-joint-angle chain (bottom), and X/Y coordinate plots updating in real time (right).</p>
+      <img src="images/foxglove-dashboard.png" alt="FoxgloveStudio dashboard: 3D arm model, Apple 0.95 detection, terminal output, coordinate plots" class="dashboard-shot"/>
+      <p class="dashboard-caption">FoxgloveStudio dashboard — Apple detected at 0.95 confidence. The 3D arm (left) responds in real time to pixel coordinate updates. Terminal log (centre-bottom) confirms the full detection → visual servoing → trajectory execution chain.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Detection shots -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <span class="ov-label">Model in action</span>
+      <h2 class="ov-h2">Four classes, <em>live detection</em></h2>
+      <p class="ov-lead" style="max-width:580px;margin-bottom:0">The model detects apples, bananas, oranges, and lemons from a live USB camera feed with per-frame confidence scores. Detections update at 70ms intervals on CPU-only hardware.</p>
+      <div class="detect-grid">
+        <div class="detect-cell">
+          <img src="images/detect-apple.png" alt="Apple detected at 0.95 confidence"/>
+          <span class="detect-label">Apple — 0.95</span>
+        </div>
+        <div class="detect-cell">
+          <img src="images/detect-banana.png" alt="Banana detected at 0.67 confidence"/>
+          <span class="detect-label">Banana — 0.67</span>
+        </div>
+        <div class="detect-cell">
+          <img src="images/detect-orange.png" alt="Orange detected at 0.93 confidence"/>
+          <span class="detect-label">Orange — 0.93</span>
+        </div>
+        <div class="detect-cell">
+          <img src="images/detect-lemon.png" alt="Lemon detected at 0.87 confidence"/>
+          <span class="detect-label">Lemon — 0.87</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: Real supermarket footage -->
+  <div class="ov-sec ov-sec-alt">
+    <div class="ov-sec-inner">
+      <div class="two-col" style="align-items:center;gap:3.5rem">
+        <div>
+          <span class="ov-label">Real-world evaluation</span>
+          <h2 class="ov-h2">Tested on live<br><em>supermarket footage</em></h2>
+          <p class="ov-lead" style="margin-bottom:1rem">Most object detection projects report mAP on a curated test split. That is not how the model will be used. We tested every version against uncontrolled live supermarket footage — variable lighting, cluttered backgrounds, partial occlusion, motion blur.</p>
+          <p class="ov-lead">The apple class achieved 93.3% true positive rate with zero false positives. This is a deployment-grade result against the real conditions the robot will operate in — not a lab metric.</p>
+        </div>
+        <div class="shelf-grid">
+          <div class="shelf-cell"><img src="images/shelf-bananas.png" alt="Real supermarket banana shelf used in evaluation"/></div>
+          <div class="shelf-cell"><img src="images/shelf-apples.png" alt="Real supermarket apple shelf used in evaluation"/></div>
+          <div class="shelf-cell"><img src="images/shelf-oranges.png" alt="Real supermarket orange shelf used in evaluation"/></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Performance numbers -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <span class="ov-label">Model performance</span>
+      <h2 class="ov-h2">The numbers</h2>
+
+      <div class="perf-row">
+        <div class="perf-card">
+          <div class="perf-val">0.836</div>
+          <div class="perf-name">mAP@50</div>
+          <div class="perf-desc">Mean average precision on held-out test split — industry benchmark for object detection quality.</div>
+        </div>
+        <div class="perf-card">
+          <div class="perf-val">0.98</div>
+          <div class="perf-name">Precision</div>
+          <div class="perf-desc">When the model fires a detection, it is correct 98% of the time. Near-zero false alarms for the primary class.</div>
+        </div>
+        <div class="perf-card">
+          <div class="perf-val">70 ms</div>
+          <div class="perf-name">CPU inference</div>
+          <div class="perf-desc">Mean inference time on Raspberry Pi 4. No GPU required — ~14fps theoretical throughput on commodity hardware.</div>
+        </div>
+      </div>
+
+      <!-- Per-class table -->
+      <div style="margin-top:3rem">
+        <h3 style="font-family:var(--ff-s);font-size:1.2rem;font-weight:400;color:var(--ink);margin-bottom:0.25rem">Per-class — real supermarket footage</h3>
+        <p style="font-size:0.8rem;color:var(--ink-faint);font-weight:300;margin-bottom:0">Frame-level TP/FP rates across multiple uncontrolled video sequences.</p>
+        <div style="border:1.5px solid var(--rule);overflow:hidden;margin-top:1.25rem">
+          <table class="class-table">
+            <thead><tr><th>Class</th><th>TP rate — live footage</th><th>False positive rate</th><th>mAP@50 (test split)</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cn">Apple</span></td><td><div class="bar-w"><div class="bar-bg"><div class="bar-f f-teal" style="width:93.3%"></div></div><span class="pct">93.3%</span></div></td><td style="color:var(--teal);font-weight:500">0.0%</td><td>0.894</td><td><span class="bdg bdg-pass">Exceeds target</span></td></tr>
+              <tr><td><span class="cn">Banana</span></td><td><div class="bar-w"><div class="bar-bg"><div class="bar-f f-amber" style="width:10.5%"></div></div><span class="pct">10.5%</span></div></td><td>0.0%</td><td>0.880</td><td><span class="bdg bdg-fail">Training gap</span></td></tr>
+              <tr><td><span class="cn">Orange</span></td><td><div class="bar-w"><div class="bar-bg"><div class="bar-f f-faint" style="width:0%"></div></div><span class="pct">0.0%</span></div></td><td>19.5%</td><td>0.922</td><td><span class="bdg bdg-fail">Domain gap</span></td></tr>
+              <tr><td><span class="cn">Lemon</span></td><td><div class="bar-w"><div class="bar-bg"><div class="bar-f f-faint" style="width:1.8%"></div></div><span class="pct">1.8%</span></div></td><td>0.4%</td><td>0.650</td><td><span class="bdg bdg-fail">Training gap</span></td></tr>
+            </tbody>
+          </table>
+          <p class="tbl-note">Apple exceeds the 85% TP deployment threshold with zero false positives. Banana/Orange/Lemon failures are attributed to training data diversity — not model architecture. Expanding these classes is the primary next step, with estimated 3–4 week turnaround to meet threshold.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: How we built it -->
+  <div class="ov-sec ov-sec-dark">
+    <div class="ov-sec-dark-grid"></div>
+    <div class="ov-sec-inner" style="position:relative">
+      <span class="ov-label-light">How we built it</span>
+      <h2 class="ov-h2-light">From brief to <em style="color:rgba(255,255,255,0.45)">deployed system</em></h2>
+      <div class="steps" style="margin-top:2.5rem">
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">01</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Bespoke dataset — 5 iterative stages</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">21,566 augmented images built from scratch — not off-the-shelf. Each stage was driven by observed failure modes. A 600:2,500 class imbalance causing green apples to be misclassified as lemons led to merging both apple varieties into a single class — a data decision that resolved the issue more effectively than adding more images. Augmentations engineered to simulate real conditions: exposure variation for overhead lighting, rotation to address silhouette sensitivity, Gaussian blur for low-cost camera optics.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">02</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Model selection — speed over benchmark</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">We selected YOLO26 (YOLOv8-based) over the higher-benchmarking YOLOv11 because on a Raspberry Pi 4, inference speed is a first-class design constraint. The 70ms vs 170ms difference — 2.5× faster — with no meaningful accuracy penalty on this dataset. The confidence threshold of 0.482 was derived from the F1-confidence curve peak, not guessed. We also chose to deploy V3 over the higher-benchmark V5 based on real-world video results, not test split metrics.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">03</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">ROS 2 pipeline — modular by design</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The three-node architecture — yolo_detector_node → visual_servo_node → trajectory_executor — was built so each component is independently replaceable. When a Gazebo/MoveIt2 compatibility issue blocked the original control layer mid-build, the visual servoing node replaced it entirely without touching the upstream detection pipeline. That modularity saved the project. The full pipeline launches from a single command: ros2 launch arm_vision_tracking test_system.launch.py</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08);border-bottom:none;padding-bottom:0">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">04</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Validated on real footage, not just test sets</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Every model version was evaluated against real, uncontrolled supermarket video — not just the held-out test split. Per-frame TP and FP rates were measured across full video sequences using the methodology of Naddaf-Sh et al. (2018). This is a more honest measure of deployment performance, and it is what separated V3 from V5: V3 outperformed on 5 of 6 real-world sequences despite V5 winning on benchmark metrics.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech stack -->
+      <div style="margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08)">
+        <span style="font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.25rem">Technical stack</span>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="chip-dark">YOLO26</span>
+          <span class="chip-dark">YOLOv8</span>
+          <span class="chip-dark">ROS 2 Jazzy</span>
+          <span class="chip-dark">Python</span>
+          <span class="chip-dark">Roboflow</span>
+          <span class="chip-dark">FoxgloveStudio</span>
+          <span class="chip-dark">Raspberry Pi 4</span>
+          <span class="chip-dark">IBVS</span>
+          <span class="chip-dark">RViz</span>
+          <span class="chip-dark">Google Colab / NVIDIA T4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: CTA -->
+  <div class="ov-cta">
+    <div class="ov-cta-grid"></div>
+    <div class="ov-cta-inner">
+      <div>
+        <span style="font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.6rem">Build with us</span>
+        <p style="font-family:var(--ff-s);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em">Want something similar<br>built for your business?</p>
+      </div>
+      <div class="btn-row">
+        <a href="index.html#enquiry" class="btn-p btn-p-light">
+          Build something similar
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /case-overlay -->
+
+<!-- ========================================================
+     PIPTAX CASE STUDY OVERLAY
+     ======================================================== -->
+<div id="piptax-overlay" role="dialog" aria-modal="true" aria-label="Case study: AI Trading Tax Software">
+
+  <div class="ov-nav">
+    <div class="ov-nav-left">
+      <span class="ov-logo">Laplace</span>
+      <span class="ov-sep">/</span>
+      <span class="ov-title">AI Trading Tax Software</span>
+    </div>
+    <button class="ov-close" onclick="closePipTax()">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+      Close
+    </button>
+  </div>
+
+  <!-- IMPACT FIRST -->
+  <div class="ov-hero">
+    <div class="ov-hero-grid"></div>
+    <div class="ov-hero-inner">
+      <span class="ov-eyebrow">Commercial impact</span>
+      <h1 class="ov-h1">Knowing your numbers<br><em>changes everything</em></h1>
+      <p class="ov-tagline">Most traders know their win rate. Very few know their real take-home after tax. We built a platform that fixes that — automatically, for every platform they trade on.</p>
+      <div class="impact-row">
+        <div class="impact-box">
+          <div class="impact-num"><em>£300–600</em></div>
+          <div class="impact-title">Saved per year on accountant fees</div>
+          <div class="impact-desc">A simple trader self-assessment costs £300–600 at an accountant. The platform generates every required document automatically — the accountant opens a completed pack.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">500+</div>
+          <div class="impact-title">Active traders on the platform</div>
+          <div class="impact-desc">Trusted by retail and prop traders across the UK and US. Free tier available — paid plans from £9.99/month with no annual commitment.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">15+</div>
+          <div class="impact-title">Trading platforms connected</div>
+          <div class="impact-desc">MT4, MT5, cTrader, Interactive Brokers, OANDA, plus FTMO, Apex, TopstepTrader and 10+ more prop firms — all with read-only, AES-256 encrypted connections.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE BRIEF -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <div class="two-col">
+        <div>
+          <span class="ov-label">The problem we solved</span>
+          <h2 class="ov-h2">The UK CGT allowance fell<br><em>from £12,300 to £3,000</em></h2>
+          <p class="ov-lead" style="margin-bottom:1rem">In two years, HMRC's capital gains allowance dropped 76%. Overnight, thousands of active traders who had never owed tax now had a liability — and most of them didn't know it. Their tools showed profit and loss. None of them showed tax.</p>
+          <p class="ov-lead">We were brought in to build an AI-powered accounting platform that connects directly to a trader's brokerage accounts, pulls their complete trade history, applies the correct UK or US tax rules for their structure, and shows them three numbers that actually matter — total profit, tax exposure, and real take-home.</p>
+        </div>
+        <div>
+          <span class="ov-label">What we delivered</span>
+          <div class="bullets" style="margin-top:0.5rem">
+            <div class="bullet"><span class="bd"></span><span>Direct broker integrations via investor password (read-only) across MT4/MT5, cTrader, Interactive Brokers, and 12+ prop firm platforms</span></div>
+            <div class="bullet"><span class="bd"></span><span>AI tax engine applying UK rules (CGT, Income Tax, Corporation Tax across all three structures) and US rules (§988, §1256 60/40, Schedule D, Form 8949)</span></div>
+            <div class="bullet"><span class="bd"></span><span>Accountant-ready document generation: SA103F, SA108, CGT schedules, FX audit trails, Xero sync — all exportable in one click</span></div>
+            <div class="bullet"><span class="bd"></span><span>Prop firm intelligence: payout classification, challenge fee deduction tracking, multi-account rollup into a single tax picture</span></div>
+            <div class="bullet"><span class="bd"></span><span>Four-tier SaaS pricing from free to £39.99/mo, with 40% referral commission on the Pro plan</span></div>
+            <div class="bullet"><span class="bd"></span><span>Full-stack Next.js application with TypeScript, deployed and production-ready</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov-rule"></div>
+
+  <!-- PRODUCT VISUAL -->
+  <div class="ov-sec ov-sec-alt">
+    <div class="ov-sec-inner">
+      <span class="ov-label">The product</span>
+      <h2 class="ov-h2">From connected to clarity<br><em>in under 60 seconds</em></h2>
+      <p class="ov-lead" style="max-width:580px;margin-bottom:2.5rem">Connect your account once. The platform pulls your complete trade history, separates trading P&amp;L from deposits and withdrawals, calculates your exact tax position, and keeps everything updated daily. No spreadsheets, no guesswork.</p>
+
+      <!-- Dashboard SVG visual -->
+      <div class="dashboard-shot" style="border:none;padding:0;overflow:hidden;background:#060D1A">
+        <svg viewBox="0 0 920 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+          <defs>
+            <linearGradient id="dash-spark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Background -->
+          <rect width="920" height="460" fill="#060D1A"/>
+          <!-- Subtle grid -->
+          <line x1="0" y1="92" x2="920" y2="92" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="230" x2="920" y2="230" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="0" y1="368" x2="920" y2="368" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="230" y1="0" x2="230" y2="460" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="460" y1="0" x2="460" y2="460" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+          <line x1="690" y1="0" x2="690" y2="460" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+
+          <!-- Left panel: core numbers -->
+          <rect x="40" y="30" width="390" height="400" rx="10" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="64" y="62" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)" letter-spacing="0.14em">YOUR POSITION · 2024–25</text>
+          <circle cx="406" cy="58" r="4" fill="#10B981"/>
+          <line x1="64" y1="76" x2="410" y2="76" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+          <!-- Metric 1: Profit -->
+          <text x="64" y="104" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.14em">TOTAL PROFIT</text>
+          <text x="62" y="152" font-family="Cormorant Garamond, Georgia, serif" font-size="52" font-weight="300" fill="#10B981" letter-spacing="-0.02em">+£29,818</text>
+          <line x1="64" y1="166" x2="410" y2="166" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+          <!-- Metric 2: Tax -->
+          <text x="64" y="192" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.14em">TAX EXPOSURE</text>
+          <text x="62" y="236" font-family="Cormorant Garamond, Georgia, serif" font-size="42" font-weight="300" fill="#F59E0B" letter-spacing="-0.02em">£3,689</text>
+          <line x1="64" y1="250" x2="410" y2="250" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+          <!-- Metric 3: Take-home -->
+          <text x="64" y="276" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.3)" letter-spacing="0.14em">REAL TAKE-HOME</text>
+          <text x="62" y="320" font-family="Cormorant Garamond, Georgia, serif" font-size="42" font-weight="300" fill="rgba(255,255,255,0.88)" letter-spacing="-0.02em">£26,129</text>
+
+          <!-- Sparkline -->
+          <line x1="64" y1="340" x2="410" y2="340" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <path d="M64,390 L104,383 L144,372 L184,378 L224,362 L264,352 L304,342 L344,335 L384,328 L410,320" stroke="#10B981" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+          <path d="M64,390 L104,383 L144,372 L184,378 L224,362 L264,352 L304,342 L344,335 L384,328 L410,320 L410,406 L64,406 Z" fill="url(#dash-spark)"/>
+          <text x="64" y="420" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.18)">247 trades synced · updated just now</text>
+
+          <!-- Right top: connected platforms -->
+          <rect x="460" y="30" width="420" height="190" rx="10" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="484" y="62" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)" letter-spacing="0.14em">CONNECTED PLATFORMS</text>
+
+          <rect x="484" y="74" width="78" height="26" rx="5" fill="rgba(14,165,233,0.12)" stroke="rgba(14,165,233,0.3)" stroke-width="0.8"/>
+          <text x="523" y="90.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="#38BDF8" font-weight="500">MT4 / MT5</text>
+          <rect x="570" y="74" width="62" height="26" rx="5" fill="rgba(14,165,233,0.12)" stroke="rgba(14,165,233,0.3)" stroke-width="0.8"/>
+          <text x="601" y="90.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="#38BDF8" font-weight="500">cTrader</text>
+          <rect x="640" y="74" width="78" height="26" rx="5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="679" y="90.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">Pepperstone</text>
+          <rect x="726" y="74" width="62" height="26" rx="5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="757" y="90.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">IC Markets</text>
+
+          <rect x="484" y="108" width="48" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="508" y="124.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.35)">FTMO</text>
+          <rect x="540" y="108" width="48" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="564" y="124.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.35)">Apex</text>
+          <rect x="596" y="108" width="88" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="640" y="124.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.35)">TopstepTrader</text>
+          <rect x="692" y="108" width="96" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="740" y="124.5" text-anchor="middle" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.25)">+ 8 more</text>
+
+          <line x1="484" y1="152" x2="860" y2="152" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <text x="484" y="172" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(16,185,129,0.6)">✓  Read-only · AES-256 encrypted · cannot place or modify trades</text>
+          <text x="484" y="188" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(255,255,255,0.18)">Connections verified daily and re-authenticated automatically</text>
+
+          <!-- Right bottom: document outputs -->
+          <rect x="460" y="236" width="420" height="194" rx="10" fill="#0C1A2E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="484" y="268" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="8" fill="rgba(255,255,255,0.28)" letter-spacing="0.14em">REPORTS — READY TO DOWNLOAD</text>
+
+          <rect x="484" y="280" width="372" height="34" rx="6" fill="rgba(16,185,129,0.07)" stroke="rgba(16,185,129,0.18)" stroke-width="1"/>
+          <text x="504" y="301" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="10" fill="rgba(255,255,255,0.78)">SA103F Self Assessment Pack</text>
+          <text x="844" y="301" text-anchor="end" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="#10B981">↓ PDF</text>
+
+          <rect x="484" y="322" width="372" height="34" rx="6" fill="rgba(14,165,233,0.05)" stroke="rgba(14,165,233,0.12)" stroke-width="1"/>
+          <text x="504" y="343" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="10" fill="rgba(255,255,255,0.78)">CGT Computation Schedule</text>
+          <text x="844" y="343" text-anchor="end" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="#38BDF8">↓ XLS</text>
+
+          <rect x="484" y="364" width="372" height="34" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="504" y="385" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="10" fill="rgba(255,255,255,0.4)">IRS Form 8949 + Schedule D</text>
+          <text x="844" y="385" text-anchor="end" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="9" fill="rgba(255,255,255,0.28)">↓ PDF</text>
+
+          <text x="484" y="418" font-family="Instrument Sans, ui-sans-serif, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.15)">FX audit trail · Xero sync · accountant access link · export in one click</text>
+        </svg>
+      </div>
+      <p class="dashboard-caption">The core dashboard — profit, tax exposure, and real take-home updated automatically as trades sync. All numbers reflect the trader's optimal tax structure for their jurisdiction.</p>
+
+      <!-- Three-step visual -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule)">
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--navy-pale);border:1px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);font-weight:500;display:block;margin-bottom:0.5rem">Step 01</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">Connect your account</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">Enter your investor password once — read-only, cannot trade. Or connect via cTrader OAuth, upload a CSV, or link any of 15+ supported platforms.</p>
+        </div>
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--navy-pale);border:1px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);font-weight:500;display:block;margin-bottom:0.5rem">Step 02</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">AI calculates everything</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">The AI engine pulls your complete trade history, separates P&amp;L from deposits/withdrawals, identifies your optimal tax structure, and applies correct HMRC or IRS rules.</p>
+        </div>
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--teal-pale);border:1px solid rgba(14,124,110,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:0.5rem">Step 03</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">Know your numbers</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">Total profit, tax exposure, real take-home — updated automatically as you trade. Download a complete accountant-ready pack at any time, covering UK and US requirements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY FEATURES -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <span class="ov-label">What we built</span>
+      <h2 class="ov-h2">Every feature <em>traders actually need</em></h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1.5px solid var(--rule);margin-top:2.5rem">
+        <div style="background:var(--white);padding:2.5rem 2.25rem">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3 style="font-family:var(--ff-s);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem">Multi-platform connections</h3>
+          <p style="font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82">MT4, MT5, cTrader, Interactive Brokers, OANDA, Pepperstone, IC Markets and 15+ prop firms — FTMO, Apex, TopstepTrader and more. AES-256 encrypted, read-only. No ability to place or modify trades by design.</p>
+        </div>
+        <div style="background:var(--white);padding:2.5rem 2.25rem">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/></svg>
+          </div>
+          <h3 style="font-family:var(--ff-s);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem">UK &amp; US tax intelligence</h3>
+          <p style="font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82">CGT, Income Tax, Corporation Tax — three structures compared side by side. US: IRS §988, §1256 60/40 rule, Form 8949, Schedule D. Futures handled with mark-to-market. All in a single calculation.</p>
+        </div>
+        <div style="background:var(--white);padding:2.5rem 2.25rem;border-top:1px solid var(--rule)">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 style="font-family:var(--ff-s);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem">Prop firm intelligence</h3>
+          <p style="font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82">Payout classification, challenge fee deduction tracking, multi-account P&amp;L rollup across funded accounts. Built for the complexity of prop trading that generic accounting software completely misses.</p>
+        </div>
+        <div style="background:var(--white);padding:2.5rem 2.25rem;border-top:1px solid var(--rule)">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          </div>
+          <h3 style="font-family:var(--ff-s);font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem">Accountant-ready outputs</h3>
+          <p style="font-size:0.84rem;color:var(--ink-mid);font-weight:300;line-height:1.82">SA103F, SA108, CGT schedules, FX audit trails, Form 8949, Schedule D — one-click downloadable pack. Xero sync included. An accountant opens the pack and starts work immediately, no back-and-forth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW WE BUILT IT (dark) -->
+  <div class="ov-sec ov-sec-dark">
+    <div class="ov-sec-dark-grid"></div>
+    <div class="ov-sec-inner" style="position:relative">
+      <span class="ov-label-light">Technical build</span>
+      <h2 class="ov-h2-light">Full-stack, <em style="color:rgba(255,255,255,0.45)">production-ready</em></h2>
+      <div class="steps" style="margin-top:2.5rem">
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">01</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Next.js application with TypeScript throughout</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Full-stack Next.js 15 App Router application. TypeScript across every layer — pages, components, API routes, library functions. Tailwind CSS for styling with a custom dark design system. Deployed on Vercel.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">02</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Broker API integrations with read-only security model</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Each broker integration uses the platform's investor/read-only credential system — credentials that have no ability to place or modify trades by design. Credentials are AES-256 encrypted at rest. MT4/MT5 connections use the MetaTrader Manager API. cTrader connects via OAuth. All connections are verified daily and re-authenticated automatically.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">03</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Tax calculation engine — jurisdiction-aware</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The core engine separates deposits and withdrawals from trading activity, applies FIFO and Section 104 pooling for UK CGT, handles Section 1256 mark-to-market and 60/40 splitting for US futures, and runs all three UK tax structure calculations (Private Investor, Sole Trader, Ltd) in parallel so the trader can compare.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08);border-bottom:none;padding-bottom:0">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">04</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">SaaS billing, referral system, and document export</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Four-tier subscription model with Stripe billing. 40% lifetime referral commission on the Pro plan — an intentional growth mechanic for a product used by traders who talk to other traders. PDF generation for accountant packs, Excel export on every data table, Xero API sync for accountant access.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Tech stack -->
+      <div style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08)">
+        <span style="font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.25rem">Technical stack</span>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="chip-dark">Next.js 15</span>
+          <span class="chip-dark">TypeScript</span>
+          <span class="chip-dark">Tailwind CSS</span>
+          <span class="chip-dark">MT4/MT5 API</span>
+          <span class="chip-dark">cTrader OAuth</span>
+          <span class="chip-dark">Stripe</span>
+          <span class="chip-dark">AES-256</span>
+          <span class="chip-dark">Xero API</span>
+          <span class="chip-dark">Vercel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="ov-cta">
+    <div class="ov-cta-grid"></div>
+    <div class="ov-cta-inner">
+      <div>
+        <span style="font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.6rem">Build with us</span>
+        <p style="font-family:var(--ff-s);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em">Need an AI product<br>built for your business?</p>
+      </div>
+      <div class="btn-row">
+        <a href="index.html#enquiry" class="btn-p btn-p-light">
+          Start a conversation
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /piptax-overlay -->
+
+<!-- ========================================================
+     AWS CLOUD PLATFORM OVERLAY
+     ======================================================== -->
+<div id="aws-overlay" role="dialog" aria-modal="true" aria-label="Case study: Enterprise Cloud Automation Platform">
+
+  <div class="ov-nav">
+    <div class="ov-nav-left">
+      <span class="ov-logo">Laplace</span>
+      <span class="ov-sep">/</span>
+      <span class="ov-title">Enterprise Cloud Platform</span>
+    </div>
+    <button class="ov-close" onclick="closeAws()">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+      Close
+    </button>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="ov-hero">
+    <div class="ov-hero-grid"></div>
+    <div class="ov-hero-inner">
+      <span class="ov-eyebrow">Commercial impact</span>
+      <h1 class="ov-h1">Infrastructure that<br><em>disappears into the background</em></h1>
+      <p class="ov-tagline">The best cloud infrastructure is invisible — it scales automatically, deploys without human intervention, and never goes down. We built that from scratch on AWS.</p>
+      <div class="impact-row">
+        <div class="impact-box">
+          <div class="impact-num"><em>∞</em></div>
+          <div class="impact-title">Automatic scaling</div>
+          <div class="impact-desc">Lambda scales from zero to thousands of concurrent executions in milliseconds. No capacity planning, no over-provisioning — pay only for what executes.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">Zero</div>
+          <div class="impact-title">Downtime on deployment</div>
+          <div class="impact-desc">Every code change triggers a full CI/CD pipeline — lint, test, deploy — without a single manual step. Infrastructure is defined in code and version-controlled.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">&lt; 50ms</div>
+          <div class="impact-title">API response time</div>
+          <div class="impact-desc">API Gateway routes to Lambda with cold-start optimised runtime configuration. DynamoDB single-digit millisecond reads ensure the application layer is never the bottleneck.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRIEF -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <div class="two-col">
+        <div>
+          <span class="ov-label">The challenge</span>
+          <h2 class="ov-h2">Build once, deploy<br><em>anywhere, automatically</em></h2>
+          <p class="ov-lead" style="margin-bottom:1rem">Most cloud projects start with manual configuration — clicking through the AWS console, copy-pasting credentials, writing deployment notes in a Notion doc. That approach breaks the moment a second person joins the team, or the moment something needs to scale.</p>
+          <p class="ov-lead">We built this platform to demonstrate — and use internally — the infrastructure pattern that underpins every AI automation product we ship: fully serverless, fully automated, zero manual operations from first commit to production.</p>
+        </div>
+        <div>
+          <span class="ov-label">What we delivered</span>
+          <div class="bullets" style="margin-top:0.5rem">
+            <div class="bullet"><span class="bd"></span><span>Complete serverless stack on AWS — Lambda, API Gateway, DynamoDB — with no servers to manage or patch</span></div>
+            <div class="bullet"><span class="bd"></span><span>All infrastructure defined as code with Terraform — reproducible, version-controlled, one command to spin up a new environment</span></div>
+            <div class="bullet"><span class="bd"></span><span>GitHub Actions pipeline that runs on every push: lint → unit tests → integration tests → deploy to production — fully automated</span></div>
+            <div class="bullet"><span class="bd"></span><span>REST API layer with rate limiting, CORS configuration, and structured error responses — production-grade from day one</span></div>
+            <div class="bullet"><span class="bd"></span><span>Environment parity between local dev and production — no "works on my machine" class of problem</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov-rule"></div>
+
+  <!-- ARCHITECTURE VISUAL -->
+  <div class="ov-sec ov-sec-alt">
+    <div class="ov-sec-inner">
+      <span class="ov-label">The architecture</span>
+      <h2 class="ov-h2">Every layer<br><em>managed and automated</em></h2>
+      <p class="ov-lead" style="max-width:580px;margin-bottom:2.5rem">From GitHub push to live endpoint in under two minutes — the entire pipeline runs without human involvement. Each service is independently scalable and billed only on actual usage.</p>
+      <img src="images/ecs-architecture.png" alt="ECS architecture diagram showing full AWS infrastructure" class="dashboard-shot" style="margin-top:2.5rem;background:#fff"/>
+      <p class="dashboard-caption">Full AWS infrastructure — ECS on Fargate across two availability zones, WAF-protected ALB, VPC endpoints, PostgreSQL RDS, Redis ElastiCache, and SQS for async analytics. All defined in Terraform, deployed via GitHub Actions.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem">
+        <div>
+          <img src="images/ecs-traffic.png" alt="Traffic routing diagram" style="width:100%;border:1px solid var(--rule);display:block"/>
+          <p style="font-size:0.72rem;color:var(--ink-faint);font-weight:300;margin-top:0.5rem">Traffic routing — WAF → ALB → ECS services</p>
+        </div>
+        <div>
+          <img src="images/ecs-ci.png" alt="CI/CD pipeline diagram" style="width:100%;border:1px solid var(--rule);display:block"/>
+          <p style="font-size:0.72rem;color:var(--ink-faint);font-weight:300;margin-top:0.5rem">GitHub Actions CI pipeline — lint, test, build, ECR push</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW WE BUILT IT -->
+  <div class="ov-sec ov-sec-dark">
+    <div class="ov-sec-dark-grid"></div>
+    <div class="ov-sec-inner" style="position:relative">
+      <span class="ov-label-light">How we built it</span>
+      <h2 class="ov-h2-light">From empty repo to <em style="color:rgba(255,255,255,0.4)">production infrastructure</em></h2>
+      <div class="steps" style="margin-top:2.5rem">
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">01</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Infrastructure as Code — everything in Terraform</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Every AWS resource — Lambda functions, API Gateway routes, DynamoDB tables, IAM roles, CloudWatch log groups — is defined in Terraform. No resource exists that is not in code. This means any environment (dev, staging, production) can be spun up in a single command and torn down just as easily.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">02</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">GitHub Actions CI/CD — zero manual deployment steps</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The pipeline runs on every push to main: install dependencies → lint → unit tests → Terraform plan → Terraform apply → Lambda package and deploy. If any step fails, the deployment stops and the existing production environment is untouched. The only way to change production is through a reviewed pull request.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">03</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Serverless application layer — Lambda + API Gateway</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The application logic runs in Lambda with a Node.js runtime. API Gateway provides the HTTP layer — route definitions, request validation, rate limiting, and CORS headers. Because both services are fully managed, there are no servers to patch, no load balancers to configure, and no capacity decisions to make.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08);border-bottom:none;padding-bottom:0">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">04</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">DynamoDB — data layer designed for scale from day one</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">DynamoDB with on-demand capacity mode — no provisioned throughput, no capacity alarms, single-digit millisecond read latency at any scale. Access patterns are designed around the query model (not the data model) — a common mistake with DynamoDB that this architecture avoids from the start.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08)">
+        <span style="font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.25rem">Technical stack</span>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="chip-dark">AWS Lambda</span>
+          <span class="chip-dark">API Gateway</span>
+          <span class="chip-dark">DynamoDB</span>
+          <span class="chip-dark">Terraform</span>
+          <span class="chip-dark">GitHub Actions</span>
+          <span class="chip-dark">Node.js</span>
+          <span class="chip-dark">CloudWatch</span>
+          <span class="chip-dark">IAM</span>
+          <span class="chip-dark">Route 53</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="ov-cta">
+    <div class="ov-cta-grid"></div>
+    <div class="ov-cta-inner">
+      <div>
+        <span style="font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.6rem">Build with us</span>
+        <p style="font-family:var(--ff-s);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em">Need production cloud infrastructure<br>built for your AI product?</p>
+      </div>
+      <div class="btn-row">
+        <a href="index.html#enquiry" class="btn-p btn-p-light">Start a conversation<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /aws-overlay -->
+
+<!-- ========================================================
+     DOCUMENT AI OVERLAY
+     ======================================================== -->
+<div id="doc-overlay" role="dialog" aria-modal="true" aria-label="Case study: AI Document Automation Platform">
+
+  <div class="ov-nav">
+    <div class="ov-nav-left">
+      <span class="ov-logo">Laplace</span>
+      <span class="ov-sep">/</span>
+      <span class="ov-title">AI Document Automation Platform</span>
+    </div>
+    <button class="ov-close" onclick="closeDoc()">
+      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+      Close
+    </button>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="ov-hero">
+    <div class="ov-hero-grid"></div>
+    <div class="ov-hero-inner">
+      <span class="ov-eyebrow">Commercial impact</span>
+      <h1 class="ov-h1">Structured documents<br><em>on demand, at any scale</em></h1>
+      <p class="ov-tagline">Any business that produces standardised documents at volume — compliance reports, technical briefs, proposal packs, research summaries — can automate that work with AI. We built the platform that proves it.</p>
+      <div class="impact-row">
+        <div class="impact-box">
+          <div class="impact-num"><em>12</em></div>
+          <div class="impact-title">AI models integrated</div>
+          <div class="impact-desc">Claude, GPT-4o, Gemini, DeepSeek, Grok, Mistral and six more — the best model for every document type, selectable by the user or routed automatically by the platform.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">&lt; 60s</div>
+          <div class="impact-title">Full document generation time</div>
+          <div class="impact-desc">From requirement brief to complete structured document in under a minute. Streamed in real time so the user sees progress immediately — no waiting for a batch job.</div>
+        </div>
+        <div class="impact-box">
+          <div class="impact-num">£150<em>/mo</em></div>
+          <div class="impact-title">Pro plan subscription</div>
+          <div class="impact-desc">Freemium SaaS with a hard token gate on the free tier — generating immediate upgrade pressure. Pro subscribers get unlimited generation and a full history dashboard.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRIEF -->
+  <div class="ov-sec">
+    <div class="ov-sec-inner">
+      <div class="two-col">
+        <div>
+          <span class="ov-label">The problem we solved</span>
+          <h2 class="ov-h2">Document production<br><em>is still manual work</em></h2>
+          <p class="ov-lead" style="margin-bottom:1rem">Every organisation produces structured documents repeatedly — compliance reports, technical briefs, research summaries, RFP responses, proposal packs. The format is known, the structure is fixed, the content changes. That is exactly the class of work AI is built for.</p>
+          <p class="ov-lead">We were brought in to build a production platform that takes a structured requirement brief, selects or routes to the appropriate AI model, generates a complete document with streaming output, and delivers it in a one-click exportable format.</p>
+        </div>
+        <div>
+          <span class="ov-label">What we delivered</span>
+          <div class="bullets" style="margin-top:0.5rem">
+            <div class="bullet"><span class="bd"></span><span>Multi-step intake form that captures subject, structure requirements, word limits, source material, and existing content — all fed into a structured prompt</span></div>
+            <div class="bullet"><span class="bd"></span><span>12-model AI selection layer using Vercel AI SDK for streaming responses — Claude, GPT-4o, Gemini, DeepSeek, Grok, Mistral and six others</span></div>
+            <div class="bullet"><span class="bd"></span><span>Freemium SaaS model: free tier with ~1,200 token output, Pro at £150/mo for unlimited generation and document history dashboard</span></div>
+            <div class="bullet"><span class="bd"></span><span>Clerk authentication, Supabase storage for user profiles and generated documents, Stripe for subscription checkout and webhook management</span></div>
+            <div class="bullet"><span class="bd"></span><span>Public samples gallery — 12 disciplines with downloadable example outputs — to reduce the sales barrier for new users</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov-rule"></div>
+
+  <!-- PRODUCT VISUAL -->
+  <div class="ov-sec ov-sec-alt">
+    <div class="ov-sec-inner">
+      <span class="ov-label">The product flow</span>
+      <h2 class="ov-h2">Brief in, document out<br><em>in under 60 seconds</em></h2>
+      <p class="ov-lead" style="max-width:580px;margin-bottom:2.5rem">The platform walks users through a structured intake form, then streams the generated document in real time. Pro subscribers access a full dashboard with document history and one-click re-generation.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1.5px solid var(--rule)">
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);font-weight:500;display:block;margin-bottom:0.5rem">Step 01</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">Complete the brief</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">Subject matter, structure requirements, word limits, source material, and any existing content — all captured in a multi-step form and fed into a structured prompt.</p>
+        </div>
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:40px;height:40px;border:1.5px solid var(--navy-pale2);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);font-weight:500;display:block;margin-bottom:0.5rem">Step 02</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">Select your AI model</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">Choose from Claude, GPT-4o, Gemini, DeepSeek, Grok, Mistral and six others. The platform routes the prompt and streams the response back in real time.</p>
+        </div>
+        <div style="background:var(--white);padding:2rem 1.75rem">
+          <div style="width:40px;height:40px;border:1.5px solid rgba(14,124,110,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          </div>
+          <span style="font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:0.5rem">Step 03</span>
+          <h4 style="font-family:var(--ff-s);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem">Export and use</h4>
+          <p style="font-size:0.82rem;color:var(--ink-mid);font-weight:300;line-height:1.75">Complete structured document ready for one-click export. Pro subscribers keep a full history dashboard — every document saved, searchable, and re-generatable in one click.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW WE BUILT IT -->
+  <div class="ov-sec ov-sec-dark">
+    <div class="ov-sec-dark-grid"></div>
+    <div class="ov-sec-inner" style="position:relative">
+      <span class="ov-label-light">Technical build</span>
+      <h2 class="ov-h2-light">Production SaaS, <em style="color:rgba(255,255,255,0.4)">shipping day one</em></h2>
+      <div class="steps" style="margin-top:2.5rem">
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">01</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Multi-model AI layer with Vercel AI SDK</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">The AI SDK abstracts provider differences — the same streaming interface works across Claude, OpenAI, Google, and every other provider. Adding a new model is a one-line config change. Streaming is first-class: the user sees tokens arriving in real time rather than waiting for a complete response.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">02</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Freemium billing architecture — Stripe + Supabase</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Free users hit a hard paywall overlay after approximately 1,200 tokens — deliberately placed mid-document to maximise conversion pressure. Stripe powers the checkout flow. Supabase stores billing status, which is checked on every generation request via a Supabase RLS policy, not just on page load.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08)">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">03</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Auth, storage, and document history — Clerk + Supabase</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">Clerk handles authentication with minimal configuration — email, Google, and social login out of the box. Every generated document is stored in Supabase with the user's ID. Pro subscribers see a full dashboard: sorted document history, preview, and one-click re-generation with the same brief.</p>
+          </div>
+        </div>
+        <div class="step" style="border-color:rgba(255,255,255,0.08);border-bottom:none;padding-bottom:0">
+          <span class="step-n" style="color:rgba(255,255,255,0.22)">04</span>
+          <div>
+            <h4 style="color:white;font-family:var(--ff-s);font-size:1.05rem;font-weight:400;margin-bottom:0.3rem">Samples gallery — the best sales tool in the product</h4>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:300;line-height:1.75">An unauthenticated public page showcasing downloadable sample documents across 12 disciplines — each one demonstrating output quality in a different domain. No login required to download. The gallery is the product's most effective conversion tool: prospects evaluate quality before they create an account.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08)">
+        <span style="font-size:0.64rem;font-weight:500;letter-spacing:0.17em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:block;margin-bottom:1.25rem">Technical stack</span>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="chip-dark">Next.js 14</span>
+          <span class="chip-dark">TypeScript</span>
+          <span class="chip-dark">Vercel AI SDK</span>
+          <span class="chip-dark">Claude API</span>
+          <span class="chip-dark">OpenAI API</span>
+          <span class="chip-dark">Gemini API</span>
+          <span class="chip-dark">Clerk Auth</span>
+          <span class="chip-dark">Supabase</span>
+          <span class="chip-dark">Stripe</span>
+          <span class="chip-dark">Tailwind CSS</span>
+          <span class="chip-dark">shadcn/ui</span>
+          <span class="chip-dark">Vercel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="ov-cta">
+    <div class="ov-cta-grid"></div>
+    <div class="ov-cta-inner">
+      <div>
+        <span style="font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:0.6rem">Build with us</span>
+        <p style="font-family:var(--ff-s);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:300;color:white;line-height:1.15;letter-spacing:-0.01em">Need an AI automation product<br>built for your business?</p>
+      </div>
+      <div class="btn-row">
+        <a href="index.html#enquiry" class="btn-p btn-p-light">Start a conversation<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /doc-overlay -->
+
+
 <script>
 // NAV
 window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40)},{passive:true});
@@ -1195,6 +2584,30 @@ function submitForm(){
   for(const[k,id]of Object.entries(ENTRY))body.append(id,data[k]||'');
   fetch(FORM_ACTION_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).finally(()=>{document.getElementById('enquiryForm').style.display='none';document.getElementById('formSuccess').style.display='block'});
 }
+
+// CASE STUDY OVERLAYS
+function openOverlay(id){
+  const ov=document.getElementById(id);
+  ov.classList.add('open');
+  ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeOverlay(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+function openCase(){openOverlay('case-overlay')}
+function closeCase(){closeOverlay('case-overlay')}
+function openPipTax(){openOverlay('piptax-overlay')}
+function closePipTax(){closeOverlay('piptax-overlay')}
+function openAws(){openOverlay('aws-overlay')}
+function closeAws(){closeOverlay('aws-overlay')}
+function openDoc(){openOverlay('doc-overlay')}
+function closeDoc(){closeOverlay('doc-overlay')}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeCase();closePipTax();closeAws();closeDoc();}
+});
+
 </script>
 </body>
 </html>
