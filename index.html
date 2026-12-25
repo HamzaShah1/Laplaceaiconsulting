@@ -79,15 +79,9 @@ nav.scrolled{box-shadow:0 2px 24px rgba(15,30,48,0.09)}
 .mobile-menu a:hover{color:var(--navy)}
 .mobile-cta{margin-top:1.25rem;background:var(--navy);color:var(--white) !important;text-align:center;padding:0.9rem !important;font-weight:500;letter-spacing:0.06em;font-size:0.8rem !important;border-bottom:none !important}
 
-/* ======== ABOUT OVERLAY ======== */
-#about-overlay{display:none;position:fixed;inset:0;z-index:500;background:var(--white);overflow-y:auto}
-#about-overlay.open{display:block}
-.about-nav{position:sticky;top:0;background:rgba(250,249,247,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding:0 5vw;height:68px;display:flex;align-items:center;justify-content:space-between;z-index:10}
-.about-nav-logo{font-family:var(--ff-s);font-size:1.3rem;font-weight:400;color:var(--ink)}
-.about-close{display:flex;align-items:center;gap:0.5rem;font-size:0.76rem;color:var(--ink-mid);background:none;border:none;cursor:pointer;font-family:var(--ff-b);transition:color 0.2s;padding:0.5rem}
-.about-close:hover{color:var(--ink)}
-.about-close svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
-.about-body{max-width:860px;margin:0 auto;padding:64px 5vw 96px}
+/* ======== ABOUT SECTION ======== */
+.about-section{padding:88px 5vw;background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.about-body{max-width:860px;margin:0 auto}
 .about-hero-label{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--navy);display:block;margin-bottom:1rem}
 .about-h1{font-family:var(--ff-s);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:300;line-height:1.1;letter-spacing:-0.01em;color:var(--ink);margin-bottom:2rem}
 .about-h1 em{font-style:italic;color:var(--navy)}
@@ -393,10 +387,8 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
-      <li><a href="#finder-section">Discovery</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="#enquiry">Enquire</a></li>
-      <li><a href="#" onclick="openAbout();return false">About us</a></li>
+      <li><a href="portfolio.html">Our Work</a></li>
+      <li><a href="#about">About</a></li>
     </ul>
     <a href="#enquiry" class="nav-cta">Get in touch</a>
     <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
@@ -406,81 +398,9 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#services" onclick="closeMenu()">Services</a>
-  <a href="#finder-section" onclick="closeMenu()">Service discovery</a>
-  <a href="portfolio.html" onclick="closeMenu()">Portfolio</a>
-  <a href="#" onclick="openAbout();closeMenu();return false">About us</a>
+  <a href="portfolio.html" onclick="closeMenu()">Our Work</a>
+  <a href="#about" onclick="closeMenu()">About</a>
   <a href="#enquiry" onclick="closeMenu()" class="mobile-cta">Get in touch</a>
-</div>
-
-<!-- ======== ABOUT OVERLAY ======== -->
-<div id="about-overlay">
-  <div class="about-nav">
-    <div class="about-nav-logo" style="display:flex;align-items:center;gap:10px">
-      <svg width="30" height="30" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><defs><linearGradient id="abg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f1e30"/><stop offset="100%" stop-color="#08121e"/></linearGradient></defs><rect width="200" height="200" rx="38" fill="url(#abg)"/><rect x="1.5" y="1.5" width="197" height="197" rx="37" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/><path d="M10,100 C22,100 34,45 55,45 C76,45 88,100 100,100 C112,100 118,145 130,145 C142,145 148,100 160,100 C172,100 178,50 190,50" fill="none" stroke="#1f3a5c" stroke-width="3.2" stroke-linecap="round" stroke-opacity="1.0"/>
-<path d="M10,100 C22,100 34,52 55,52 C76,52 88,100 100,100 C112,100 118,138 130,138 C142,138 148,100 160,100 C172,100 178,57 190,57" fill="none" stroke="#1b475f" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.82"/>
-<path d="M10,100 C22,100 34,59 55,59 C76,59 88,100 100,100 C112,100 118,131 130,131 C142,131 148,100 160,100 C172,100 178,64 190,64" fill="none" stroke="#185463" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.65"/>
-<path d="M10,100 C22,100 34,66 55,66 C76,66 88,100 100,100 C112,100 118,125 130,125 C142,125 148,100 160,100 C172,100 178,70 190,70" fill="none" stroke="#146166" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.48"/>
-<path d="M10,100 C22,100 34,73 55,73 C76,73 88,100 100,100 C112,100 118,119 130,119 C142,119 148,100 160,100 C172,100 178,76 190,76" fill="none" stroke="#116e6a" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.33"/>
-<path d="M10,100 C22,100 34,80 55,80 C76,80 88,100 100,100 C112,100 118,113 130,113 C142,113 148,100 160,100 C172,100 178,82 190,82" fill="none" stroke="#0e7c6e" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.2"/>
-<line x1="10" y1="100" x2="190" y2="100" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/></svg>
-      Laplace
-    </div>
-    <button class="about-close" onclick="closeAbout()">
-      <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
-      Back to site
-    </button>
-  </div>
-  <div class="about-body">
-    <span class="about-hero-label">About Laplace AI Consulting</span>
-    <h1 class="about-h1">One of the first firms built<br>entirely around <em>enterprise AI</em></h1>
-    <p class="about-lead">There are thousands of consulting firms. Very few specialise exclusively in artificial intelligence for business. Laplace was founded to fill that gap: a consultancy with deep, specific expertise in AI systems, designed for organisations that want real outcomes rather than slide decks.</p>
-
-    <div class="about-stat-row">
-      <div class="about-stat">
-        <div class="about-stat-val">AI only</div>
-        <div class="about-stat-label">We do one thing and we do it well. No generalist consulting, no side services.</div>
-      </div>
-      <div class="about-stat">
-        <div class="about-stat-val">End to end</div>
-        <div class="about-stat-label">Strategy through to production deployment, with full handover to your team.</div>
-      </div>
-      <div class="about-stat">
-        <div class="about-stat-val">Fixed price</div>
-        <div class="about-stat-label">Every engagement is scoped and priced upfront. No billing surprises.</div>
-      </div>
-    </div>
-
-    <div class="about-rule"></div>
-
-    <div class="about-grid">
-      <div class="about-block">
-        <h3>Why specialisation matters</h3>
-        <p>AI is a rapidly evolving field. Generalist consultants learn what they know from the same articles you read. Our team works with AI systems every day, across a range of industries and use cases, which means we bring genuine depth to every engagement. We know what works, what fails, and why.</p>
-      </div>
-      <div class="about-block">
-        <h3>Who we work with</h3>
-        <p>We work with businesses of all sizes, from growing firms looking to automate their first process, to larger organisations building AI programmes across multiple departments. We also work with independent professionals who want AI built into their practice or workflow.</p>
-      </div>
-      <div class="about-block">
-        <h3>How we approach each project</h3>
-        <p>We start by understanding your commercial context, not by recommending a technology. Every recommendation we make is grounded in a clear view of where the value is, what the risks are, and what good looks like for your specific situation.</p>
-      </div>
-      <div class="about-block">
-        <h3>Our commitment to independence</h3>
-        <p>We have no commercial relationships with software vendors or AI providers. This means our advice is entirely in your interest. We recommend what is right for you, not what pays us a referral fee.</p>
-      </div>
-    </div>
-
-    <div class="about-rule"></div>
-    <p style="font-size:0.88rem;color:var(--ink-mid);font-weight:300;line-height:1.85;margin-bottom:2rem;max-width:560px">Ready to explore what AI could do for your organisation? Get in touch and one of our consultants will review your situation personally.</p>
-    <div class="about-cta-row">
-      <button class="btn-primary" onclick="closeAbout();setTimeout(()=>document.getElementById('enquiry').scrollIntoView({behavior:'smooth'}),200)">Get in touch</button>
-      <button class="btn-finder" onclick="closeAbout();setTimeout(()=>document.getElementById('finder-section').scrollIntoView({behavior:'smooth'}),200)">
-        Not sure what you need?
-        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </button>
-    </div>
-  </div>
 </div>
 
 <!-- ======== HERO ======== -->
@@ -1027,6 +947,54 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
   </div>
 </section>
 
+<!-- ======== ABOUT ======== -->
+<section id="about" class="about-section">
+  <div class="about-body">
+    <span class="about-hero-label">About Laplace AI Consulting</span>
+    <h2 class="about-h1">One of the first firms built<br>entirely around <em>enterprise AI</em></h2>
+    <p class="about-lead">There are thousands of consulting firms. Very few specialise exclusively in artificial intelligence for business. Laplace was founded to fill that gap: a consultancy with deep, specific expertise in AI systems, designed for organisations that want real outcomes rather than slide decks.</p>
+    <div class="about-stat-row">
+      <div class="about-stat">
+        <div class="about-stat-val">AI only</div>
+        <div class="about-stat-label">We do one thing and we do it well. No generalist consulting, no side services.</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-val">End to end</div>
+        <div class="about-stat-label">Strategy through to production deployment, with full handover to your team.</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-val">Fixed price</div>
+        <div class="about-stat-label">Every engagement is scoped and priced upfront. No billing surprises.</div>
+      </div>
+    </div>
+    <div class="about-rule"></div>
+    <div class="about-grid">
+      <div class="about-block">
+        <h3>Why specialisation matters</h3>
+        <p>AI is a rapidly evolving field. Generalist consultants learn what they know from the same articles you read. Our team works with AI systems every day, across a range of industries and use cases, which means we bring genuine depth to every engagement. We know what works, what fails, and why.</p>
+      </div>
+      <div class="about-block">
+        <h3>Who we work with</h3>
+        <p>We work with businesses of all sizes, from growing firms looking to automate their first process, to larger organisations building AI programmes across multiple departments. We also work with independent professionals who want AI built into their practice or workflow.</p>
+      </div>
+      <div class="about-block">
+        <h3>How we approach each project</h3>
+        <p>We start by understanding your commercial context, not by recommending a technology. Every recommendation we make is grounded in a clear view of where the value is, what the risks are, and what good looks like for your specific situation.</p>
+      </div>
+      <div class="about-block">
+        <h3>Our commitment to independence</h3>
+        <p>We have no commercial relationships with software vendors or AI providers. This means our advice is entirely in your interest. We recommend what is right for you, not what pays us a referral fee.</p>
+      </div>
+    </div>
+    <div class="about-rule"></div>
+    <p style="font-size:0.88rem;color:var(--ink-mid);font-weight:300;line-height:1.85;margin-bottom:2rem;max-width:560px">Ready to explore what AI could do for your organisation? Get in touch and one of our consultants will review your situation personally.</p>
+    <div class="about-cta-row">
+      <a href="#enquiry" class="btn-primary">Get in touch</a>
+      <a href="#finder-section" class="btn-finder">Not sure what you need? <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin:round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- ======== ENQUIRY ======== -->
 <section class="enquiry" id="enquiry">
   <div class="enquiry-inner">
@@ -1142,10 +1110,6 @@ footer p{font-size:0.7rem;letter-spacing:0.04em;color:rgba(255,255,255,0.22)}
 window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40)},{passive:true});
 function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
 function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
-
-// ABOUT
-function openAbout(){document.getElementById('about-overlay').classList.add('open');document.body.style.overflow='hidden';window.scrollTo(0,0)}
-function closeAbout(){document.getElementById('about-overlay').classList.remove('open');document.body.style.overflow=''}
 
 // SMOOTH SCROLL
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
